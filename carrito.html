@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Carrito | Luddo Store</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="scripts/carrito.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-main">
+        <a class="logo" href="index.html" aria-label="Luddo Store"
+          ><span class="logo-image"
+            ><img src="assets/logo.png" alt="Luddo Store" /></span
+        ></a>
+        <form class="search" role="search">
+          <span>⌕</span
+          ><input
+            type="search"
+            name="q"
+            placeholder="¿Qué juego estás buscando?"
+            aria-label="Buscar juegos"
+          /><button type="button">Buscar</button>
+        </form>
+        <div class="header-actions">
+          <a href="login.html">♙<span>Mi cuenta</span></a
+          ><a href="carrito.html">🛒<span>Carrito</span></a>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="catalogo.html?categoria=Juegos%20de%20mesa">Juegos de mesa</a>
+        <a href="catalogo.html?categoria=Rompecabezas">Rompecabezas</a>
+        <a href="catalogo.html?categoria=Estrategia">Estrategia</a>
+        <a href="cuenta.html">Mis pedidos</a>
+      </nav>
+    </header>
+    <main class="page-shell">
+      <div class="container">
+        <span class="eyebrow">LUDDO STORE</span>
+        <h1 class="page-title">Tu carrito</h1>
+        <div class="cart-layout-static section-pad">
+          <section class="panel">
+            <h2>Productos agregados</h2>
+            <div id="items-carrito"></div>
+            <a class="btn btn-ghost" href="catalogo.html"
+              >← Continuar comprando</a
+            >
+          </section>
+          <aside class="panel">
+            <h2>Resumen del pedido</h2>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong id="subtotal">$0.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Envío</span>
+              <strong id="envio">Por definir</strong>
+            </div>
+            <div class="summary-row">
+              <span>Descuento</span>
+              <strong id="descuento">$0.00</strong>
+            </div>
+            <label class="form-stack section-pad"
+              >Cupón<input class="field" placeholder="Código de descuento"
+            /></label>
+            <div class="summary-row">
+              <strong>Total</strong>
+              <strong id="total">$0.00</strong>
+            </div>
+            <a
+              id="ir-checkout"
+              class="btn btn-primary"
+              style="width: 100%; margin-top: 20px"
+              href="checkout.html"
+              >Proceder al pago</a
+            >
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="footer-static">
+      <div class="container footer-inner">
+        <div>
+          <strong>LUDDO STORE</strong>
+          <p>La diversión comienza aquí.</p>
+        </div>
+        <div>
+          <a href="catalogo.html">Catálogo</a
+          ><a href="cuenta.html">Mis pedidos</a><a href="login.html">Acceder</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

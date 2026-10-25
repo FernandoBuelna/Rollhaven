@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mi cuenta | Luddo Store</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-main">
+        <a class="logo" href="index.html" aria-label="Luddo Store"
+          ><span class="logo-image"
+            ><img src="assets/logo.png" alt="Luddo Store" /></span
+        ></a>
+        <form class="search" role="search">
+          <span>⌕</span
+          ><input
+            type="search"
+            name="q"
+            placeholder="¿Qué juego estás buscando?"
+            aria-label="Buscar juegos"
+          /><button type="button">Buscar</button>
+        </form>
+        <div class="header-actions">
+          <a href="login.html">♙<span>Mi cuenta</span></a
+          ><a href="carrito.html">🛒<span>Carrito</span></a>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="catalogo.html?categoria=Juegos%20de%20mesa">Juegos de mesa</a>
+        <a href="catalogo.html?categoria=Rompecabezas">Rompecabezas</a>
+        <a href="catalogo.html?categoria=Estrategia">Estrategia</a>
+        <a href="cuenta.html">Mis pedidos</a>
+      </nav>
+    </header>
+    <main class="page-shell">
+      <div class="container">
+        <span class="eyebrow">LUDDO STORE</span>
+        <h1 class="page-title">Mi cuenta</h1>
+        <div class="account-layout-static section-pad">
+          <aside class="panel account-menu">
+            <a class="active" href="#pedidos">Mis pedidos</a
+            ><a href="#perfil">Información personal</a
+            ><a href="#direcciones">Direcciones guardadas</a
+            ><a href="login.html">Cerrar sesión</a>
+          </aside>
+          <section>
+            <div class="panel" id="pedidos">
+              <h2>Mis pedidos</h2>
+              <div id="historial-pedidos">
+                <div class="empty-space" data-template="empty">
+                  <div>
+                    <strong>Sin contenido todavía</strong>
+                    <p>Sin pedidos cargados.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="panel section-pad" id="perfil">
+              <h2>Información personal</h2>
+              <form class="form-grid-static">
+                <label
+                  >Nombre completo<input
+                    type="text"
+                    name="nombrecompleto"
+                    placeholder="" /></label
+                ><label
+                  >Correo electrónico<input
+                    type="email"
+                    name="correoelectrnico"
+                    placeholder="" /></label
+                ><label
+                  >Teléfono<input
+                    type="tel"
+                    name="telfono"
+                    placeholder="" /></label
+                ><button type="button" class="btn btn-primary">
+                  Guardar cambios
+                </button>
+              </form>
+            </div>
+            <div class="panel section-pad" id="direcciones">
+              <h2>Direcciones guardadas</h2>
+              <div class="empty-space" data-template="empty">
+                <div>
+                  <strong>Sin contenido todavía</strong>
+                  <p>Sin direcciones registradas.</p>
+                </div>
+              </div>
+              <button class="btn btn-outline section-pad" type="button">
+                Agregar dirección
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer-static">
+      <div class="container footer-inner">
+        <div>
+          <strong>LUDDO STORE</strong>
+          <p>La diversión comienza aquí.</p>
+        </div>
+        <div>
+          <a href="catalogo.html">Catálogo</a
+          ><a href="cuenta.html">Mis pedidos</a><a href="login.html">Acceder</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

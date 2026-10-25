@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inicio | Luddo Store</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-main">
+        <a class="logo" href="index.html" aria-label="Luddo Store"
+          ><span class="logo-image"
+            ><img src="assets/logo.png" alt="Luddo Store" /></span
+        ></a>
+        <form class="search" role="search">
+          <span>⌕</span
+          ><input
+            type="search"
+            name="q"
+            placeholder="¿Qué juego estás buscando?"
+            aria-label="Buscar juegos"
+          /><button type="button">Buscar</button>
+        </form>
+        <div class="header-actions">
+          <a href="login.html">♙<span>Mi cuenta</span></a
+          ><a href="carrito.html">🛒<span>Carrito</span></a>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="catalogo.html?categoria=Juegos%20de%20mesa">Juegos de mesa</a>
+        <a href="catalogo.html?categoria=Rompecabezas">Rompecabezas</a>
+        <a href="catalogo.html?categoria=Estrategia">Estrategia</a>
+        <a href="cuenta.html">Mis pedidos</a>
+      </nav>
+    </header>
+    <main>
+      <section
+        class="hero-static"
+        style="
+          background-image:
+            linear-gradient(
+              90deg,
+              rgba(36, 20, 14, 0.97),
+              rgba(49, 83, 58, 0.86) 45%,
+              rgba(38, 21, 15, 0.12)
+            ),
+            url(&quot;https://images.unsplash.com/photo-1629760946220-5693ee4c46ac?auto=format&fit=crop&w=1100&q=85&quot;);
+        "
+      >
+        <div class="container">
+          <span class="pill">LA DIVERSIÓN COMIENZA AQUÍ</span>
+          <h1>
+            Tu próxima aventura
+            <span style="color: #d1a55f">empieza jugando.</span>
+          </h1>
+          <p>
+            Descubre juegos de mesa, rompecabezas y nuevas formas de compartir
+            grandes momentos.
+          </p>
+          <div class="detail-actions">
+            <a class="btn btn-secondary" href="catalogo.html"
+              >Explorar catálogo →</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="container home-block">
+        <span class="eyebrow">EXPLORA</span>
+        <h2>Juega a tu manera</h2>
+        <div class="tiles">
+          <a
+            class="tile"
+            href="catalogo.html"
+            style="
+              background-image:
+                linear-gradient(
+                  0deg,
+                  rgba(27, 19, 15, 0.84),
+                  rgba(27, 19, 15, 0.07)
+                ),
+                url(&quot;https://images.unsplash.com/photo-1606167668584-78701c57f13d?auto=format&fit=crop&w=1100&q=85&quot;);
+            "
+            >Juegos de mesa</a
+          ><a
+            class="tile"
+            href="catalogo.html"
+            style="
+              background-image:
+                linear-gradient(
+                  0deg,
+                  rgba(27, 19, 15, 0.84),
+                  rgba(27, 19, 15, 0.07)
+                ),
+                url(&quot;https://images.unsplash.com/photo-1706589398281-25f3563b3253?auto=format&fit=crop&w=1100&q=85&quot;);
+            "
+            >Rompecabezas</a
+          ><a
+            class="tile"
+            href="catalogo.html"
+            style="
+              background-image:
+                linear-gradient(
+                  0deg,
+                  rgba(27, 19, 15, 0.84),
+                  rgba(27, 19, 15, 0.07)
+                ),
+                url(&quot;https://images.unsplash.com/photo-1695480542225-bc22cac128d0?auto=format&fit=crop&w=1100&q=85&quot;);
+            "
+            >Estrategia</a
+          ><a
+            class="tile"
+            href="catalogo.html"
+            style="
+              background-image:
+                linear-gradient(
+                  0deg,
+                  rgba(27, 19, 15, 0.84),
+                  rgba(27, 19, 15, 0.07)
+                ),
+                url(&quot;https://images.unsplash.com/photo-1611891487122-207579d67d98?auto=format&fit=crop&w=1100&q=85&quot;);
+            "
+            >Educativos</a
+          >
+        </div>
+      </section>
+      <section class="container home-block">
+        <span class="eyebrow">CATÁLOGO</span>
+        <h2>Productos destacados</h2>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <img
+              src="https://i.pinimg.com/originals/95/df/89/95df89d280b9fc2fecc61c4222884d71.jpg"
+              alt="Ajedrez de Madera"
+              loading="lazy"
+            />
+            <div class="product-card-body">
+              <span class="eyebrow">CLÁSICOS</span>
+              <h3>Ajedrez de Madera</h3>
+              <strong>$499.00 MXN</strong>
+              <a class="btn btn-outline" href="detalle.html?id=1">
+                Ver producto
+              </a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUXLyp1_oQPlHP_q6muoFaheO249fbOs7rjPeAJaBY9g&s=10"
+              alt="Jenga"
+              loading="lazy"
+            />
+            <div class="product-card-body">
+              <span class="eyebrow">FAMILIARES</span>
+              <h3>Jenga</h3>
+              <strong>$399.00 MXN</strong>
+              <a class="btn btn-outline" href="detalle.html?id=2">
+                Ver producto
+              </a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img
+              src="https://m.media-amazon.com/images/I/71cdMOURE9L._AC_UL480_FMwebp_QL65_.jpg"
+              alt="Código Secreto"
+              loading="lazy"
+            />
+            <div class="product-card-body">
+              <span class="eyebrow">ESTRATEGIA</span>
+              <h3>Código Secreto</h3>
+              <strong>$549.00 MXN</strong>
+              <a class="btn btn-outline" href="detalle.html?id=4">
+                Ver producto
+              </a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img
+              src="https://tse4.mm.bing.net/th/id/OIP.syKlNXmVbJiFPvxtEFe-bAHaHa?pid=Api"
+              alt="Virus! 2"
+              loading="lazy"
+            />
+            <div class="product-card-body">
+              <span class="eyebrow">FAMILIARES</span>
+              <h3>Virus! 2</h3>
+              <strong>$279.00 MXN</strong>
+              <a class="btn btn-outline" href="detalle.html?id=7">
+                Ver producto
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="detail-actions" style="margin-top: 24px">
+          <a class="btn btn-primary" href="catalogo.html">
+            Ver catálogo completo →
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="footer-static">
+      <div class="container footer-inner">
+        <div>
+          <strong>LUDDO STORE</strong>
+          <p>La diversión comienza aquí.</p>
+        </div>
+        <div>
+          <a href="catalogo.html">Catálogo</a
+          ><a href="cuenta.html">Mis pedidos</a><a href="login.html">Acceder</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

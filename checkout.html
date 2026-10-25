@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checkout | Luddo Store</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-main">
+        <a class="logo" href="index.html" aria-label="Luddo Store"
+          ><span class="logo-image"
+            ><img src="assets/logo.png" alt="Luddo Store" /></span
+        ></a>
+        <form class="search" role="search">
+          <span>⌕</span
+          ><input
+            type="search"
+            name="q"
+            placeholder="¿Qué juego estás buscando?"
+            aria-label="Buscar juegos"
+          /><button type="button">Buscar</button>
+        </form>
+        <div class="header-actions">
+          <a href="login.html">♙<span>Mi cuenta</span></a
+          ><a href="carrito.html">🛒<span>Carrito</span></a>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="catalogo.html?categoria=Juegos%20de%20mesa">Juegos de mesa</a>
+        <a href="catalogo.html?categoria=Rompecabezas">Rompecabezas</a>
+        <a href="catalogo.html?categoria=Estrategia">Estrategia</a>
+        <a href="cuenta.html">Mis pedidos</a>
+      </nav>
+    </header>
+    <main class="page-shell">
+      <div class="container">
+        <span class="eyebrow">LUDDO STORE</span>
+        <h1 class="page-title">Finalizar compra</h1>
+        <div class="stepper-static">
+          <a class="active" href="#envio">1. Datos de envío</a
+          ><a href="#metodos">2. Tipo de envío</a><a href="#pago">3. Pago</a
+          ><a href="#confirmacion">4. Confirmación</a>
+        </div>
+        <div class="checkout-layout-static">
+          <section>
+            <div class="panel" id="envio">
+              <h2>Datos de envío</h2>
+              <form class="form-grid-static">
+                <label
+                  >Nombre completo<input
+                    type="text"
+                    name="nombrecompleto"
+                    placeholder="" /></label
+                ><label
+                  >Teléfono<input
+                    type="tel"
+                    name="telfono"
+                    placeholder="" /></label
+                ><label
+                  >Dirección<input
+                    type="text"
+                    name="direccin"
+                    placeholder="" /></label
+                ><label
+                  >Colonia<input
+                    type="text"
+                    name="colonia"
+                    placeholder="" /></label
+                ><label
+                  >Ciudad<input
+                    type="text"
+                    name="ciudad"
+                    placeholder="" /></label
+                ><label
+                  >Estado<input
+                    type="text"
+                    name="estado"
+                    placeholder="" /></label
+                ><label
+                  >Código postal<input
+                    type="text"
+                    name="cdigopostal"
+                    placeholder="" /></label
+                ><label class="full"
+                  >Referencias<textarea
+                    rows="3"
+                    placeholder="Indicaciones de entrega"
+                  ></textarea>
+                </label>
+              </form>
+            </div>
+            <div class="panel section-pad" id="metodos">
+              <h2>Método de envío</h2>
+              <div class="choice-grid">
+                <label class="choice"
+                  ><input type="radio" name="envio" /> Estándar</label
+                ><label class="choice"
+                  ><input type="radio" name="envio" /> Express</label
+                >
+              </div>
+            </div>
+            <div class="panel section-pad" id="pago">
+              <h2>Método de pago</h2>
+              <div class="choice-grid">
+                <label class="choice"
+                  ><input type="radio" name="pago" /> Tarjeta</label
+                ><label class="choice"
+                  ><input type="radio" name="pago" /> Transferencia</label
+                ><label class="choice"
+                  ><input type="radio" name="pago" /> Efectivo</label
+                >
+              </div>
+            </div>
+            <div class="panel section-pad" id="confirmacion">
+              <h2>Confirmación</h2>
+              <div class="empty-space" data-template="empty">
+                <div>
+                  <strong>Sin contenido todavía</strong>
+                  <p>Resumen final del pedido.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary"
+                style="margin-top: 20px"
+              >
+                Confirmar pedido
+              </button>
+            </div>
+          </section>
+          <aside class="panel" style="align-self: start">
+            <h2>Tu pedido</h2>
+            <div id="checkout-productos">
+              <div class="empty-space" data-template="empty">
+                <div>
+                  <strong>Sin contenido todavía</strong>
+                  <p>Productos de tu carrito</p>
+                </div>
+              </div>
+            </div>
+            <div class="summary-row"><b>Subtotal</b><span>—</span></div>
+            <div class="summary-row"><b>Envío</b><span>—</span></div>
+            <div class="summary-row"><b>Total</b><span>—</span></div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="footer-static">
+      <div class="container footer-inner">
+        <div>
+          <strong>LUDDO STORE</strong>
+          <p>La diversión comienza aquí.</p>
+        </div>
+        <div>
+          <a href="catalogo.html">Catálogo</a
+          ><a href="cuenta.html">Mis pedidos</a><a href="login.html">Acceder</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

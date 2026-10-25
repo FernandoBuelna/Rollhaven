@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Iniciar sesión | Luddo Store</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-main">
+        <a class="logo" href="index.html" aria-label="Luddo Store"
+          ><span class="logo-image"
+            ><img src="assets/logo.png" alt="Luddo Store" /></span
+        ></a>
+        <form class="search" role="search">
+          <span>⌕</span
+          ><input
+            type="search"
+            name="q"
+            placeholder="¿Qué juego estás buscando?"
+            aria-label="Buscar juegos"
+          /><button type="button">Buscar</button>
+        </form>
+        <div class="header-actions">
+          <a href="login.html">♙<span>Mi cuenta</span></a
+          ><a href="carrito.html">🛒<span>Carrito</span></a>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="catalogo.html?categoria=Juegos%20de%20mesa">Juegos de mesa</a>
+        <a href="catalogo.html?categoria=Rompecabezas">Rompecabezas</a>
+        <a href="catalogo.html?categoria=Estrategia">Estrategia</a>
+        <a href="cuenta.html">Mis pedidos</a>
+      </nav>
+    </header>
+    <main class="auth-static">
+      <div class="auth-side">
+        <span class="eyebrow" style="color: #d1a55f">JUGAR NOS UNE</span>
+        <h1>Tu próxima partida empieza aquí.</h1>
+        <p>Descubre juegos para compartir, aprender y crear recuerdos.</p>
+        <div
+          class="placeholder"
+          style="
+            margin-top: 30px;
+            min-height: 220px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+          "
+        >
+          Espacio ilustrativo
+        </div>
+      </div>
+      <section class="auth-content">
+        <div class="auth-form-wrap">
+          <a href="index.html">← Volver a la tienda</a>
+          <h2>Iniciar sesión</h2>
+          <p class="subtle">Ingresa tus datos para continuar.</p>
+          <form class="form-stack" id="form-login">
+            <label>
+              Correo electrónico
+              <input
+                type="email"
+                id="correo-login"
+                name="correoElectronico"
+                placeholder="nombre@correo.com"
+                required
+              />
+            </label>
+
+            <label>
+              Contraseña
+              <input
+                type="password"
+                id="contrasena-login"
+                name="contrasena"
+                required
+              />
+            </label>
+
+            <a href="#">¿Olvidaste tu contraseña?</a>
+
+            <p id="mensaje-login"></p>
+
+            <button type="submit" class="btn btn-primary">
+              Iniciar sesión
+            </button>
+          </form>
+          <p>¿Aún no tienes cuenta? <a href="registro.html">Regístrate</a></p>
+        </div>
+      </section>
+    </main>
+    <footer class="footer-static">
+      <div class="container footer-inner">
+        <div>
+          <strong>LUDDO STORE</strong>
+          <p>La diversión comienza aquí.</p>
+        </div>
+        <div>
+          <a href="catalogo.html">Catálogo</a
+          ><a href="cuenta.html">Mis pedidos</a><a href="login.html">Acceder</a>
+        </div>
+      </div>
+    </footer>
+    <script src="scripts/autenticacion.js"></script>
+  </body>
+</html>
