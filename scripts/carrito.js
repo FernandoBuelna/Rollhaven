@@ -1,6 +1,5 @@
 const CLAVE_CARRITO = "luddo_carrito";
 
-// Obtener carrito desde LocalStorage
 function obtenerCarrito() {
   try {
     const datos = JSON.parse(localStorage.getItem(CLAVE_CARRITO) || "[]");
@@ -11,15 +10,12 @@ function obtenerCarrito() {
   }
 }
 
-// Guardar carrito en LocalStorage
 function guardarCarrito(carrito) {
   localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
 
-  // Actualizar la página si muestra el carrito
   mostrarCarrito();
 }
 
-// Agregar productos al carrito
 
 function agregarProducto(producto) {
   if (
@@ -64,7 +60,6 @@ function agregarProducto(producto) {
   return true;
 }
 
-// Modificar cantidad
 function modificarCantidad(id, cantidad) {
   if (!Number.isInteger(cantidad) || cantidad < 1) {
     return;
@@ -80,7 +75,6 @@ function modificarCantidad(id, cantidad) {
   }
 }
 
-// Eliminar producto
 function eliminarProducto(id) {
   const carrito = obtenerCarrito().filter(
     (item) => String(item.id) !== String(id),
@@ -89,7 +83,6 @@ function eliminarProducto(id) {
   guardarCarrito(carrito);
 }
 
-// Calcular subtotal
 function calcularSubtotal() {
   return obtenerCarrito().reduce(
     (total, producto) => total + producto.precio * producto.cantidad,
@@ -97,12 +90,9 @@ function calcularSubtotal() {
   );
 }
 
-// Calcular total (sin envío ni descuentos)
 function calcularTotal() {
   return calcularSubtotal();
 }
-
-/* MOSTRAR PRODUCTOS DEL CARRITO */
 
 function mostrarCarrito() {
   const contenedor = document.getElementById("items-carrito");
@@ -111,10 +101,8 @@ function mostrarCarrito() {
 
   const carrito = obtenerCarrito();
 
-  // Limpiar el contenido anterior
   contenedor.innerHTML = "";
 
-  // Mostrar mensaje si no hay productos
   if (carrito.length === 0) {
     contenedor.innerHTML = `
       <div class="empty-space">
@@ -126,7 +114,6 @@ function mostrarCarrito() {
     `;
   }
 
-  // Mostrar cada producto agregado
   carrito.forEach((producto) => {
     const fila = document.createElement("div");
     fila.className = "cart-producto";
@@ -144,7 +131,6 @@ function mostrarCarrito() {
     cantidad.value = producto.cantidad;
     cantidad.className = "field";
 
-    // Modificar cantidad
     cantidad.addEventListener("change", () => {
       const nuevaCantidad = Number(cantidad.value);
 
@@ -160,7 +146,6 @@ function mostrarCarrito() {
     const subtotal = document.createElement("strong");
     subtotal.textContent = formatoMoneda(producto.precio * producto.cantidad);
 
-    // Botón para eliminar producto
     const botonEliminar = document.createElement("button");
     botonEliminar.type = "button";
     botonEliminar.className = "btn btn-ghost";
@@ -189,7 +174,6 @@ function mostrarCarrito() {
   }
 }
 
-// Formato de dinero en pesos mexicanos
 function formatoMoneda(cantidad) {
   return new Intl.NumberFormat("es-MX", {
     style: "currency",
@@ -197,7 +181,6 @@ function formatoMoneda(cantidad) {
   }).format(cantidad);
 }
 
-// Actualizar el resumen de compra
 function actualizarTotales() {
   const subtotal = document.getElementById("subtotal");
   const total = document.getElementById("total");
@@ -211,26 +194,20 @@ function actualizarTotales() {
   }
 }
 
-// Cargar carrito al abrir la página
 document.addEventListener("DOMContentLoaded", mostrarCarrito);
 
-// Actualizar si se modifica en otra pestaña
 window.addEventListener("storage", mostrarCarrito);
 
-/* AGREGAR PRODUCTOS DESDE EL CATÁLOGO */
 
 document.addEventListener("click", function (evento) {
-  // Detectar el botón de agregar al carrito
   const boton = evento.target.closest("[data-agregar-carrito]");
 
   if (!boton) return;
 
-  // Buscar la tarjeta del producto
   const tarjeta = boton.closest("[data-producto-id]");
 
   if (!tarjeta) return;
 
-  // Recuperar los datos reales del producto
   const producto = {
     id: tarjeta.dataset.productoId,
     nombre: tarjeta.dataset.nombre,
@@ -239,12 +216,11 @@ document.addEventListener("click", function (evento) {
     cantidad: 1,
   };
 
-  // Guardar el producto en LocalStorage
   const agregado = agregarProducto(producto);
 
   if (agregado) {
-    alert("Producto agregado al carrito");
+    mostrarAlerta("Producto agregado al carrito.", "exito");
   } else {
-    alert("No se pudo agregar el producto");
+    mostrarAlerta("No se pudo agregar el producto.", "error");
   }
 });

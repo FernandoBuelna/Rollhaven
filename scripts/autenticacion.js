@@ -40,7 +40,7 @@ if (formRegistro) {
 
     localStorage.setItem("luddo_usuarios", JSON.stringify(usuarios));
 
-    alert("Cuenta creada correctamente.");
+    mostrarAlerta("Cuenta creada correctamente.", "exito");
 
     window.location.href = "login.html";
   });
@@ -52,7 +52,10 @@ if (formLogin) {
   formLogin.addEventListener("submit", (evento) => {
     evento.preventDefault();
 
-    const correo = document.getElementById("correo-login").value.trim().toLowerCase();
+    const correo = document
+      .getElementById("correo-login")
+      .value.trim()
+      .toLowerCase();
 
     const contrasena = document.getElementById("contrasena-login").value;
 
@@ -60,10 +63,14 @@ if (formLogin) {
 
     const usuarios = JSON.parse(localStorage.getItem("luddo_usuarios")) || [];
 
-    const usuarioEncontrado = usuarios.find((usuario) => usuario.correo === correo && usuario.contrasena === contrasena,);
+    const usuarioEncontrado = usuarios.find(
+      (usuario) =>
+        usuario.correo === correo && usuario.contrasena === contrasena,
+    );
 
     if (!usuarioEncontrado) {
       mensaje.textContent = "Correo o contraseña incorrectos.";
+      mostrarAlerta("Correo o contraseña incorrectos.", "error");
       return;
     }
 
@@ -74,8 +81,6 @@ if (formLogin) {
     };
 
     localStorage.setItem("luddo_sesion", JSON.stringify(sesion));
-
-    alert(`Bienvenido, ${usuarioEncontrado.nombre}.`);
 
     window.location.href = "index.html";
   });

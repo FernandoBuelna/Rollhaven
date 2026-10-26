@@ -1,162 +1,162 @@
-// Catálogo de productos de Luddo.
-// Base inicial desarrollada por Manuel y adaptada durante la integración final.
-
 const productos = [
   {
     id: 1,
-    nombre: "Ajedrez de Madera",
-    categoria: "clasicos",
-    precio: 499,
-    stock: 15,
-    edadMinima: 6,
-    jugadoresMin: 2,
-    jugadoresMax: 2,
-    duracionMinutos: 45,
+    nombre: "Set de Dados del Aventurero",
+    categoria: "Dados",
+    precio: 349,
+    stock: 18,
+    edadMinima: 12,
+    jugadoresMin: 1,
+    jugadoresMax: 1,
+    duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen:
-      "https://i.pinimg.com/originals/95/df/89/95df89d280b9fc2fecc61c4222884d71.jpg",
-    descripcion: "Juego clásico de estrategia con tablero y piezas de madera.",
+    imagen: "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Set de dados poliédricos para tus aventuras de rol. Incluye dados de diferentes caras para utilizar en múltiples sistemas de juego.",
   },
+
   {
     id: 2,
-    nombre: "Jenga",
-    categoria: "familiares",
-    precio: 399,
-    stock: 20,
-    edadMinima: 6,
-    jugadoresMin: 1,
+    nombre: "Kit del Director de Juego",
+    categoria: "Accesorios",
+    precio: 799,
+    stock: 10,
+    edadMinima: 14,
+    jugadoresMin: 2,
     jugadoresMax: 8,
-    duracionMinutos: 20,
+    duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUXLyp1_oQPlHP_q6muoFaheO249fbOs7rjPeAJaBY9g&s=10",
+    imagen: "https://images.unsplash.com/photo-1606503153255-59d8b8b4c9b2?auto=format&fit=crop&w=900&q=80",
     descripcion:
-      "Retira los bloques uno por uno y colócalos en la parte superior sin derribar la torre.",
+      "Kit esencial para dirigir partidas de rol, con accesorios pensados para organizar encuentros y mantener la aventura bajo control.",
   },
+
   {
     id: 3,
-    nombre: "Dominó de Madera",
-    categoria: "clasicos",
-    precio: 249,
-    stock: 18,
-    edadMinima: 6,
-    jugadoresMin: 2,
-    jugadoresMax: 4,
-    duracionMinutos: 30,
-    disponibilidad: "DISPONIBLE",
-    imagen:
-      "https://casaldisenos.fic-cortelaser.mx/wp-content/uploads/2024/08/photo_2024-09-11_09-07-15.jpg",
-    descripcion: "Tradicional juego de dominó con fichas de madera.",
-  },
-  {
-    id: 4,
-    nombre: "Código Secreto",
-    categoria: "estrategia",
-    precio: 549,
+    nombre: "Manual del Aventurero",
+    categoria: "Manuales",
+    precio: 899,
     stock: 12,
-    edadMinima: 10,
-    jugadoresMin: 4,
-    jugadoresMax: 8,
-    duracionMinutos: 20,
-    disponibilidad: "DISPONIBLE",
-    imagen:
-      "https://m.media-amazon.com/images/I/71cdMOURE9L._AC_UL480_FMwebp_QL65_.jpg",
-    descripcion:
-      "Juego de pistas y deducción en el que los equipos intentan encontrar a sus agentes.",
-  },
-  {
-    id: 5,
-    nombre: "Taco Gato Cabra Queso Pizza",
-    categoria: "party",
-    precio: 299,
-    stock: 25,
-    edadMinima: 8,
-    jugadoresMin: 2,
-    jugadoresMax: 8,
-    duracionMinutos: 15,
-    disponibilidad: "DISPONIBLE",
-    imagen: "https://m.media-amazon.com/images/I/51e38iVY9eL._AC_SL1000_.jpg",
-    descripcion:
-      "Juego rápido de cartas, reflejos y diversión para jugar con familia o amigos.",
-  },
-  {
-    id: 6,
-    nombre: "Lotería Mexicana Tradicional",
-    categoria: "familiares",
-    precio: 199,
-    stock: 30,
-    edadMinima: 5,
-    jugadoresMin: 2,
-    jugadoresMax: 10,
-    duracionMinutos: 30,
-    disponibilidad: "DISPONIBLE",
-    imagen:
-      "https://tse1.mm.bing.net/th/id/OIP.9peEiaw3KGcASIHDUh9HVwHaJE?pid=Api",
-    descripcion:
-      "Tradicional juego mexicano con cartas ilustradas para disfrutar en familia.",
-  },
-  {
-    id: 7,
-    nombre: "Virus! 2",
-    categoria: "familiares",
-    precio: 279,
-    stock: 14,
-    edadMinima: 8,
+    edadMinima: 12,
     jugadoresMin: 2,
     jugadoresMax: 6,
-    duracionMinutos: 20,
+    duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen:
-      "https://tse4.mm.bing.net/th/id/OIP.syKlNXmVbJiFPvxtEFe-bAHaHa?pid=Api",
+    imagen: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=900&q=80",
     descripcion:
-      "Juego de cartas en el que nuevos virus y medicamentos complican cada partida.",
+      "Manual de referencia para jugadores que desean crear personajes, explorar mundos fantásticos y participar en nuevas aventuras.",
   },
+
   {
-    id: 8,
-    nombre: "Monos Locos",
-    categoria: "infantiles",
-    precio: 449,
-    stock: 10,
-    edadMinima: 5,
-    jugadoresMin: 2,
-    jugadoresMax: 4,
-    duracionMinutos: 20,
-    disponibilidad: "DISPONIBLE",
-    imagen: "https://m.media-amazon.com/images/I/81XVk+u89CL._AC_SL1500_.jpg",
-    descripcion:
-      "Juego infantil de habilidad donde debes evitar que los monos caigan.",
-  },
-  {
-    id: 9,
-    nombre: "Mona Lisa - Rompecabezas 500 piezas",
-    categoria: "rompecabezas",
-    precio: 349,
+    id: 4,
+    nombre: "Set de Dados Dragón",
+    categoria: "Dados",
+    precio: 499,
     stock: 8,
-    edadMinima: 8,
+    edadMinima: 12,
+    jugadoresMin: 1,
+    jugadoresMax: 1,
+    duracionMinutos: null,
+    disponibilidad: "DISPONIBLE",
+    imagen: "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Set de dados de edición especial inspirado en criaturas legendarias. Una pieza ideal para cualquier aventurero.",
+  },
+
+  {
+    id: 5,
+    nombre: "Miniaturas de Aventureros",
+    categoria: "Miniaturas",
+    precio: 649,
+    stock: 15,
+    edadMinima: 12,
     jugadoresMin: null,
     jugadoresMax: null,
     duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen:
-      "https://images.unsplash.com/photo-1611891487122-207579d67d98?auto=format&fit=crop&w=900&q=80",
+    imagen: "https://images.unsplash.com/photo-1577083552431-6e5fd01988a5?auto=format&fit=crop&w=900&q=80",
     descripcion:
-      "Rompecabezas de 500 piezas inspirado en la famosa obra Mona Lisa.",
+      "Colección de miniaturas para representar a los aventureros de tu grupo durante las partidas.",
   },
+
   {
-    id: 10,
-    nombre: "Galaxias: Edición Especial",
-    categoria: "tematicos",
-    precio: 699,
-    stock: 10,
+    id: 6,
+    nombre: "Pantalla del Director",
+    categoria: "Accesorios",
+    precio: 749,
+    stock: 7,
+    edadMinima: 14,
+    jugadoresMin: 2,
+    jugadoresMax: 8,
+    duracionMinutos: null,
+    disponibilidad: "DISPONIBLE",
+    imagen: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Pantalla plegable para el director de juego, ideal para mantener tus notas y referencias fuera de la vista de los jugadores.",
+  },
+
+  {
+    id: 7,
+    nombre: "Mapa del Reino Perdido",
+    categoria: "Accesorios",
+    precio: 299,
+    stock: 20,
     edadMinima: 12,
     jugadoresMin: 2,
-    jugadoresMax: 5,
-    duracionMinutos: 60,
-    disponibilidad: "PREVENTA",
-    imagen:
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80",
+    jugadoresMax: 8,
+    duracionMinutos: null,
+    disponibilidad: "DISPONIBLE",
+    imagen: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=900&q=80",
     descripcion:
-      "Edición especial de temática espacial disponible en preventa.",
+      "Mapa de fantasía para planificar viajes, descubrir territorios y representar escenarios durante tus aventuras.",
+  },
+
+  {
+    id: 8,
+    nombre: "Crónicas del Reino",
+    categoria: "Juegos de rol",
+    precio: 999,
+    stock: 6,
+    edadMinima: 14,
+    jugadoresMin: 3,
+    jugadoresMax: 7,
+    duracionMinutos: 180,
+    disponibilidad: "DISPONIBLE",
+    imagen: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Juego de rol de fantasía medieval donde un grupo de aventureros deberá enfrentarse a criaturas, misterios y peligros.",
+  },
+
+  {
+    id: 9,
+    nombre: "Horizonte Estelar",
+    categoria: "Rol futurista",
+    precio: 1099,
+    stock: 5,
+    edadMinima: 14,
+    jugadoresMin: 3,
+    jugadoresMax: 6,
+    duracionMinutos: 150,
+    disponibilidad: "DISPONIBLE",
+    imagen: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Juego de rol de ciencia ficción en el que los jugadores exploran sistemas desconocidos, colonias lejanas y mundos inexplorados.",
+  },
+
+  {
+    id: 10,
+    nombre: "Dados de Neón Galáctico",
+    categoria: "Rol futurista",
+    precio: 449,
+    stock: 9,
+    edadMinima: 12,
+    jugadoresMin: 1,
+    jugadoresMax: 1,
+    duracionMinutos: null,
+    disponibilidad: "PREVENTA",
+    imagen: "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?auto=format&fit=crop&w=900&q=80",
+    descripcion:
+      "Set de dados con estética futurista para campañas de ciencia ficción, exploración espacial y aventuras tecnológicas.",
   },
 ];
 
@@ -307,7 +307,6 @@ document.addEventListener("DOMContentLoaded", () => {
 function cargarDetalleProducto() {
   const nombreElemento = document.getElementById("nombre-producto");
 
-  // Si este elemento no existe, estamos en el catálogo y no en detalle.html.
   if (!nombreElemento) {
     return;
   }
