@@ -1,79 +1,9 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const carrito = JSON.parse(localStorage.getItem("rollhaven_carrito")) || [];
+let carritoCheckout = [];
 
-  const contenedor = document.getElementById("checkout-productos");
-
-  if (!contenedor) return;
-
-  if (carrito.length === 0) {
-    contenedor.innerHTML = `
-      <div class="empty-space">
-        <div>
-          <strong>Tu carrito está vacío</strong>
-          <p>Agrega productos antes de continuar con la compra.</p>
-        </div>
-      </div>
-    `;
-
-    return;
-  }
-
-  contenedor.innerHTML = "";
-
-  carrito.forEach((producto) => {
-    const elemento = document.createElement("div");
-    elemento.className = "checkout-producto";
-
-    elemento.innerHTML = `
-      <strong>${producto.nombre}</strong>
-      <span>
-        ${producto.cantidad} × ${formatoMoneda(producto.precio)}
-      </span>
-    `;
-
-    contenedor.appendChild(elemento);
-  });
-
-  actualizarResumen(carrito);
-});
-
-function actualizarResumen(carrito) {
-  const subtotal = carrito.reduce(
-    (total, producto) =>
-      total + Number(producto.precio) * Number(producto.cantidad),
-    0
-  );
-
-  const envioSeleccionado = document.querySelector(
-    'input[name="envio"]:checked'
-  );
-
-  let costoEnvio = 0;
-
-  if (envioSeleccionado) {
-    costoEnvio = envioSeleccionado.value === "express" ? 150 : 80;
-  }
-
-  const total = subtotal + costoEnvio;
-
-  const filas = document.querySelectorAll(
-    ".checkout-layout-static aside .summary-row"
-  );
-
-  if (filas.length >= 3) {
-    filas[0].querySelector("span").textContent = formatoMoneda(subtotal);
-    filas[1].querySelector("span").textContent = formatoMoneda(costoEnvio);
-    filas[2].querySelector("span").textContent = formatoMoneda(total);
-  }
-}
-
-document.addEventListener("change", (evento) => {
-  if (evento.target.name === "envio") {
-    const carrito = JSON.parse(localStorage.getItem("rollhaven_carrito")) || [];
-
-    actualizarResumen(carrito);
-  }
-});
+const COSTOS_ENVIO = {
+  estandar: 80,
+  express: 150,
+};
 
 function formatoMoneda(cantidad) {
   return new Intl.NumberFormat("es-MX", {
@@ -82,63 +12,160 @@ function formatoMoneda(cantidad) {
   }).format(cantidad);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const sesion = JSON.parse(localStorage.getItem("rollhaven_sesion"));
+async function cargarCheckout() {
+  try {
+    const sesion = await usuarioService.obtenerSesion();
 
-  if (!sesion) {
-    return;
+    if (!sesion) {
+      mostrarAlerta("Debes iniciar sesión para comprar.", "error");
+      return;
+    }
+
+    carritoCheckout = await carritoService.obtenerCarrito();
+
+    if (carritoCheckout.length === 0) {
+      document.getElementById("checkout-productos").innerHTML = `
+        <div class="empty-space">
+          <div>
+            <strong>Tu carrito está vacío</strong>
+            <p>Agrega productos antes de continuar.</p>
+          </div>
+        </div>
+      `;
+
+      const boton = document.getElementById("confirmar-pedido");
+      if (boton) boton.disabled = true;
+
+      return;
+    }
+
+    mostrarProductosCheckout();
+    await cargarDatosUsuario();
+    actualizarResumen();
+  } catch (error) {
+    console.error("Error al cargar el checkout:", error);
+    mostrarAlerta("No se pudo cargar el checkout.", "error");
   }
+}
 
-  const usuarios = JSON.parse(localStorage.getItem("rollhaven_usuarios")) || [];
+function mostrarProductosCheckout() {
+  const contenedor = document.getElementById("checkout-productos");
+
+  if (!contenedor) return;
+
+  contenedor.innerHTML = "";
+
+  carritoCheckout.forEach((producto) => {
+    const elemento = document.createElement("div");
+    elemento.className = "checkout-producto";
+
+    const nombre = document.createElement("strong");
+    nombre.textContent = producto.nombre;
+
+    const cantidad = document.createElement("span");
+    cantidad.textContent = `${producto.cantidad} × ${formatoMoneda(producto.precio)}`;
+
+    elemento.append(nombre, cantidad);
+    contenedor.appendChild(elemento);
+  });
+}
+
+async function cargarDatosUsuario() {
+  const sesion = await usuarioService.obtenerSesion();
+
+  if (!sesion) return;
+
+  const usuarios = await usuarioService.obtenerUsuarios();
 
   const usuario = usuarios.find(
-    (item) => String(item.id) === String(sesion.id),
+    (item) => Number(item.id) === Number(sesion.id),
   );
 
-  if (!usuario) {
-    return;
-  }
+  if (!usuario) return;
 
   const nombre = document.querySelector('[name="nombrecompleto"]');
   const telefono = document.querySelector('[name="telfono"]');
 
   if (nombre) {
-    nombre.value = usuario.nombre || "";
+    nombre.value = `${usuario.nombre || ""} ${usuario.apellido || ""}`.trim();
   }
 
   if (telefono) {
     telefono.value = usuario.telefono || "";
   }
-});
+}
+
+function obtenerSubtotal() {
+  return carritoCheckout.reduce(
+    (total, producto) => total + producto.subtotal,
+    0,
+  );
+}
+
+function obtenerCostoEnvio() {
+  const seleccionado = document.querySelector('input[name="envio"]:checked');
+
+  return seleccionado ? COSTOS_ENVIO[seleccionado.value] || 0 : 0;
+}
 
 function actualizarResumen() {
+  const subtotal = obtenerSubtotal();
+  const costoEnvio = obtenerCostoEnvio();
+  const total = subtotal + costoEnvio;
+
+  const subtotalElemento = document.getElementById("checkout-subtotal");
+  const envioElemento = document.getElementById("checkout-envio");
+  const totalElemento = document.getElementById("checkout-total");
+  const resumenTotal = document.getElementById("resumen-total");
+
+  if (subtotalElemento) {
+    subtotalElemento.textContent = formatoMoneda(subtotal);
+  }
+
+  if (envioElemento) {
+    envioElemento.textContent = formatoMoneda(costoEnvio);
+  }
+
+  if (totalElemento) {
+    totalElemento.textContent = formatoMoneda(total);
+  }
+
+  if (resumenTotal) {
+    resumenTotal.textContent = formatoMoneda(total);
+  }
+
+  actualizarConfirmacion();
+}
+
+function actualizarConfirmacion() {
   const direccion = document.getElementById("resumen-direccion");
   const envio = document.getElementById("resumen-envio");
   const pago = document.getElementById("resumen-pago");
-  const total = document.getElementById("resumen-total");
 
-  const nombre = document.querySelector('[name="nombrecompleto"]')?.value.trim();
+  const nombre = document
+    .querySelector('[name="nombrecompleto"]')
+    ?.value.trim();
   const calle = document.querySelector('[name="direccin"]')?.value.trim();
+  const numero = document.querySelector('[name="numero"]')?.value.trim();
   const colonia = document.querySelector('[name="colonia"]')?.value.trim();
   const ciudad = document.querySelector('[name="ciudad"]')?.value.trim();
   const estado = document.querySelector('[name="estado"]')?.value.trim();
-  const codigoPostal = document.querySelector('[name="cdigopostal"]')?.value.trim();
+  const cp = document.querySelector('[name="cdigopostal"]')?.value.trim();
 
   const envioSeleccionado = document.querySelector(
     'input[name="envio"]:checked',
   );
 
-  const pagoSeleccionado = document.querySelector(
-    'input[name="pago"]:checked',
-  );
+  const pagoSeleccionado = document.querySelector('input[name="pago"]:checked');
 
   if (direccion) {
     const partes = [
       calle,
+      numero ? `N.º ${numero}` : "",
       colonia,
       ciudad,
       estado,
-      codigoPostal ? `C.P. ${codigoPostal}` : "",
+      cp ? `C.P. ${cp}` : "",
     ].filter(Boolean);
 
     direccion.textContent = partes.length
@@ -147,60 +174,116 @@ function actualizarResumen() {
   }
 
   if (envio) {
-    if (!envioSeleccionado) {
-      envio.textContent = "—";
-    } else {
-      envio.textContent =
-        envioSeleccionado.value === "express"
-          ? "Express"
-          : "Estándar";
-    }
+    envio.textContent = envioSeleccionado
+      ? envioSeleccionado.value === "express"
+        ? "Express"
+        : "Estándar"
+      : "—";
   }
 
   if (pago) {
-    if (!pagoSeleccionado) {
-      pago.textContent = "—";
-    } else {
-      const nombresPago = {
-        tarjeta: "Tarjeta",
-        transferencia: "Transferencia",
-        efectivo: "Efectivo",
-      };
+    const nombresPago = {
+      tarjeta: "Tarjeta",
+      transferencia: "Transferencia",
+      efectivo: "Efectivo",
+    };
 
-      pago.textContent =
-        nombresPago[pagoSeleccionado.value] || "—";
-    }
-  }
-
-  if (total) {
-    const carrito = obtenerCarrito();
-    const subtotal = carrito.reduce(
-      (total, producto) =>
-        total + producto.precio * producto.cantidad,
-      0,
-    );
-
-    const envioCosto =
-      envioSeleccionado?.value === "express" ? 99 : 0;
-
-    total.textContent = formatoMoneda(subtotal + envioCosto);
+    pago.textContent = pagoSeleccionado
+      ? nombresPago[pagoSeleccionado.value]
+      : "—";
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const campos = document.querySelectorAll(
-    "#form-checkout input, #form-checkout textarea",
+async function confirmarPedido() {
+  const formulario = document.getElementById("form-checkout");
+
+  if (!formulario.checkValidity()) {
+    formulario.reportValidity();
+    return;
+  }
+
+  const envioSeleccionado = document.querySelector(
+    'input[name="envio"]:checked',
   );
 
-  campos.forEach((campo) => {
-    campo.addEventListener("input", actualizarResumen);
-  });
+  const pagoSeleccionado = document.querySelector('input[name="pago"]:checked');
 
-  document.querySelectorAll('input[name="envio"], input[name="pago"]').forEach(
-    (radio) => {
+  if (!envioSeleccionado) {
+    mostrarAlerta("Selecciona un método de envío.", "error");
+    return;
+  }
+
+  if (!pagoSeleccionado) {
+    mostrarAlerta("Selecciona un método de pago.", "error");
+    return;
+  }
+
+  const direccion = {
+    nombre_receptor: document
+      .querySelector('[name="nombrecompleto"]')
+      .value.trim(),
+    telefono: document.querySelector('[name="telfono"]').value.trim(),
+    calle: document.querySelector('[name="direccin"]').value.trim(),
+    numero: document.querySelector('[name="numero"]').value.trim(),
+    colonia: document.querySelector('[name="colonia"]').value.trim(),
+    ciudad: document.querySelector('[name="ciudad"]').value.trim(),
+    estado: document.querySelector('[name="estado"]').value.trim(),
+    codigo_postal: document.querySelector('[name="cdigopostal"]').value.trim(),
+    referencias: document.querySelector('[name="referencias"]').value.trim(),
+  };
+
+  const boton = document.getElementById("confirmar-pedido");
+
+  try {
+    boton.disabled = true;
+    boton.textContent = "Procesando pedido...";
+
+    const nuevaDireccion = await direccionService.agregarDireccion(direccion);
+
+    const pedido = await pedidoService.crearPedido(
+      nuevaDireccion.id,
+      obtenerCostoEnvio(),
+      pagoSeleccionado.value,
+    );
+
+    mostrarAlerta(`¡Pedido #${pedido.id} creado correctamente!`, "exito");
+
+    carritoCheckout = [];
+    mostrarProductosCheckout();
+    actualizarResumen();
+
+    formulario.reset();
+
+    document.getElementById("checkout-productos").innerHTML = `
+      <div class="empty-space">
+        <div>
+          <strong>Pedido realizado</strong>
+          <p>Gracias por comprar en Rollhaven.</p>
+        </div>
+      </div>
+    `;
+  } catch (error) {
+    mostrarAlerta(error.message, "error");
+  } finally {
+    boton.disabled = false;
+    boton.textContent = "Confirmar pedido";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  await cargarCheckout();
+
+  const formulario = document.getElementById("form-checkout");
+
+  formulario?.addEventListener("input", actualizarResumen);
+
+  document
+    .querySelectorAll('input[name="envio"], input[name="pago"]')
+    .forEach((radio) => {
       radio.addEventListener("change", actualizarResumen);
-    },
-  );
+    });
 
-  actualizarResumen();
+  document
+    .getElementById("confirmar-pedido")
+    ?.addEventListener("click", confirmarPedido);
 });

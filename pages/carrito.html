@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Carrito | Rollhaven</title>
     <link rel="stylesheet" href="../styles/styles.css" />
-    <script src="../scripts/carrito.js" defer></script>
   </head>
   <body>
     <header class="header">
@@ -27,18 +26,14 @@
           /><button type="button">Buscar</button>
         </form>
         <div class="header-actions">
-          <a href="cuenta.html" id="enlace-cuenta">
-            ♙<span>Mi cuenta</span>
-          </a>
+          <a href="cuenta.html" id="enlace-cuenta"> ♙<span>Mi cuenta</span> </a>
           <a href="carrito.html">🛒<span>Carrito</span></a>
         </div>
       </div>
       <nav>
         <a href="../index.html">Inicio</a>
         <a href="catalogo.html">Catálogo</a>
-        <a href="catalogo.html?categoria=Juegos%20de%20mesa"
-          >Juegos de mesa</a
-        >
+        <a href="catalogo.html?categoria=Juegos%20de%20mesa">Juegos de mesa</a>
         <a href="catalogo.html?categoria=Rompecabezas">Rompecabezas</a>
         <a href="catalogo.html?categoria=Estrategia">Estrategia</a>
       </nav>
@@ -98,7 +93,17 @@
         </div>
       </div>
     </footer>
+    <script src="../scripts/data/datos.js"></script>
+    <script src="../scripts/data/inicializar.js"></script>
+
+    <script src="../scripts/repositories/productoRepository.js"></script>
+    <script src="../scripts/repositories/carritoRepository.js"></script>
+
+    <script src="../scripts/services/productoService.js"></script>
+    <script src="../scripts/services/carritoService.js"></script>
+
     <script src="../scripts/alerta.js"></script>
     <script src="../scripts/inicio.js"></script>
+    <script src="../scripts/carrito.js"></script>
   </body>
 </html>

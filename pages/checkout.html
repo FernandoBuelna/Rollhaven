@@ -68,8 +68,13 @@
                 </label>
 
                 <label>
-                  Dirección
-                  <input type="text" name="direccin" placeholder="" />
+                  Calle
+                  <input type="text" name="direccin" required />
+                </label>
+
+                <label>
+                  Número exterior
+                  <input type="text" name="numero" required />
                 </label>
 
                 <label>
@@ -220,6 +225,22 @@
           <p>© 2026 Rollhaven. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <script src="../scripts/data/datos.js"></script>
+    <script src="../scripts/data/inicializar.js"></script>
+
+    <script src="../scripts/repositories/productoRepository.js"></script>
+    <script src="../scripts/repositories/carritoRepository.js"></script>
+    <script src="../scripts/repositories/usuarioRepository.js"></script>
+    <script src="../scripts/repositories/direccionRepository.js"></script>
+    <script src="../scripts/repositories/pedidoRepository.js"></script>
+
+    <script src="../scripts/services/productoService.js"></script>
+    <script src="../scripts/services/usuarioService.js"></script>
+    <script src="../scripts/services/carritoService.js"></script>
+    <script src="../scripts/services/direccionService.js"></script>
+    <script src="../scripts/services/inventarioService.js"></script>
+    <script src="../scripts/services/pedidoService.js"></script>
 
     <script src="../scripts/alerta.js"></script>
     <script src="../scripts/inicio.js"></script>

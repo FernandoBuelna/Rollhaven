@@ -10,11 +10,14 @@ if (sesion) {
 const enlaceCuenta = document.getElementById("enlace-cuenta");
 
 if (enlaceCuenta) {
-  if (sesion) {
-    enlaceCuenta.href = "cuenta.html";
-    enlaceCuenta.querySelector("span").textContent = "Mi cuenta";
-  } else {
-    enlaceCuenta.href = "login.html";
-    enlaceCuenta.querySelector("span").textContent = "Login / Registro";
-  }
+    const estamosEnPages = window.location.pathname.includes("/pages/");
+    const rutaBase = estamosEnPages ? "" : "pages/";
+
+    if (sesion) {
+        enlaceCuenta.href = `${rutaBase}cuenta.html`;
+        enlaceCuenta.querySelector("span").textContent = "Mi cuenta";
+    } else {
+        enlaceCuenta.href = `${rutaBase}login.html`;
+        enlaceCuenta.querySelector("span").textContent = "Login / Registro";
+    }
 }

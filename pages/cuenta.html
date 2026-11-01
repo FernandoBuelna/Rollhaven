@@ -52,7 +52,7 @@
           <section>
             <div class="panel" id="pedidos">
               <h2>Mis pedidos</h2>
-              <div id="historial-pedidos">
+              <div id="lista-pedidos">
                 <div class="empty-space" data-template="empty">
                   <div>
                     <strong>Sin contenido todavía</strong>
@@ -111,8 +111,17 @@
         </div>
       </div>
     </footer>
-    <script src="../scripts/inicio.js"></script>
+    <script src="../scripts/data/datos.js"></script>
+    <script src="../scripts/data/inicializar.js"></script>
+
+    <script src="../scripts/repositories/usuarioRepository.js"></script>
+    <script src="../scripts/repositories/pedidoRepository.js"></script>
+
+    <script src="../scripts/services/usuarioService.js"></script>
+    <script src="../scripts/services/pedidoService.js"></script>
+
     <script src="../scripts/alerta.js"></script>
+    <script src="../scripts/inicio.js"></script>
     <script src="../scripts/cuenta.js"></script>
   </body>
 </html>
