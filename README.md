@@ -1,15 +1,10 @@
-# Luddo Store
+# Rollhaven
 
-**Nombre del equipo:** Luddo
+**Nombre del Proyecto:** Rollhaven
 
-**Nombre de la tienda:** Luddo Store
-
-## Integrantes
+## Integrante
 
 - José Fernando Buelna Espinoza
-- Arturo Eduardo González Hoyos
-- José Manuel Moreno
-- Jesús Fabián Juárez Villa
 
 ## Tecnologías utilizadas
 
@@ -42,23 +37,3 @@ Filtros de productos por:
 - Número de jugadores.
 - Duración.
 - Categoría.
-
-## Responsabilidad de cada integrante
-
-**Jesús Fabián Juárez Villa**
-- Página principal.
-- Navegación.
-
-**José Manuel Moreno**
-- Catálogo de productos.
-- Tarjetas y detalle de productos.
-
-**Arturo Eduardo González Hoyos**
-- Carrito de compras.
-- Implementación de LocalStorage para el carrito.
-
-**José Fernando Buelna Espinoza**
-- Organización y coordinación del equipo.
-- Login y registro.
-- Filtros de productos.
-- Integración y pruebas del proyecto.
