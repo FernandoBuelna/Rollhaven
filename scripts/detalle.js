@@ -10,7 +10,8 @@ const productos = [
     jugadoresMax: 1,
     duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen: "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=900&q=80",
+    imagen:
+      "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=900&q=80",
     descripcion:
       "Set de dados poliédricos para tus aventuras de rol. Incluye dados de diferentes caras para utilizar en múltiples sistemas de juego.",
   },
@@ -26,7 +27,8 @@ const productos = [
     jugadoresMax: 8,
     duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen: "https://images.unsplash.com/photo-1606503153255-59d8b8b4c9b2?auto=format&fit=crop&w=900&q=80",
+    imagen:
+      "https://images.unsplash.com/photo-1606503153255-59d8b8b4c9b2?auto=format&fit=crop&w=900&q=80",
     descripcion:
       "Kit esencial para dirigir partidas de rol, con accesorios pensados para organizar encuentros y mantener la aventura bajo control.",
   },
@@ -42,7 +44,8 @@ const productos = [
     jugadoresMax: 6,
     duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=900&q=80",
+    imagen:
+      "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=900&q=80",
     descripcion:
       "Manual de referencia para jugadores que desean crear personajes, explorar mundos fantásticos y participar en nuevas aventuras.",
   },
@@ -58,7 +61,8 @@ const productos = [
     jugadoresMax: 1,
     duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen: "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=900&q=80",
+    imagen:
+      "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=900&q=80",
     descripcion:
       "Set de dados de edición especial inspirado en criaturas legendarias. Una pieza ideal para cualquier aventurero.",
   },
@@ -74,7 +78,8 @@ const productos = [
     jugadoresMax: null,
     duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen: "https://images.unsplash.com/photo-1577083552431-6e5fd01988a5?auto=format&fit=crop&w=900&q=80",
+    imagen:
+      "https://images.unsplash.com/photo-1577083552431-6e5fd01988a5?auto=format&fit=crop&w=900&q=80",
     descripcion:
       "Colección de miniaturas para representar a los aventureros de tu grupo durante las partidas.",
   },
@@ -90,7 +95,8 @@ const productos = [
     jugadoresMax: 8,
     duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80",
+    imagen:
+      "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80",
     descripcion:
       "Pantalla plegable para el director de juego, ideal para mantener tus notas y referencias fuera de la vista de los jugadores.",
   },
@@ -106,7 +112,8 @@ const productos = [
     jugadoresMax: 8,
     duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=900&q=80",
+    imagen:
+      "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=900&q=80",
     descripcion:
       "Mapa de fantasía para planificar viajes, descubrir territorios y representar escenarios durante tus aventuras.",
   },
@@ -122,7 +129,8 @@ const productos = [
     jugadoresMax: 7,
     duracionMinutos: 180,
     disponibilidad: "DISPONIBLE",
-    imagen: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
+    imagen:
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
     descripcion:
       "Juego de rol de fantasía medieval donde un grupo de aventureros deberá enfrentarse a criaturas, misterios y peligros.",
   },
@@ -138,7 +146,8 @@ const productos = [
     jugadoresMax: 6,
     duracionMinutos: 150,
     disponibilidad: "DISPONIBLE",
-    imagen: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80",
+    imagen:
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80",
     descripcion:
       "Juego de rol de ciencia ficción en el que los jugadores exploran sistemas desconocidos, colonias lejanas y mundos inexplorados.",
   },
@@ -154,7 +163,8 @@ const productos = [
     jugadoresMax: 1,
     duracionMinutos: null,
     disponibilidad: "PREVENTA",
-    imagen: "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?auto=format&fit=crop&w=900&q=80",
+    imagen:
+      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?auto=format&fit=crop&w=900&q=80",
     descripcion:
       "Set de dados con estética futurista para campañas de ciencia ficción, exploración espacial y aventuras tecnológicas.",
   },
@@ -200,48 +210,49 @@ function cargarCatalogo(lista = productos) {
     tarjeta.dataset.imagen = producto.imagen;
 
     tarjeta.innerHTML = `
-      <img
-        src="${producto.imagen}"
-        alt="${producto.nombre}"
-        loading="lazy"
-      >
+  <img
+    src="${producto.imagen}"
+    alt="${producto.nombre}"
+    loading="lazy"
+  >
 
-      <div class="product-card-body">
-        <span class="eyebrow">${producto.categoria}</span>
+  <div class="product-card-body">
+    <span class="eyebrow">${producto.categoria}</span>
 
-        <h3>${producto.nombre}</h3>
+    <h3>${producto.nombre}</h3>
 
-        <p class="subtle">
-          Edad: ${producto.edadMinima}+ |
-          ${textoJugadores(producto)} |
-          ${textoDuracion(producto)}
-        </p>
+    <p class="subtle">
+      Edad: ${producto.edadMinima}+ |
+      ${textoJugadores(producto)} |
+      ${textoDuracion(producto)}
+    </p>
 
-        <strong>$${producto.precio.toFixed(2)} MXN</strong>
+    <strong>$${producto.precio.toFixed(2)} MXN</strong>
 
-        <p class="subtle">
-          Stock: ${producto.stock}
-          ${producto.disponibilidad === "PREVENTA" ? " | PREVENTA" : ""}
-        </p>
+    <p class="subtle">
+      Stock: ${producto.stock}
+    </p>
+  </div>
 
-        <div class="product-actions">
-          <a
-            class="btn btn-outline"
-            href="detalle.html?id=${producto.id}"
-          >
-            Ver detalle
-          </a>
+  <div class="product-actions">
+    <span class="product-status">${producto.disponibilidad}</span>
 
-          <button
-            type="button"
-            class="btn"
-            data-agregar-carrito
-          >
-            Agregar al carrito
-          </button>
-        </div>
-      </div>
-    `;
+    <a
+      class="btn btn-outline"
+      href="detalle.html?id=${producto.id}"
+    >
+      Ver detalle
+    </a>
+
+    <button
+      type="button"
+      class="btn"
+      data-agregar-carrito
+    >
+      Agregar al carrito
+    </button>
+  </div>
+  `;
 
     listaProductos.appendChild(tarjeta);
   });

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Usuarios | Rollhaven Admin</title>
+    <link rel="stylesheet" href="../styles/admin.css" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <a class="admin-brand" href="../index.html"
+          ><img src="../assets/rollhaven-logo.png" alt="Rollhaven" /><span
+            ><strong>Rollhaven</strong><small>PANEL DE CONTROL</small></span
+          ></a
+        >
+        <div>
+          <p class="admin-nav-label">Administración</p>
+          <nav class="admin-nav">
+            <a class="" href="index.html"
+              ><span class="nav-icon">⌂</span>Dashboard</a
+            >
+            <a class="" href="productos.html"
+              ><span class="nav-icon">⚒</span>Productos</a
+            >
+            <a class="" href="categorias.html"
+              ><span class="nav-icon">▦</span>Categorías</a
+            >
+            <a class="" href="pedidos.html"
+              ><span class="nav-icon">▤</span>Pedidos</a
+            >
+            <a class="active" href="usuarios.html"
+              ><span class="nav-icon">♙</span>Usuarios</a
+            >
+            <a class="" href="analitica.html"
+              ><span class="nav-icon">◈</span>Analítica</a
+            >
+          </nav>
+        </div>
+        <div class="admin-sidebar-bottom">
+          <a href="../index.html">← Volver a la tienda</a>
+        </div>
+      </aside>
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div class="admin-breadcrumb">
+            Rollhaven / Administración / Usuarios
+          </div>
+          <div class="admin-user">
+            <span class="admin-avatar">R</span><span>Administrador</span>
+          </div>
+        </header>
+        <section class="admin-heading">
+          <h1>Usuarios</h1>
+          <p>Consulta las cuentas registradas en la tienda</p>
+        </section>
+
+        <section class="admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h2>Usuarios registrados</h2>
+              <p class="admin-panel-subtitle">
+                Datos ficticios para diseñar la administración.
+              </p>
+            </div>
+          </div>
+          <div class="admin-toolbar">
+            <input
+              class="admin-search"
+              placeholder="Buscar usuario..."
+            /><select class="admin-select">
+              <option>Todos los roles</option>
+              <option>Cliente</option>
+              <option>Administrador</option>
+            </select>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Usuario</th>
+                  <th>Correo</th>
+                  <th>Registro</th>
+                  <th>Pedidos</th>
+                  <th>Rol</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Aria Moonfall</strong></td>
+                  <td>aria@example.com</td>
+                  <td>12/08/2026</td>
+                  <td>5</td>
+                  <td>Cliente</td>
+                  <td>
+                    <span class="admin-status status-success">Activo</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Kael Draven</strong></td>
+                  <td>kael@example.com</td>
+                  <td>03/09/2026</td>
+                  <td>2</td>
+                  <td>Cliente</td>
+                  <td>
+                    <span class="admin-status status-success">Activo</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Lyra Storm</strong></td>
+                  <td>lyra@example.com</td>
+                  <td>19/09/2026</td>
+                  <td>8</td>
+                  <td>Cliente</td>
+                  <td>
+                    <span class="admin-status status-warning">Pendiente</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="admin-footer">
+          Rollhaven · Panel administrativo · Vista de demostración
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

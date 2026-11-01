@@ -1,4 +1,4 @@
-const CLAVE_CARRITO = "luddo_carrito";
+const CLAVE_CARRITO = "rollhaven_carrito";
 
 function obtenerCarrito() {
   try {

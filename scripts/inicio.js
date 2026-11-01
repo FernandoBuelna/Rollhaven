@@ -1,5 +1,5 @@
 
-const sesion = JSON.parse(localStorage.getItem("luddo_sesion"));
+const sesion = JSON.parse(localStorage.getItem("rollhaven_sesion"));
 
 if (sesion) {
   mostrarAlerta(`Bienvenido, ${sesion.nombre}.`, "exito");

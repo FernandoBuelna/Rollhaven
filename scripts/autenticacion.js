@@ -19,7 +19,7 @@ if (formRegistro) {
       return;
     }
 
-    const usuarios = JSON.parse(localStorage.getItem("luddo_usuarios")) || [];
+    const usuarios = JSON.parse(localStorage.getItem("rollhaven_usuarios")) || [];
 
     const correoExiste = usuarios.some((usuario) => usuario.correo === correo);
 
@@ -38,7 +38,7 @@ if (formRegistro) {
 
     usuarios.push(nuevoUsuario);
 
-    localStorage.setItem("luddo_usuarios", JSON.stringify(usuarios));
+    localStorage.setItem("rollhaven_usuarios", JSON.stringify(usuarios));
 
     mostrarAlerta("Cuenta creada correctamente.", "exito");
 
@@ -61,7 +61,7 @@ if (formLogin) {
 
     const mensaje = document.getElementById("mensaje-login");
 
-    const usuarios = JSON.parse(localStorage.getItem("luddo_usuarios")) || [];
+    const usuarios = JSON.parse(localStorage.getItem("rollhaven_usuarios")) || [];
 
     const usuarioEncontrado = usuarios.find(
       (usuario) =>
@@ -80,7 +80,7 @@ if (formLogin) {
       correo: usuarioEncontrado.correo,
     };
 
-    localStorage.setItem("luddo_sesion", JSON.stringify(sesion));
+    localStorage.setItem("rollhaven_sesion", JSON.stringify(sesion));
 
     window.location.href = "index.html";
   });

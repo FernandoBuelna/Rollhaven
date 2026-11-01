@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  const sesion = JSON.parse(localStorage.getItem("luddo_sesion"));
+  const sesion = JSON.parse(localStorage.getItem("rollhaven_sesion"));
 
   if (!sesion) {
     window.location.href = "login.html";
@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (nombre) nombre.value = sesion.nombre || "";
   if (correo) correo.value = sesion.correo || "";
 
-  const usuarios = JSON.parse(localStorage.getItem("luddo_usuarios")) || [];
+  const usuarios = JSON.parse(localStorage.getItem("rollhaven_usuarios")) || [];
 
   const usuario = usuarios.find(
     (usuario) => usuario.id === sesion.id
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const usuariosActualizados =
-        JSON.parse(localStorage.getItem("luddo_usuarios")) || [];
+        JSON.parse(localStorage.getItem("rollhaven_usuarios")) || [];
 
       const indice = usuariosActualizados.findIndex(
         (usuario) => usuario.id === sesion.id
@@ -53,14 +53,14 @@ document.addEventListener("DOMContentLoaded", () => {
       usuariosActualizados[indice].telefono = nuevoTelefono;
 
       localStorage.setItem(
-        "luddo_usuarios",
+        "rollhaven_usuarios",
         JSON.stringify(usuariosActualizados)
       );
 
       sesion.nombre = nuevoNombre;
 
       localStorage.setItem(
-        "luddo_sesion",
+        "rollhaven_sesion",
         JSON.stringify(sesion)
       );
 
@@ -76,7 +76,7 @@ if (botonCerrarSesion) {
   botonCerrarSesion.addEventListener("click", (evento) => {
     evento.preventDefault();
 
-    localStorage.removeItem("luddo_sesion");
+    localStorage.removeItem("rollhaven_sesion");
 
     window.location.href = "index.html";
   });

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedidos | Rollhaven Admin</title>
+<link rel="stylesheet" href="../styles/admin.css">
+</head>
+<body class="admin-body">
+<div class="admin-layout">
+<aside class="admin-sidebar">
+<a class="admin-brand" href="../index.html"><img src="../assets/rollhaven-logo.png" alt="Rollhaven"><span><strong>Rollhaven</strong><small>PANEL DE CONTROL</small></span></a>
+<div><p class="admin-nav-label">Administración</p><nav class="admin-nav"><a class="" href="index.html"><span class="nav-icon">⌂</span>Dashboard</a>
+<a class="" href="productos.html"><span class="nav-icon">⚒</span>Productos</a>
+<a class="" href="categorias.html"><span class="nav-icon">▦</span>Categorías</a>
+<a class="active" href="pedidos.html"><span class="nav-icon">▤</span>Pedidos</a>
+<a class="" href="usuarios.html"><span class="nav-icon">♙</span>Usuarios</a>
+<a class="" href="analitica.html"><span class="nav-icon">◈</span>Analítica</a></nav></div>
+<div class="admin-sidebar-bottom"><a href="../index.html">← Volver a la tienda</a></div>
+</aside>
+<main class="admin-main">
+<header class="admin-topbar"><div class="admin-breadcrumb">Rollhaven / Administración / Pedidos</div><div class="admin-user"><span class="admin-avatar">R</span><span>Administrador</span></div></header>
+<section class="admin-heading"><h1>Pedidos</h1><p>Consulta y da seguimiento a las compras realizadas</p></section>
+
+<section class="admin-panel"><div class="admin-panel-header"><div><h2>Todos los pedidos</h2><p class="admin-panel-subtitle">Registros ilustrativos, sin conexión a datos reales.</p></div></div><div class="admin-toolbar"><input class="admin-search" placeholder="Buscar pedido o cliente..."><select class="admin-select"><option>Todos los estados</option><option>Pendiente</option><option>En proceso</option><option>Enviado</option><option>Entregado</option><option>Cancelado</option></select></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Productos</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead><tbody><tr><td>#RH-1028</td><td>Aria Moonfall</td><td>31/10/2026</td><td>2</td><td>$1,250</td><td><span class="admin-status status-success">Entregado</span></td><td><a href="#">Detalle</a></td></tr><tr><td>#RH-1027</td><td>Kael Draven</td><td>30/10/2026</td><td>1</td><td>$890</td><td><span class="admin-status status-warning">En proceso</span></td><td><a href="#">Detalle</a></td></tr><tr><td>#RH-1026</td><td>Lyra Storm</td><td>29/10/2026</td><td>3</td><td>$2,140</td><td><span class="admin-status">Enviado</span></td><td><a href="#">Detalle</a></td></tr></tbody></table></div></section>
+
+<footer class="admin-footer">Rollhaven · Panel administrativo · Vista de demostración</footer>
+</main>
+</div>
+</body>
+</html>

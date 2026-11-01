@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100" viewBox="0 0 300 100">
+<defs><linearGradient id="brass" x2="0" y2="1"><stop stop-color="#f0d18a"/><stop offset=".22" stop-color="#bd914c"/><stop offset=".55" stop-color="#8b6335"/><stop offset=".82" stop-color="#c69a54"/><stop offset="1" stop-color="#624426"/></linearGradient></defs>
+<rect x="3" y="3" width="294" height="94" rx="12" fill="#292333" stroke="#302337" stroke-width="5"/>
+<rect x="7" y="7" width="286" height="86" rx="9" fill="url(#brass)" stroke="#f0d18a" stroke-width="2"/>
+<path d="M18 19H282M18 81H282" stroke="#fff0c3" stroke-opacity=".5" stroke-width="2"/>
+<path d="M25 27H275M25 73H275" stroke="#5d4028" stroke-opacity=".55" stroke-width="2"/>
+<circle cx="21" cy="20" r="4" fill="#503b2d" stroke="#f5d99c"/><circle cx="279" cy="20" r="4" fill="#503b2d" stroke="#f5d99c"/>
+<circle cx="21" cy="80" r="4" fill="#503b2d" stroke="#f5d99c"/><circle cx="279" cy="80" r="4" fill="#503b2d" stroke="#f5d99c"/>
+</svg>

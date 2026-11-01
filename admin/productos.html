@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productos | Rollhaven Admin</title>
+<link rel="stylesheet" href="../styles/admin.css">
+</head>
+<body class="admin-body">
+<div class="admin-layout">
+<aside class="admin-sidebar">
+<a class="admin-brand" href="../index.html"><img src="../assets/rollhaven-logo.png" alt="Rollhaven"><span><strong>Rollhaven</strong><small>PANEL DE CONTROL</small></span></a>
+<div><p class="admin-nav-label">Administración</p><nav class="admin-nav"><a class="" href="index.html"><span class="nav-icon">⌂</span>Dashboard</a>
+<a class="active" href="productos.html"><span class="nav-icon">⚒</span>Productos</a>
+<a class="" href="categorias.html"><span class="nav-icon">▦</span>Categorías</a>
+<a class="" href="pedidos.html"><span class="nav-icon">▤</span>Pedidos</a>
+<a class="" href="usuarios.html"><span class="nav-icon">♙</span>Usuarios</a>
+<a class="" href="analitica.html"><span class="nav-icon">◈</span>Analítica</a></nav></div>
+<div class="admin-sidebar-bottom"><a href="../index.html">← Volver a la tienda</a></div>
+</aside>
+<main class="admin-main">
+<header class="admin-topbar"><div class="admin-breadcrumb">Rollhaven / Administración / Productos</div><div class="admin-user"><span class="admin-avatar">R</span><span>Administrador</span></div></header>
+<section class="admin-heading"><h1>Productos</h1><p>Administra el catálogo, precios y disponibilidad</p></section>
+
+<section class="admin-panel"><div class="admin-panel-header"><div><h2>Catálogo de productos</h2><p class="admin-panel-subtitle">Datos de ejemplo; todavía no conectado a la base de datos.</p></div><button class="admin-button" type="button">+ Nuevo producto</button></div><div class="admin-toolbar"><input class="admin-search" placeholder="Buscar producto..."><select class="admin-select"><option>Todas las categorías</option><option>Manuales</option><option>Dados</option><option>Accesorios</option></select></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr></thead><tbody><tr><td><strong>Manual del aventurero</strong></td><td>Manuales</td><td>$699</td><td>12</td><td><span class="admin-status status-success">Activo</span></td><td class="admin-actions"><a href="#">Editar</a></td></tr><tr><td><strong>Set de dados arcanos</strong></td><td>Dados</td><td>$249</td><td>28</td><td><span class="admin-status status-success">Activo</span></td><td class="admin-actions"><a href="#">Editar</a></td></tr><tr><td><strong>Kit del Director de Juego</strong></td><td>Accesorios</td><td>$899</td><td>0</td><td><span class="admin-status status-danger">Agotado</span></td><td class="admin-actions"><a href="#">Editar</a></td></tr></tbody></table></div></section>
+<section class="admin-panel"><div class="admin-panel-header"><div><h2>Formulario de producto</h2><p class="admin-panel-subtitle">Estructura visual inicial para el futuro CRUD.</p></div></div><form class="admin-form-grid"><div class="admin-field"><label>Nombre del producto</label><input class="admin-input" placeholder="Nombre"></div><div class="admin-field"><label>Categoría</label><select class="admin-select"><option>Seleccionar categoría</option></select></div><div class="admin-field"><label>Precio</label><input class="admin-input" type="number" placeholder="0.00"></div><div class="admin-field"><label>Existencias</label><input class="admin-input" type="number" placeholder="0"></div><div class="admin-field full"><label>Descripción</label><textarea class="admin-textarea" placeholder="Descripción"></textarea></div><div class="admin-field full"><button class="admin-button" type="button">Guardar producto</button></div></form></section>
+
+<footer class="admin-footer">Rollhaven · Panel administrativo · Vista de demostración</footer>
+</main>
+</div>
+</body>
+</html>

@@ -3,17 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Carrito | Luddo Store</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script src="scripts/carrito.js" defer></script>
+    <title>Carrito | Rollhaven</title>
+    <link rel="stylesheet" href="../styles/styles.css" />
+    <script src="../scripts/carrito.js" defer></script>
   </head>
   <body>
     <header class="header">
       <div class="header-main">
-        <a class="logo" href="index.html" aria-label="Luddo Store"
-          ><span class="logo-image"
-            ><img src="assets/logo.png" alt="Luddo Store" /></span
-        ></a>
+        <a class="logo" href="../index.html" aria-label="Rollhaven">
+          <img
+            class="logo-rollhaven"
+            src="../assets/rollhaven-logo.png"
+            alt="Rollhaven"
+          />
+        </a>
         <form class="search" role="search">
           <span>⌕</span
           ><input
@@ -24,21 +27,25 @@
           /><button type="button">Buscar</button>
         </form>
         <div class="header-actions">
-          <a href="cuenta.html" id="enlace-cuenta"> ♙<span>Mi cuenta</span> </a>
+          <a href="cuenta.html" id="enlace-cuenta">
+            ♙<span>Mi cuenta</span>
+          </a>
           <a href="carrito.html">🛒<span>Carrito</span></a>
         </div>
       </div>
       <nav>
-        <a href="index.html">Inicio</a>
+        <a href="../index.html">Inicio</a>
         <a href="catalogo.html">Catálogo</a>
-        <a href="catalogo.html?categoria=Juegos%20de%20mesa">Juegos de mesa</a>
+        <a href="catalogo.html?categoria=Juegos%20de%20mesa"
+          >Juegos de mesa</a
+        >
         <a href="catalogo.html?categoria=Rompecabezas">Rompecabezas</a>
         <a href="catalogo.html?categoria=Estrategia">Estrategia</a>
       </nav>
     </header>
     <main class="page-shell">
       <div class="container">
-        <span class="eyebrow">LUDDO STORE</span>
+        <span class="eyebrow">ROLLHAVEN</span>
         <h1 class="page-title">Tu carrito</h1>
         <div class="cart-layout-static section-pad">
           <section class="panel">
@@ -83,15 +90,15 @@
     <footer class="footer-static">
       <div class="container footer-inner">
         <div>
-          <strong>LUDDO STORE</strong>
+          <strong>ROLLHAVEN</strong>
           <p>La diversión comienza aquí.</p>
         </div>
         <div>
-          <a href="catalogo.html">Catálogo</a>
+          <p>© 2026 Rollhaven. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>
-    <script src="scripts/alerta.js"></script>
-    <script src="scripts/inicio.js"></script>
+    <script src="../scripts/alerta.js"></script>
+    <script src="../scripts/inicio.js"></script>
   </body>
 </html>

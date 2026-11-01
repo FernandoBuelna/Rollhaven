@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const carrito = JSON.parse(localStorage.getItem("luddo_carrito")) || [];
+  const carrito = JSON.parse(localStorage.getItem("rollhaven_carrito")) || [];
 
   const contenedor = document.getElementById("checkout-productos");
 
@@ -69,7 +69,7 @@ function actualizarResumen(carrito) {
 
 document.addEventListener("change", (evento) => {
   if (evento.target.name === "envio") {
-    const carrito = JSON.parse(localStorage.getItem("luddo_carrito")) || [];
+    const carrito = JSON.parse(localStorage.getItem("rollhaven_carrito")) || [];
 
     actualizarResumen(carrito);
   }
@@ -83,13 +83,13 @@ function formatoMoneda(cantidad) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const sesion = JSON.parse(localStorage.getItem("luddo_sesion"));
+  const sesion = JSON.parse(localStorage.getItem("rollhaven_sesion"));
 
   if (!sesion) {
     return;
   }
 
-  const usuarios = JSON.parse(localStorage.getItem("luddo_usuarios")) || [];
+  const usuarios = JSON.parse(localStorage.getItem("rollhaven_usuarios")) || [];
 
   const usuario = usuarios.find(
     (item) => String(item.id) === String(sesion.id),
