@@ -41,6 +41,7 @@ async function cargarCheckout() {
 
     mostrarProductosCheckout();
     await cargarDatosUsuario();
+    await cargarDireccionesGuardadas();
     actualizarResumen();
   } catch (error) {
     console.error("Error al cargar el checkout:", error);
@@ -238,10 +239,22 @@ async function confirmarPedido() {
     boton.disabled = true;
     boton.textContent = "Procesando pedido...";
 
-    const nuevaDireccion = await direccionService.agregarDireccion(direccion);
+    const direccionSeleccionada = document.querySelector(
+      'input[name="direccion-guardada"]:checked',
+    );
+
+    let direccionPedido;
+
+    if (direccionSeleccionada) {
+      direccionPedido = await direccionService.obtenerDireccion(
+        Number(direccionSeleccionada.value),
+      );
+    } else {
+      direccionPedido = await direccionService.agregarDireccion(direccion);
+    }
 
     const pedido = await pedidoService.crearPedido(
-      nuevaDireccion.id,
+      direccionPedido.id,
       obtenerCostoEnvio(),
       pagoSeleccionado.value,
     );
@@ -287,3 +300,73 @@ document.addEventListener("DOMContentLoaded", async () => {
     .getElementById("confirmar-pedido")
     ?.addEventListener("click", confirmarPedido);
 });
+
+async function cargarDireccionesGuardadas() {
+  const contenedor = document.getElementById("direcciones-guardadas");
+
+  if (!contenedor) return;
+
+  try {
+    const sesion = await usuarioService.obtenerSesion();
+    const direcciones = await direccionService.obtenerDirecciones(sesion.id);
+
+    contenedor.innerHTML = "";
+
+    if (direcciones.length === 0) {
+      contenedor.innerHTML = `
+                <p class="subtle">
+                    No tienes direcciones guardadas. Completa el formulario para registrar una.
+                </p>
+            `;
+      return;
+    }
+
+    contenedor.innerHTML = `
+            <h3>Mis direcciones guardadas</h3>
+            <div id="lista-direcciones-checkout"></div>
+        `;
+
+    const lista = document.getElementById("lista-direcciones-checkout");
+
+    direcciones.forEach((direccion) => {
+      const elemento = document.createElement("label");
+
+      elemento.className = "choice";
+      elemento.innerHTML = `
+                <input type="radio" name="direccion-guardada" value="${direccion.id}">
+                <strong>${direccion.nombre_receptor}</strong>
+                <span>${direccion.calle} ${direccion.numero}, ${direccion.colonia}, ${direccion.ciudad}</span>
+            `;
+
+      lista.appendChild(elemento);
+    });
+
+    lista.addEventListener("change", (evento) => {
+      const idDireccion = Number(evento.target.value);
+
+      const direccion = direcciones.find((item) => item.id === idDireccion);
+
+      if (!direccion) return;
+
+      document.querySelector('[name="nombrecompleto"]').value =
+        direccion.nombre_receptor || "";
+      document.querySelector('[name="telfono"]').value =
+        direccion.telefono || "";
+      document.querySelector('[name="direccin"]').value = direccion.calle || "";
+      document.querySelector('[name="numero"]').value = direccion.numero || "";
+      document.querySelector('[name="colonia"]').value =
+        direccion.colonia || "";
+      document.querySelector('[name="ciudad"]').value = direccion.ciudad || "";
+      document.querySelector('[name="estado"]').value = direccion.estado || "";
+      document.querySelector('[name="cdigopostal"]').value =
+        direccion.codigo_postal || "";
+      document.querySelector('[name="referencias"]').value =
+        direccion.referencias || "";
+
+      actualizarResumen();
+    });
+  } catch (error) {
+    console.error("Error al cargar direcciones:", error);
+    mostrarAlerta("No se pudieron cargar las direcciones guardadas.", "error");
+  }
+}

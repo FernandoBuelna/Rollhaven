@@ -86,15 +86,76 @@
             </div>
             <div class="panel section-pad" id="direcciones">
               <h2>Direcciones guardadas</h2>
-              <div class="empty-space" data-template="empty">
-                <div>
-                  <strong>Sin contenido todavía</strong>
-                  <p>Sin direcciones registradas.</p>
+              <div id="lista-direcciones">
+                <div class="empty-space">
+                  <div>
+                    <strong>Sin direcciones todavía</strong>
+                    <p>Cuando registres una dirección aparecerá aquí.</p>
+                  </div>
                 </div>
               </div>
-              <button class="btn btn-outline section-pad" type="button">
+
+              <button
+                class="btn btn-outline section-pad"
+                type="button"
+                id="agregar-direccion"
+              >
                 Agregar dirección
               </button>
+              <div id="formulario-direccion" hidden>
+                <h3>Nueva dirección</h3>
+
+                <form id="form-direccion" class="form-grid-static">
+                  <label>
+                    Nombre del destinatario
+                    <input type="text" name="nombre_receptor" required />
+                  </label>
+
+                  <label>
+                    Teléfono
+                    <input type="tel" name="telefono" required />
+                  </label>
+
+                  <label>
+                    Calle
+                    <input type="text" name="calle" required />
+                  </label>
+
+                  <label>
+                    Número exterior
+                    <input type="text" name="numero" required />
+                  </label>
+
+                  <label>
+                    Colonia
+                    <input type="text" name="colonia" required />
+                  </label>
+
+                  <label>
+                    Ciudad
+                    <input type="text" name="ciudad" required />
+                  </label>
+
+                  <label>
+                    Estado
+                    <input type="text" name="estado" required />
+                  </label>
+
+                  <label>
+                    Código postal
+                    <input type="text" name="codigo_postal" required />
+                  </label>
+
+                  <label>
+                    Referencias
+                    <input type="text" name="referencias" />
+                  </label>
+
+                  <button type="submit" class="btn btn-primary">
+                    Guardar dirección
+                  </button>
+                </form>
+              </div>
             </div>
           </section>
         </div>
@@ -116,8 +177,10 @@
 
     <script src="../scripts/repositories/usuarioRepository.js"></script>
     <script src="../scripts/repositories/pedidoRepository.js"></script>
+    <script src="../scripts/repositories/direccionRepository.js"></script>
 
     <script src="../scripts/services/usuarioService.js"></script>
+    <script src="../scripts/services/direccionService.js"></script>
     <script src="../scripts/services/pedidoService.js"></script>
 
     <script src="../scripts/alerta.js"></script>
