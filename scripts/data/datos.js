@@ -27,8 +27,7 @@ const productosIniciales = [
     jugadoresMax: 8,
     duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen:
-      "https://images.unsplash.com/photo-1606503153255-59d8b8b4c9b2?auto=format&fit=crop&w=900&q=80",
+    imagen:"/assets/kit-director-juego.webp",
     descripcion:
       "Kit esencial para dirigir partidas de rol, con accesorios pensados para organizar encuentros y mantener la aventura bajo control.",
   },
@@ -78,8 +77,7 @@ const productosIniciales = [
     jugadoresMax: null,
     duracionMinutos: null,
     disponibilidad: "DISPONIBLE",
-    imagen:
-      "https://images.unsplash.com/photo-1577083552431-6e5fd01988a5?auto=format&fit=crop&w=900&q=80",
+    imagen:"/assets/miniaturas-aventureros.jpg",
     descripcion:
       "Colección de miniaturas para representar a los aventureros de tu grupo durante las partidas.",
   },
