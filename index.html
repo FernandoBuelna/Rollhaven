@@ -23,7 +23,7 @@
             name="q"
             placeholder="¿Qué juego estás buscando?"
             aria-label="Buscar juegos"
-          /><button type="button">Buscar</button>
+          /><button type="submit">Buscar</button>
         </form>
         <div class="header-actions">
           <a href="pages/login.html" id="enlace-cuenta"
@@ -35,9 +35,16 @@
       <nav>
         <a href="index.html">Inicio</a>
         <a href="pages/catalogo.html">Catálogo</a>
-        <a href="pages/catalogo.html?categoria=Juegos%20de%20mesa">Juegos de mesa</a>
-        <a href="pages/catalogo.html?categoria=Rompecabezas">Rompecabezas</a>
-        <a href="pages/catalogo.html?categoria=Estrategia">Estrategia</a>
+        <a href="pages/catalogo.html?categoria=Dados">Dados</a>
+        <a href="pages/catalogo.html?categoria=Accesorios">Accesorios</a>
+        <a href="pages/catalogo.html?categoria=Manuales">Manuales</a>
+        <a href="pages/catalogo.html?categoria=Miniaturas">Miniaturas</a>
+        <a href="pages/catalogo.html?categoria=Juegos%20de%20rol"
+          >Juegos de rol</a
+        >
+        <a href="pages/catalogo.html?categoria=Rol%20futurista"
+          >Rol futurista</a
+        >
       </nav>
     </header>
     <main>
@@ -51,7 +58,7 @@
               rgba(49, 83, 58, 0.86) 45%,
               rgba(38, 21, 15, 0.12)
             ),
-            url(&quot;https://images.unsplash.com/photo-1629760946220-5693ee4c46ac?auto=format&fit=crop&w=1100&q=85&quot;);
+            url(&quot;assets/hero-static.png&quot;);
         "
       >
         <div class="container">
@@ -72,79 +79,20 @@
         </div>
       </section>
       <section class="container home-block">
-        <span class="eyebrow">EXPLORA</span>
-        <h2>Juega a tu manera</h2>
-        <div class="tiles">
-          <a
-            class="tile"
-            href="pages/catalogo.html"
-            style="
-              background-image:
-                linear-gradient(
-                  0deg,
-                  rgba(27, 19, 15, 0.84),
-                  rgba(27, 19, 15, 0.07)
-                ),
-                url(&quot;https://images.unsplash.com/photo-1606167668584-78701c57f13d?auto=format&fit=crop&w=1100&q=85&quot;);
-            "
-            >Juegos de mesa</a
-          ><a
-            class="tile"
-            href="pages/catalogo.html"
-            style="
-              background-image:
-                linear-gradient(
-                  0deg,
-                  rgba(27, 19, 15, 0.84),
-                  rgba(27, 19, 15, 0.07)
-                ),
-                url(&quot;https://images.unsplash.com/photo-1706589398281-25f3563b3253?auto=format&fit=crop&w=1100&q=85&quot;);
-            "
-            >Rompecabezas</a
-          ><a
-            class="tile"
-            href="pages/catalogo.html"
-            style="
-              background-image:
-                linear-gradient(
-                  0deg,
-                  rgba(27, 19, 15, 0.84),
-                  rgba(27, 19, 15, 0.07)
-                ),
-                url(&quot;https://images.unsplash.com/photo-1695480542225-bc22cac128d0?auto=format&fit=crop&w=1100&q=85&quot;);
-            "
-            >Estrategia</a
-          ><a
-            class="tile"
-            href="pages/catalogo.html"
-            style="
-              background-image:
-                linear-gradient(
-                  0deg,
-                  rgba(27, 19, 15, 0.84),
-                  rgba(27, 19, 15, 0.07)
-                ),
-                url(&quot;https://images.unsplash.com/photo-1611891487122-207579d67d98?auto=format&fit=crop&w=1100&q=85&quot;);
-            "
-            >Educativos</a
-          >
-        </div>
-      </section>
-      <section class="container home-block">
         <span class="eyebrow">CATÁLOGO</span>
         <h2>Productos destacados</h2>
 
         <div class="product-grid">
           <article class="product-card">
             <img
-              src="https://i.pinimg.com/originals/95/df/89/95df89d280b9fc2fecc61c4222884d71.jpg"
-              alt="Ajedrez de Madera"
+              src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=900&q=80"
+              alt="Set de Dados del Aventurero"
               loading="lazy"
             />
             <div class="product-card-body">
-              <span class="eyebrow">CLÁSICOS</span>
-              <h3>Ajedrez de Madera</h3>
-              <strong>$499.00 MXN</strong>
+              <span class="eyebrow">DADOS</span>
+              <h3>Set de Dados del Aventurero</h3>
+              <strong>$349.00 MXN</strong>
               <a class="btn btn-outline" href="pages/detalle.html?id=1">
                 Ver producto
               </a>
@@ -153,14 +101,14 @@
 
           <article class="product-card">
             <img
-              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUXLyp1_oQPlHP_q6muoFaheO249fbOs7rjPeAJaBY9g&s=10"
-              alt="Jenga"
+              src="https://images.unsplash.com/photo-1606503153255-59d8b8b4c9b2?auto=format&fit=crop&w=900&q=80"
+              alt="Kit del Director de Juego"
               loading="lazy"
             />
             <div class="product-card-body">
-              <span class="eyebrow">FAMILIARES</span>
-              <h3>Jenga</h3>
-              <strong>$399.00 MXN</strong>
+              <span class="eyebrow">ACCESORIOS</span>
+              <h3>Kit del Director de Juego</h3>
+              <strong>$799.00 MXN</strong>
               <a class="btn btn-outline" href="pages/detalle.html?id=2">
                 Ver producto
               </a>
@@ -169,15 +117,15 @@
 
           <article class="product-card">
             <img
-              src="https://m.media-amazon.com/images/I/71cdMOURE9L._AC_UL480_FMwebp_QL65_.jpg"
-              alt="Código Secreto"
+              src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=900&q=80"
+              alt="Manual del Aventurero"
               loading="lazy"
             />
             <div class="product-card-body">
-              <span class="eyebrow">ESTRATEGIA</span>
-              <h3>Código Secreto</h3>
-              <strong>$549.00 MXN</strong>
-              <a class="btn btn-outline" href="pages/detalle.html?id=4">
+              <span class="eyebrow">MANUALES</span>
+              <h3>Manual del Aventurero</h3>
+              <strong>$899.00 MXN</strong>
+              <a class="btn btn-outline" href="pages/detalle.html?id=3">
                 Ver producto
               </a>
             </div>
@@ -185,15 +133,15 @@
 
           <article class="product-card">
             <img
-              src="https://tse4.mm.bing.net/th/id/OIP.syKlNXmVbJiFPvxtEFe-bAHaHa?pid=Api"
-              alt="Virus! 2"
+              src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=900&q=80"
+              alt="Set de Dados Dragón"
               loading="lazy"
             />
             <div class="product-card-body">
-              <span class="eyebrow">FAMILIARES</span>
-              <h3>Virus! 2</h3>
-              <strong>$279.00 MXN</strong>
-              <a class="btn btn-outline" href="pages/detalle.html?id=7">
+              <span class="eyebrow">DADOS</span>
+              <h3>Set de Dados Dragón</h3>
+              <strong>$499.00 MXN</strong>
+              <a class="btn btn-outline" href="pages/detalle.html?id=4">
                 Ver producto
               </a>
             </div>
@@ -220,5 +168,6 @@
     </footer>
     <script src="scripts/alerta.js"></script>
     <script src="scripts/inicio.js"></script>
+    <script src="scripts/busqueda.js"></script>
   </body>
 </html>

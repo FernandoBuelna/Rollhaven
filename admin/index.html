@@ -1,37 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panel principal | Rollhaven Admin</title>
-<link rel="stylesheet" href="../styles/admin.css">
-</head>
-<body class="admin-body">
-<div class="admin-layout">
-<aside class="admin-sidebar">
-<a class="admin-brand" href="../index.html"><img src="../assets/rollhaven-logo.png" alt="Rollhaven"><span><strong>Rollhaven</strong><small>PANEL DE CONTROL</small></span></a>
-<div><p class="admin-nav-label">Administración</p><nav class="admin-nav"><a class="active" href="index.html"><span class="nav-icon">⌂</span>Dashboard</a>
-<a class="" href="productos.html"><span class="nav-icon">⚒</span>Productos</a>
-<a class="" href="categorias.html"><span class="nav-icon">▦</span>Categorías</a>
-<a class="" href="pedidos.html"><span class="nav-icon">▤</span>Pedidos</a>
-<a class="" href="usuarios.html"><span class="nav-icon">♙</span>Usuarios</a>
-<a class="" href="analitica.html"><span class="nav-icon">◈</span>Analítica</a></nav></div>
-<div class="admin-sidebar-bottom"><a href="../index.html">← Volver a la tienda</a></div>
-</aside>
-<main class="admin-main">
-<header class="admin-topbar"><div class="admin-breadcrumb">Rollhaven / Administración / Panel principal</div><div class="admin-user"><span class="admin-avatar">R</span><span>Administrador</span></div></header>
-<section class="admin-heading"><h1>Panel principal</h1><p>Resumen general de la actividad de Rollhaven</p></section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel principal | Rollhaven Admin</title>
+    <link rel="stylesheet" href="../styles/admin.css" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <a class="admin-brand" href="../index.html">
+          <img src="../assets/rollhaven-logo.png" alt="Rollhaven" />
+          <span><strong>Rollhaven</strong><small>PANEL DE CONTROL</small></span>
+        </a>
+        <div>
+          <p class="admin-nav-label">Administración</p>
+          <nav class="admin-nav">
+            <a class="active" href="index.html"
+              ><span class="nav-icon">⌂</span>Dashboard</a
+            >
+            <a href="productos.html"
+              ><span class="nav-icon">⚒</span>Productos</a
+            >
+            <a href="categorias.html"
+              ><span class="nav-icon">▦</span>Categorías</a
+            >
+            <a href="pedidos.html"><span class="nav-icon">▤</span>Pedidos</a>
+            <a href="usuarios.html"><span class="nav-icon">♙</span>Usuarios</a>
+          </nav>
+        </div>
+        <div class="admin-sidebar-bottom">
+          <a href="../index.html">← Volver a la tienda</a>
+        </div>
+      </aside>
 
-<div class="admin-grid">
-<article class="admin-card"><div class="admin-card-label">Ventas del mes</div><div class="admin-card-value">$24,850</div><div class="admin-card-note">Datos de demostración</div></article>
-<article class="admin-card"><div class="admin-card-label">Pedidos</div><div class="admin-card-value">128</div><div class="admin-card-note">Datos de demostración</div></article>
-<article class="admin-card"><div class="admin-card-label">Productos activos</div><div class="admin-card-value">46</div><div class="admin-card-note">Catálogo de ejemplo</div></article>
-<article class="admin-card"><div class="admin-card-label">Usuarios registrados</div><div class="admin-card-value">312</div><div class="admin-card-note">Datos de demostración</div></article></div>
-<section class="admin-panel"><div class="admin-panel-header"><div><h2>Pedidos recientes</h2><p class="admin-panel-subtitle">Actividad ficticia para visualizar el panel</p></div><a class="admin-button-secondary" href="pedidos.html">Ver pedidos</a></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th></tr></thead><tbody><tr><td>#RH-1028</td><td>Aria Moonfall</td><td>31 oct. 2026</td><td>$1,250</td><td><span class="admin-status status-success">Entregado</span></td></tr><tr><td>#RH-1027</td><td>Kael Draven</td><td>30 oct. 2026</td><td>$890</td><td><span class="admin-status status-warning">En proceso</span></td></tr><tr><td>#RH-1026</td><td>Lyra Storm</td><td>29 oct. 2026</td><td>$2,140</td><td><span class="admin-status">Enviado</span></td></tr></tbody></table></div></section>
-<section class="admin-panel"><h2>Accesos rápidos</h2><div class="admin-toolbar" style="margin-top:16px"><a class="admin-button" href="productos.html">Gestionar productos</a><a class="admin-button-secondary" href="categorias.html">Categorías</a><a class="admin-button-secondary" href="analitica.html">Analítica</a></div></section>
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div class="admin-breadcrumb">
+            Rollhaven / Administración / Panel principal
+          </div>
+          <div class="admin-user">
+            <span class="admin-avatar">R</span>
+            <span>Administrador</span>
+            <button
+              type="button"
+              class="admin-button-secondary"
+              id="cerrar-sesion"
+            >
+              Cerrar sesión
+            </button>
+          </div>
+        </header>
 
-<footer class="admin-footer">Rollhaven · Panel administrativo · Vista de demostración</footer>
-</main>
-</div>
-</body>
+        <section class="admin-heading">
+          <h1>Panel principal</h1>
+          <p>Resumen general de la actividad de Rollhaven</p>
+        </section>
+
+        <div class="admin-grid">
+          <article class="admin-card">
+            <div class="admin-card-label">Ventas totales</div>
+            <div class="admin-card-value" id="total-ventas">$0.00</div>
+            <div class="admin-card-note">Pedidos no cancelados</div>
+          </article>
+          <article class="admin-card">
+            <div class="admin-card-label">Pedidos</div>
+            <div class="admin-card-value" id="total-pedidos">0</div>
+            <div class="admin-card-note">Pedidos registrados</div>
+          </article>
+          <article class="admin-card">
+            <div class="admin-card-label">Productos</div>
+            <div class="admin-card-value" id="total-productos">0</div>
+            <div class="admin-card-note">En el catálogo</div>
+          </article>
+          <article class="admin-card">
+            <div class="admin-card-label">Usuarios</div>
+            <div class="admin-card-value" id="total-usuarios">0</div>
+            <div class="admin-card-note">Cuentas registradas</div>
+          </article>
+        </div>
+
+        <section class="admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h2>Pedidos recientes</h2>
+              <p class="admin-panel-subtitle">Últimas compras registradas.</p>
+            </div>
+            <a class="admin-button-secondary" href="pedidos.html"
+              >Ver pedidos</a
+            >
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Pedido</th>
+                  <th>Cliente</th>
+                  <th>Fecha</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-recientes"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-panel">
+          <h2>Accesos rápidos</h2>
+          <div class="admin-toolbar" style="margin-top: 16px">
+            <a class="admin-button-secondary" href="productos.html"
+              >Gestionar productos</a
+            >
+            <a class="admin-button-secondary" href="categorias.html"
+              >Categorías</a
+            >
+            <a class="admin-button-secondary" href="usuarios.html">Usuarios</a>
+          </div>
+        </section>
+
+        <footer class="admin-footer">Rollhaven · Panel administrativo</footer>
+      </main>
+    </div>
+
+    <script src="../scripts/data/datos.js"></script>
+    <script src="../scripts/data/inicializar.js"></script>
+    <script src="../scripts/admin/proteccion.js"></script>
+    <script src="../scripts/repositories/productoRepository.js"></script>
+    <script src="../scripts/repositories/usuarioRepository.js"></script>
+    <script src="../scripts/repositories/pedidoRepository.js"></script>
+    <script src="../scripts/admin/dashboard.js"></script>
+  </body>
 </html>

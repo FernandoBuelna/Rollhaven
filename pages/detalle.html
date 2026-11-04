@@ -23,7 +23,7 @@
             name="q"
             placeholder="¿Qué juego estás buscando?"
             aria-label="Buscar juegos"
-          /><button type="button">Buscar</button>
+          /><button type="submit">Buscar</button>
         </form>
         <div class="header-actions">
           <a href="cuenta.html" id="enlace-cuenta"> ♙<span>Mi cuenta</span> </a>
@@ -33,15 +33,21 @@
       <nav>
         <a href="../index.html">Inicio</a>
         <a href="catalogo.html">Catálogo</a>
-        <a href="catalogo.html?categoria=Juegos%20de%20mesa">Juegos de mesa</a>
-        <a href="catalogo.html?categoria=Rompecabezas">Rompecabezas</a>
-        <a href="catalogo.html?categoria=Estrategia">Estrategia</a>
+        <a href="catalogo.html?categoria=Dados">Dados</a>
+        <a href="catalogo.html?categoria=Accesorios">Accesorios</a>
+        <a href="catalogo.html?categoria=Manuales">Manuales</a>
+        <a href="catalogo.html?categoria=Miniaturas">Miniaturas</a>
+        <a href="catalogo.html?categoria=Juegos%20de%20rol">Juegos de rol</a>
+        <a href="catalogo.html?categoria=Rol%20futurista">Rol futurista</a>
       </nav>
     </header>
     <main class="page-shell">
       <div class="container">
         <span class="eyebrow">ROLLHAVEN</span>
         <h1 class="page-title">Detalle del producto</h1>
+        <a href="catalogo.html" class="btn btn-outline">
+          ← Volver al catálogo
+        </a>
         <div class="detail-layout-static section-pad">
           <section>
             <div class="placeholder detail-main-image" id="imagen-producto">
@@ -161,5 +167,6 @@
     <script src="../scripts/detalle.js"></script>
     <script src="../scripts/alerta.js"></script>
     <script src="../scripts/inicio.js"></script>
+    <script src="../scripts/busqueda.js"></script>
   </body>
 </html>

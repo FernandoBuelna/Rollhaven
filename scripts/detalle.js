@@ -104,15 +104,52 @@ function cargarCatalogo(lista = productos) {
 }
 
 function aplicarFiltros() {
+  const parametros = new URLSearchParams(window.location.search);
+
+  const termino = (parametros.get("q") || "").trim().toLowerCase();
+
+  const productosCoincidentes = productos.filter((producto) => {
+    return (
+      producto.nombre.toLowerCase().includes(termino) ||
+      producto.categoria.toLowerCase().includes(termino) ||
+      (producto.descripcion || "").toLowerCase().includes(termino)
+    );
+  });
+
   if (typeof obtenerFiltrosSeleccionados !== "function") {
-    cargarCatalogo(productos);
+    cargarCatalogo(productosCoincidentes);
     return;
   }
 
   const filtros = obtenerFiltrosSeleccionados();
-  const productosFiltrados = filtrarProductos(productos, filtros);
 
-  cargarCatalogo(productosFiltrados);
+  const productosFiltrados = filtrarProductos(productosCoincidentes, filtros);
+
+  cargarCatalogo(ordenarProductos(productosFiltrados));
+}
+
+function ordenarProductos(lista) {
+  const selector = document.getElementById("orden-productos");
+
+  if (!selector) {
+    return lista;
+  }
+
+  const orden = selector.value;
+
+  switch (orden) {
+    case "precio-asc":
+      return [...lista].sort((a, b) => a.precio - b.precio);
+
+    case "precio-desc":
+      return [...lista].sort((a, b) => b.precio - a.precio);
+
+    case "nombre-asc":
+      return [...lista].sort((a, b) => a.nombre.localeCompare(b.nombre));
+
+    default:
+      return lista;
+  }
 }
 
 function cargarDetalleProducto() {
@@ -216,8 +253,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (checkboxCategoria) {
       checkboxCategoria.checked = true;
-      aplicarFiltros();
     }
+  }
+
+  if (categoriaURL || parametros.has("q")) {
+    aplicarFiltros();
   }
 
   const controlesFiltro = document.querySelectorAll(
@@ -231,6 +271,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     control.addEventListener("change", aplicarFiltros);
   });
 
+  const selectorOrden = document.getElementById("orden-productos");
+
+  if (selectorOrden) {
+    selectorOrden.addEventListener("change", aplicarFiltros);
+  }
+
   const botonLimpiar = document.querySelector(".filters .btn-outline");
 
   if (botonLimpiar) {
@@ -239,7 +285,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         control.checked = false;
       });
 
-      cargarCatalogo(productos);
+      aplicarFiltros();
     });
   }
 });

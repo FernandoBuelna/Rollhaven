@@ -23,7 +23,7 @@
             name="q"
             placeholder="¿Qué juego estás buscando?"
             aria-label="Buscar juegos"
-          /><button type="button">Buscar</button>
+          /><button type="submit">Buscar</button>
         </form>
         <div class="header-actions">
           <a href="cuenta.html" id="enlace-cuenta"> ♙<span>Mi cuenta</span> </a>
@@ -33,9 +33,12 @@
       <nav>
         <a href="../index.html">Inicio</a>
         <a href="catalogo.html">Catálogo</a>
-        <a href="catalogo.html?categoria=Juegos%20de%20mesa">Juegos de mesa</a>
-        <a href="catalogo.html?categoria=Rompecabezas">Rompecabezas</a>
-        <a href="catalogo.html?categoria=Estrategia">Estrategia</a>
+        <a href="catalogo.html?categoria=Dados">Dados</a>
+        <a href="catalogo.html?categoria=Accesorios">Accesorios</a>
+        <a href="catalogo.html?categoria=Manuales">Manuales</a>
+        <a href="catalogo.html?categoria=Miniaturas">Miniaturas</a>
+        <a href="catalogo.html?categoria=Juegos%20de%20rol">Juegos de rol</a>
+        <a href="catalogo.html?categoria=Rol%20futurista">Rol futurista</a>
       </nav>
     </header>
 
@@ -43,6 +46,9 @@
       <div class="container">
         <span class="eyebrow">ROLLHAVEN</span>
         <h1 class="page-title">Finalizar compra</h1>
+        <a href="carrito.html" class="btn btn-outline">
+          ← Volver al carrito
+        </a>
 
         <div class="stepper-static">
           <a class="active" href="#envio">1. Datos de envío</a>
@@ -148,40 +154,38 @@
             </div>
 
             <div class="panel section-pad" id="confirmacion">
-              <div class="panel section-pad" id="confirmacion">
-                <h2>Confirmación</h2>
+              <h2>Confirmación</h2>
 
-                <div id="resumen-confirmacion">
-                  <div class="summary-row">
-                    <b>Dirección de envío</b>
-                    <span id="resumen-direccion">—</span>
-                  </div>
-
-                  <div class="summary-row">
-                    <b>Tipo de envío</b>
-                    <span id="resumen-envio">—</span>
-                  </div>
-
-                  <div class="summary-row">
-                    <b>Método de pago</b>
-                    <span id="resumen-pago">—</span>
-                  </div>
-
-                  <div class="summary-row">
-                    <b>Total</b>
-                    <span id="resumen-total">—</span>
-                  </div>
+              <div id="resumen-confirmacion">
+                <div class="summary-row">
+                  <b>Dirección de envío</b>
+                  <span id="resumen-direccion">—</span>
                 </div>
 
-                <button
-                  type="button"
-                  id="confirmar-pedido"
-                  class="btn btn-primary"
-                  style="margin-top: 20px"
-                >
-                  Confirmar pedido
-                </button>
+                <div class="summary-row">
+                  <b>Tipo de envío</b>
+                  <span id="resumen-envio">—</span>
+                </div>
+
+                <div class="summary-row">
+                  <b>Método de pago</b>
+                  <span id="resumen-pago">—</span>
+                </div>
+
+                <div class="summary-row">
+                  <b>Total</b>
+                  <span id="resumen-total">—</span>
+                </div>
               </div>
+
+              <button
+                type="button"
+                id="confirmar-pedido"
+                class="btn btn-primary"
+                style="margin-top: 20px"
+              >
+                Confirmar pedido
+              </button>
             </div>
           </section>
 
@@ -226,6 +230,7 @@
         <div>
           <p>© 2026 Rollhaven. Todos los derechos reservados.</p>
         </div>
+      </div>
     </footer>
 
     <script src="../scripts/data/datos.js"></script>
@@ -246,6 +251,7 @@
 
     <script src="../scripts/alerta.js"></script>
     <script src="../scripts/inicio.js"></script>
+    <script src="../scripts/busqueda.js"></script>
     <script src="../scripts/carrito.js"></script>
     <script src="../scripts/checkout.js"></script>
   </body>

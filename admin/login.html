@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acceso administrativo | Rollhaven</title>
+    <link rel="stylesheet" href="../styles/admin.css" />
+  </head>
+  <body class="admin-body">
+    <main class="admin-login">
+      <div class="admin-login-panel">
+        <div class="admin-login-brand">
+          <img src="../assets/rollhaven-logo.png" alt="Rollhaven" />
+          <h1>Rollhaven</h1>
+          <p>PANEL DE ADMINISTRACIÓN</p>
+        </div>
+
+        <form id="form-login-admin">
+          <div class="admin-field">
+            <label for="correo-admin">Correo electrónico</label>
+            <input
+              class="admin-input"
+              type="email"
+              id="correo-admin"
+              required
+            />
+          </div>
+
+          <div class="admin-field">
+            <label for="contrasena-admin">Contraseña</label>
+            <input
+              class="admin-input"
+              type="password"
+              id="contrasena-admin"
+              required
+            />
+          </div>
+
+          <button type="submit" class="admin-button">Entrar al panel</button>
+        </form>
+
+        <a href="../index.html">← Volver a Rollhaven</a>
+      </div>
+    </main>
+
+    <script src="../scripts/data/datos.js"></script>
+    <script src="../scripts/data/inicializar.js"></script>
+    <script src="../scripts/repositories/usuarioRepository.js"></script>
+    <script src="../scripts/services/usuarioService.js"></script>
+    <script src="../scripts/alerta.js"></script>
+    <script src="../scripts/admin/login.js"></script>
+  </body>
+</html>

@@ -9,31 +9,23 @@
   <body class="admin-body">
     <div class="admin-layout">
       <aside class="admin-sidebar">
-        <a class="admin-brand" href="../index.html"
-          ><img src="../assets/rollhaven-logo.png" alt="Rollhaven" /><span
-            ><strong>Rollhaven</strong><small>PANEL DE CONTROL</small></span
-          ></a
-        >
+        <a class="admin-brand" href="../index.html">
+          <img src="../assets/rollhaven-logo.png" alt="Rollhaven" />
+          <span><strong>Rollhaven</strong><small>PANEL DE CONTROL</small></span>
+        </a>
         <div>
           <p class="admin-nav-label">Administración</p>
           <nav class="admin-nav">
-            <a class="" href="index.html"
-              ><span class="nav-icon">⌂</span>Dashboard</a
-            >
-            <a class="" href="productos.html"
+            <a href="index.html"><span class="nav-icon">⌂</span>Dashboard</a>
+            <a href="productos.html"
               ><span class="nav-icon">⚒</span>Productos</a
             >
-            <a class="" href="categorias.html"
+            <a href="categorias.html"
               ><span class="nav-icon">▦</span>Categorías</a
             >
-            <a class="" href="pedidos.html"
-              ><span class="nav-icon">▤</span>Pedidos</a
-            >
+            <a href="pedidos.html"><span class="nav-icon">▤</span>Pedidos</a>
             <a class="active" href="usuarios.html"
               ><span class="nav-icon">♙</span>Usuarios</a
-            >
-            <a class="" href="analitica.html"
-              ><span class="nav-icon">◈</span>Analítica</a
             >
           </nav>
         </div>
@@ -41,18 +33,28 @@
           <a href="../index.html">← Volver a la tienda</a>
         </div>
       </aside>
+
       <main class="admin-main">
         <header class="admin-topbar">
           <div class="admin-breadcrumb">
             Rollhaven / Administración / Usuarios
           </div>
           <div class="admin-user">
-            <span class="admin-avatar">R</span><span>Administrador</span>
+            <span class="admin-avatar">R</span>
+            <span>Administrador</span>
+            <button
+              type="button"
+              class="admin-button-secondary"
+              id="cerrar-sesion"
+            >
+              Cerrar sesión
+            </button>
           </div>
         </header>
+
         <section class="admin-heading">
           <h1>Usuarios</h1>
-          <p>Consulta las cuentas registradas en la tienda</p>
+          <p>Administra las cuentas registradas en Rollhaven</p>
         </section>
 
         <section class="admin-panel">
@@ -60,72 +62,54 @@
             <div>
               <h2>Usuarios registrados</h2>
               <p class="admin-panel-subtitle">
-                Datos ficticios para diseñar la administración.
+                Cuentas existentes en la tienda.
               </p>
             </div>
           </div>
+
           <div class="admin-toolbar">
             <input
+              id="buscar-usuario"
               class="admin-search"
-              placeholder="Buscar usuario..."
-            /><select class="admin-select">
-              <option>Todos los roles</option>
-              <option>Cliente</option>
-              <option>Administrador</option>
+              placeholder="Buscar por nombre o correo..."
+            />
+            <select id="filtrar-rol" class="admin-select">
+              <option value="">Todos los roles</option>
+              <option value="CLIENTE">Cliente</option>
+              <option value="ADMIN">Administrador</option>
             </select>
           </div>
+
           <div class="admin-table-wrap">
             <table class="admin-table">
               <thead>
                 <tr>
                   <th>Usuario</th>
                   <th>Correo</th>
-                  <th>Registro</th>
                   <th>Pedidos</th>
                   <th>Rol</th>
                   <th>Estado</th>
+                  <th>Acciones</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Aria Moonfall</strong></td>
-                  <td>aria@example.com</td>
-                  <td>12/08/2026</td>
-                  <td>5</td>
-                  <td>Cliente</td>
-                  <td>
-                    <span class="admin-status status-success">Activo</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>Kael Draven</strong></td>
-                  <td>kael@example.com</td>
-                  <td>03/09/2026</td>
-                  <td>2</td>
-                  <td>Cliente</td>
-                  <td>
-                    <span class="admin-status status-success">Activo</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>Lyra Storm</strong></td>
-                  <td>lyra@example.com</td>
-                  <td>19/09/2026</td>
-                  <td>8</td>
-                  <td>Cliente</td>
-                  <td>
-                    <span class="admin-status status-warning">Pendiente</span>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody id="tabla-usuarios"></tbody>
             </table>
           </div>
         </section>
 
-        <footer class="admin-footer">
-          Rollhaven · Panel administrativo · Vista de demostración
-        </footer>
+        <footer class="admin-footer">Rollhaven · Panel administrativo</footer>
       </main>
     </div>
+
+    <script src="../scripts/data/datos.js"></script>
+    <script src="../scripts/data/inicializar.js"></script>
+    <script src="../scripts/admin/proteccion.js"></script>
+
+    <script src="../scripts/repositories/usuarioRepository.js"></script>
+    <script src="../scripts/repositories/pedidoRepository.js"></script>
+    <script src="../scripts/services/usuarioService.js"></script>
+    <script src="../scripts/services/pedidoService.js"></script>
+    <script src="../scripts/alerta.js"></script>
+    <script src="../scripts/admin/usuarios.js"></script>
   </body>
 </html>

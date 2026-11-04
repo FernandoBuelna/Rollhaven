@@ -1,32 +1,162 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Categorías | Rollhaven Admin</title>
-<link rel="stylesheet" href="../styles/admin.css">
-</head>
-<body class="admin-body">
-<div class="admin-layout">
-<aside class="admin-sidebar">
-<a class="admin-brand" href="../index.html"><img src="../assets/rollhaven-logo.png" alt="Rollhaven"><span><strong>Rollhaven</strong><small>PANEL DE CONTROL</small></span></a>
-<div><p class="admin-nav-label">Administración</p><nav class="admin-nav"><a class="" href="index.html"><span class="nav-icon">⌂</span>Dashboard</a>
-<a class="" href="productos.html"><span class="nav-icon">⚒</span>Productos</a>
-<a class="active" href="categorias.html"><span class="nav-icon">▦</span>Categorías</a>
-<a class="" href="pedidos.html"><span class="nav-icon">▤</span>Pedidos</a>
-<a class="" href="usuarios.html"><span class="nav-icon">♙</span>Usuarios</a>
-<a class="" href="analitica.html"><span class="nav-icon">◈</span>Analítica</a></nav></div>
-<div class="admin-sidebar-bottom"><a href="../index.html">← Volver a la tienda</a></div>
-</aside>
-<main class="admin-main">
-<header class="admin-topbar"><div class="admin-breadcrumb">Rollhaven / Administración / Categorías</div><div class="admin-user"><span class="admin-avatar">R</span><span>Administrador</span></div></header>
-<section class="admin-heading"><h1>Categorías</h1><p>Organiza los productos de Rollhaven por tipo</p></section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categorías | Rollhaven Admin</title>
+    <link rel="stylesheet" href="../styles/admin.css" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <a class="admin-brand" href="../index.html"
+          ><img src="../assets/rollhaven-logo.png" alt="Rollhaven" /><span
+            ><strong>Rollhaven</strong><small>PANEL DE CONTROL</small></span
+          ></a
+        >
+        <div>
+          <p class="admin-nav-label">Administración</p>
+          <nav class="admin-nav">
+            <a class="" href="index.html"
+              ><span class="nav-icon">⌂</span>Dashboard</a
+            >
+            <a class="" href="productos.html"
+              ><span class="nav-icon">⚒</span>Productos</a
+            >
+            <a class="active" href="categorias.html"
+              ><span class="nav-icon">▦</span>Categorías</a
+            >
+            <a class="" href="pedidos.html"
+              ><span class="nav-icon">▤</span>Pedidos</a
+            >
+            <a class="" href="usuarios.html"
+              ><span class="nav-icon">♙</span>Usuarios</a
+            >
+          </nav>
+        </div>
+        <div class="admin-sidebar-bottom">
+          <a href="../index.html">← Volver a la tienda</a>
+        </div>
+      </aside>
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div class="admin-breadcrumb">
+            Rollhaven / Administración / Categorías
+          </div>
+          <div class="admin-user">
+            <span class="admin-avatar">R</span>
+            <span>Administrador</span>
+            <button
+              type="button"
+              class="admin-button-secondary"
+              id="cerrar-sesion"
+            >
+              Cerrar sesión
+            </button>
+          </div>
+        </header>
+        <section class="admin-heading">
+          <h1>Categorías</h1>
+          <p>Organiza los productos de Rollhaven por tipo</p>
+        </section>
 
-<section class="admin-panel"><div class="admin-panel-header"><div><h2>Listado de categorías</h2><p class="admin-panel-subtitle">Categorías de ejemplo para el catálogo.</p></div><button class="admin-button" type="button">+ Nueva categoría</button></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Nombre</th><th>Descripción</th><th>Productos</th><th>Estado</th><th>Acciones</th></tr></thead><tbody><tr><td><strong>Manuales y libros</strong></td><td>Reglas, campañas y guías</td><td>14</td><td><span class="admin-status status-success">Activa</span></td><td><a href="#">Editar</a></td></tr><tr><td><strong>Dados</strong></td><td>Dados poliédricos y sets</td><td>18</td><td><span class="admin-status status-success">Activa</span></td><td><a href="#">Editar</a></td></tr><tr><td><strong>Accesorios</strong></td><td>Complementos para partidas</td><td>9</td><td><span class="admin-status status-success">Activa</span></td><td><a href="#">Editar</a></td></tr></tbody></table></div></section>
-<section class="admin-panel"><h2>Nueva categoría</h2><form class="admin-form-grid" style="margin-top:16px"><div class="admin-field"><label>Nombre</label><input class="admin-input" placeholder="Nombre de categoría"></div><div class="admin-field"><label>Estado</label><select class="admin-select"><option>Activa</option><option>Borrador</option></select></div><div class="admin-field full"><label>Descripción</label><textarea class="admin-textarea" placeholder="Descripción"></textarea></div><div class="admin-field full"><button class="admin-button" type="button">Guardar categoría</button></div></form></section>
+        <section class="admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h2>Listado de categorías</h2>
+              <p class="admin-panel-subtitle">
+                Administra las categorías del catálogo.
+              </p>
+            </div>
+            <button class="admin-button" id="btn-nueva-categoria" type="button">
+              + Nueva categoría
+            </button>
+          </div>
 
-<footer class="admin-footer">Rollhaven · Panel administrativo · Vista de demostración</footer>
-</main>
-</div>
-</body>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Descripción</th>
+                  <th>Productos</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-categorias"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Modal de categoría -->
+        <div class="admin-modal-overlay" id="modal-categoria">
+          <div class="admin-modal">
+            <div class="admin-panel-header">
+              <div>
+                <h2 id="titulo-modal-categoria">Nueva categoría</h2>
+                <p class="admin-panel-subtitle">Información de la categoría.</p>
+              </div>
+              <button
+                type="button"
+                class="admin-button-secondary"
+                id="cerrar-modal-categoria"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form id="form-categoria" class="admin-form-grid">
+              <div class="admin-field full">
+                <label for="nombre-categoria">Nombre</label>
+                <input
+                  class="admin-input"
+                  id="nombre-categoria"
+                  name="nombre"
+                  required
+                />
+              </div>
+
+              <div class="admin-field full">
+                <label for="descripcion-categoria">Descripción</label>
+                <textarea
+                  class="admin-textarea"
+                  id="descripcion-categoria"
+                  name="descripcion"
+                ></textarea>
+              </div>
+
+              <div class="admin-field full">
+                <div class="admin-actions">
+                  <button type="submit" class="admin-button">
+                    Guardar categoría
+                  </button>
+                  <button
+                    type="button"
+                    class="admin-button-secondary"
+                    id="cancelar-modal-categoria"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <footer class="admin-footer">
+          Rollhaven · Panel administrativo · Vista de demostración
+        </footer>
+      </main>
+    </div>
+    <script src="../scripts/data/datos.js"></script>
+    <script src="../scripts/data/inicializar.js"></script>
+    <script src="../scripts/admin/proteccion.js"></script>
+
+    <script src="../scripts/repositories/categoriaRepository.js"></script>
+    <script src="../scripts/repositories/productoRepository.js"></script>
+    <script src="../scripts/services/categoriaService.js"></script>
+    <script src="../scripts/services/productoService.js"></script>
+    <script src="../scripts/alerta.js"></script>
+    <script src="../scripts/admin/categorias.js"></script>
+  </body>
 </html>

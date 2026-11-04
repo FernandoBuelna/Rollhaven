@@ -23,7 +23,7 @@
             name="q"
             placeholder="¿Qué juego estás buscando?"
             aria-label="Buscar juegos"
-          /><button type="button">Buscar</button>
+          /><button type="submit">Buscar</button>
         </form>
         <div class="header-actions">
           <a href="cuenta.html" id="enlace-cuenta"> ♙<span>Mi cuenta</span> </a>
@@ -33,9 +33,12 @@
       <nav>
         <a href="../index.html">Inicio</a>
         <a href="catalogo.html">Catálogo</a>
-        <a href="catalogo.html?categoria=Juegos%20de%20mesa">Juegos de mesa</a>
-        <a href="catalogo.html?categoria=Rompecabezas">Rompecabezas</a>
-        <a href="catalogo.html?categoria=Estrategia">Estrategia</a>
+        <a href="catalogo.html?categoria=Dados">Dados</a>
+        <a href="catalogo.html?categoria=Accesorios">Accesorios</a>
+        <a href="catalogo.html?categoria=Manuales">Manuales</a>
+        <a href="catalogo.html?categoria=Miniaturas">Miniaturas</a>
+        <a href="catalogo.html?categoria=Juegos%20de%20rol">Juegos de rol</a>
+        <a href="catalogo.html?categoria=Rol%20futurista">Rol futurista</a>
       </nav>
     </header>
     <main class="page-shell">
@@ -175,34 +178,44 @@
 
               <fieldset>
                 <legend>Categoría</legend>
-                <label
-                  ><input
+
+                <label>
+                  <input type="checkbox" name="categora" value="Dados" />
+                  Dados
+                </label>
+
+                <label>
+                  <input type="checkbox" name="categora" value="Accesorios" />
+                  Accesorios
+                </label>
+
+                <label>
+                  <input type="checkbox" name="categora" value="Manuales" />
+                  Manuales
+                </label>
+
+                <label>
+                  <input type="checkbox" name="categora" value="Miniaturas" />
+                  Miniaturas
+                </label>
+
+                <label>
+                  <input
                     type="checkbox"
                     name="categora"
-                    value="Juegos de mesa"
+                    value="Juegos de rol"
                   />
-                  Juegos de mesa</label
-                >
-                <label
-                  ><input
+                  Juegos de rol
+                </label>
+
+                <label>
+                  <input
                     type="checkbox"
                     name="categora"
-                    value="Rompecabezas"
+                    value="Rol futurista"
                   />
-                  Rompecabezas</label
-                >
-                <label
-                  ><input type="checkbox" name="categora" value="Estrategia" />
-                  Estrategia</label
-                >
-                <label
-                  ><input type="checkbox" name="categora" value="Educativos" />
-                  Educativos</label
-                >
-                <label
-                  ><input type="checkbox" name="categora" value="Familiares" />
-                  Familiares</label
-                >
+                  Rol futurista
+                </label>
               </fieldset>
 
               <button type="button" class="btn btn-outline">
@@ -214,11 +227,14 @@
           <section class="catalog-products">
             <div class="catalog-head">
               <span class="subtle" id="total-productos">Productos</span>
-              <select aria-label="Ordenar productos">
-                <option>Ordenar por</option>
-                <option>Precio: menor a mayor</option>
-                <option>Precio: mayor a menor</option>
-                <option>Popularidad</option>
+              <select id="orden-productos" aria-label="Ordenar productos">
+                <option value="">Ordenar por</option>
+                <option value="precio-asc">Precio: menor a mayor</option>
+                <option value="precio-desc">Precio: mayor a menor</option>
+                <option value="nombre-asc">Nombre: A-Z</option>
+                <option value="popularidad" disabled>
+                  Popularidad (próximamente)
+                </option>
               </select>
             </div>
 
@@ -251,6 +267,7 @@
     <script src="../scripts/detalle.js"></script>
     <script src="../scripts/alerta.js"></script>
     <script src="../scripts/inicio.js"></script>
+    <script src="../scripts/busqueda.js"></script>
     <script src="../scripts/carrito.js"></script>
   </body>
 </html>

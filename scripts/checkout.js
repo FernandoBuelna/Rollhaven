@@ -218,7 +218,6 @@ async function confirmarPedido() {
     mostrarAlerta("Selecciona un método de pago.", "error");
     return;
   }
-
   const direccion = {
     nombre_receptor: document
       .querySelector('[name="nombrecompleto"]')

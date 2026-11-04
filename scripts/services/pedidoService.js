@@ -112,6 +112,12 @@ const pedidoService = {
     }
 
     if (nuevoEstado === "CANCELADO") {
+      if (!["PENDIENTE", "PROCESANDO"].includes(pedido.estado)) {
+        throw new Error(
+          "No se puede cancelar un pedido enviado o entregado."
+        );
+      }
+
       await inventarioService.restaurarExistencias(pedido.detalles);
     }
 

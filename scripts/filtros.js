@@ -17,19 +17,19 @@ function filtrarEdad(producto, edades) {
   return edades.some((rango) => {
     switch (rango) {
       case "3 a 5 años":
-        return producto.edadMinima <= 5;
+        return producto.edadMinima >= 3 && producto.edadMinima <= 5;
 
       case "6 a 8 años":
-        return producto.edadMinima <= 8;
+        return producto.edadMinima >= 6 && producto.edadMinima <= 8;
 
       case "9 a 12 años":
-        return producto.edadMinima <= 12;
+        return producto.edadMinima >= 9 && producto.edadMinima <= 12;
 
       case "13 a 17 años":
-        return producto.edadMinima <= 17;
+        return producto.edadMinima >= 13 && producto.edadMinima <= 17;
 
       case "18 años o más":
-        return producto.edadMinima <= 18;
+        return producto.edadMinima >= 18;
 
       default:
         return false;
@@ -103,25 +103,7 @@ function filtrarCategoria(producto, categorias) {
     return true;
   }
 
-  const equivalencias = {
-    "Juegos de mesa": [
-      "clasicos",
-      "estrategia",
-      "familiares",
-      "infantiles",
-      "party",
-      "tematicos",
-    ],
-    Rompecabezas: ["rompecabezas"],
-    Estrategia: ["estrategia"],
-    Educativos: ["educativos"],
-    Familiares: ["familiares"],
-  };
-
-  return categorias.some((categoria) => {
-    const categoriasValidas = equivalencias[categoria] || [];
-    return categoriasValidas.includes(producto.categoria);
-  });
+  return categorias.includes(producto.categoria);
 }
 
 function obtenerFiltrosSeleccionados() {
@@ -140,7 +122,7 @@ function obtenerFiltrosSeleccionados() {
   const categorias = Array.from(
     document.querySelectorAll('input[name="categora"]:checked'),
   ).map((input) => input.value);
-  
+
   return {
     edades,
     jugadores,

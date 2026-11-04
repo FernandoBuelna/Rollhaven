@@ -112,17 +112,17 @@ if (botonCerrarSesion) {
 }
 
 async function cargarDirecciones(sesion) {
-    const contenedor = document.getElementById("lista-direcciones");
+  const contenedor = document.getElementById("lista-direcciones");
 
-    if (!contenedor) return;
+  if (!contenedor) return;
 
-    try {
-        const direcciones = await direccionService.obtenerDirecciones(sesion.id);
+  try {
+    const direcciones = await direccionService.obtenerDirecciones(sesion.id);
 
-        contenedor.innerHTML = "";
+    contenedor.innerHTML = "";
 
-        if (direcciones.length === 0) {
-            contenedor.innerHTML = `
+    if (direcciones.length === 0) {
+      contenedor.innerHTML = `
                 <div class="empty-space">
                     <div>
                         <strong>Sin direcciones todavía</strong>
@@ -130,65 +130,165 @@ async function cargarDirecciones(sesion) {
                     </div>
                 </div>
             `;
-            return;
-        }
-
-        direcciones.forEach(direccion => {
-            const tarjeta = document.createElement("article");
-            tarjeta.className = "pedido-card";
-
-            const titulo = document.createElement("h3");
-            titulo.textContent = direccion.nombre_receptor;
-
-            const detalles = document.createElement("p");
-            detalles.textContent =
-                `${direccion.calle} ${direccion.numero}, ${direccion.colonia}, ${direccion.ciudad}, ${direccion.estado}, C.P. ${direccion.codigo_postal}`;
-
-            const telefono = document.createElement("p");
-            telefono.textContent = `Teléfono: ${direccion.telefono}`;
-
-            tarjeta.append(titulo, detalles, telefono);
-            contenedor.appendChild(tarjeta);
-        });
-
-    } catch (error) {
-        console.error("Error al cargar direcciones:", error);
-        mostrarAlerta("No se pudieron cargar tus direcciones.", "error");
+      return;
     }
+
+    direcciones.forEach((direccion) => {
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "pedido-card";
+
+      const titulo = document.createElement("h3");
+      titulo.textContent = direccion.nombre_receptor;
+
+      const detalles = document.createElement("p");
+      detalles.textContent = `${direccion.calle} ${direccion.numero}, ${direccion.colonia}, ${direccion.ciudad}, ${direccion.estado}, C.P. ${direccion.codigo_postal}`;
+
+      const telefono = document.createElement("p");
+      telefono.textContent = `Teléfono: ${direccion.telefono}`;
+
+      const botonEditar = document.createElement("button");
+      botonEditar.type = "button";
+      botonEditar.className = "btn btn-outline";
+      botonEditar.textContent = "Editar";
+      botonEditar.dataset.editarDireccion = direccion.id;
+
+      const botonEliminar = document.createElement("button");
+      botonEliminar.type = "button";
+      botonEliminar.className = "btn btn-outline";
+      botonEliminar.textContent = "Eliminar";
+      botonEliminar.dataset.eliminarDireccion = direccion.id;
+
+      tarjeta.append(titulo, detalles, telefono, botonEditar, botonEliminar);
+
+      contenedor.appendChild(tarjeta);
+    });
+  } catch (error) {
+    console.error("Error al cargar direcciones:", error);
+    mostrarAlerta("No se pudieron cargar tus direcciones.", "error");
+  }
 }
 
 const botonAgregarDireccion = document.getElementById("agregar-direccion");
 const formularioDireccion = document.getElementById("formulario-direccion");
 
 if (botonAgregarDireccion && formularioDireccion) {
-    botonAgregarDireccion.addEventListener("click", () => {
-        formularioDireccion.hidden = !formularioDireccion.hidden;
-    });
+  botonAgregarDireccion.addEventListener("click", () => {
+    const estabaOculto = formularioDireccion.hidden;
+
+    formularioDireccion.hidden = !formularioDireccion.hidden;
+
+    if (estabaOculto) {
+      formularioNuevaDireccion.reset();
+      delete formularioNuevaDireccion.dataset.direccionId;
+
+      const botonGuardar = formularioNuevaDireccion.querySelector(
+        'button[type="submit"]',
+      );
+
+      botonGuardar.textContent = "Guardar dirección";
+    }
+  });
 }
 
 const formularioNuevaDireccion = document.getElementById("form-direccion");
 
 if (formularioNuevaDireccion) {
-    formularioNuevaDireccion.addEventListener("submit", async (evento) => {
-        evento.preventDefault();
+  formularioNuevaDireccion.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
 
-        try {
-            const datos = Object.fromEntries(
-                new FormData(formularioNuevaDireccion)
-            );
+    try {
+      const datos = Object.fromEntries(new FormData(formularioNuevaDireccion));
 
-            await direccionService.agregarDireccion(datos);
+      const idDireccion = formularioNuevaDireccion.dataset.direccionId;
 
-            mostrarAlerta("Dirección guardada correctamente.", "exito");
+      if (idDireccion) {
+        datos.id = Number(idDireccion);
+        await direccionService.actualizarDireccion(datos);
+      } else {
+        await direccionService.agregarDireccion(datos);
+      }
 
-            formularioNuevaDireccion.reset();
-            formularioDireccion.hidden = true;
+      mostrarAlerta("Dirección guardada correctamente.", "exito");
 
-            const sesion = await usuarioService.obtenerSesion();
-            await cargarDirecciones(sesion);
+      formularioNuevaDireccion.reset();
+      formularioDireccion.hidden = true;
 
-        } catch (error) {
-            mostrarAlerta(error.message, "error");
-        }
-    });
+      delete formularioNuevaDireccion.dataset.direccionId;
+
+      const botonGuardar = formularioNuevaDireccion.querySelector(
+        'button[type="submit"]',
+      );
+      botonGuardar.textContent = "Guardar dirección";
+
+      const sesion = await usuarioService.obtenerSesion();
+      await cargarDirecciones(sesion);
+    } catch (error) {
+      mostrarAlerta(error.message, "error");
+    }
+  });
 }
+
+document
+  .getElementById("lista-direcciones")
+  ?.addEventListener("click", async (evento) => {
+    const boton = evento.target.closest("[data-editar-direccion]");
+
+    if (!boton) return;
+
+    const id = Number(boton.dataset.editarDireccion);
+
+    try {
+      const direccion = await direccionService.obtenerDireccion(id);
+
+      const formularioEdicion = document.getElementById("form-direccion");
+
+      formularioEdicion.dataset.direccionId = id;
+
+      const botonGuardar = formularioEdicion.querySelector(
+        'button[type="submit"]',
+      );
+      botonGuardar.textContent = "Guardar cambios";
+
+      const formulario = document.getElementById("formulario-direccion");
+      const campos = document.getElementById("form-direccion");
+
+      formulario.hidden = false;
+
+      Object.entries(direccion).forEach(([campo, valor]) => {
+        const input = campos.elements[campo];
+
+        if (input) {
+          input.value = valor;
+        }
+      });
+    } catch (error) {
+      mostrarAlerta(error.message, "error");
+    }
+  });
+
+document
+  .getElementById("lista-direcciones")
+  ?.addEventListener("click", async (evento) => {
+    const boton = evento.target.closest("[data-eliminar-direccion]");
+
+    if (!boton) return;
+
+    const id = Number(boton.dataset.eliminarDireccion);
+
+    const confirmar = confirm(
+      "¿Estás seguro de que deseas eliminar esta dirección?",
+    );
+
+    if (!confirmar) return;
+
+    try {
+      await direccionService.eliminarDireccion(id);
+
+      mostrarAlerta("Dirección eliminada correctamente.", "exito");
+
+      const sesion = await usuarioService.obtenerSesion();
+      await cargarDirecciones(sesion);
+    } catch (error) {
+      mostrarAlerta(error.message, "error");
+    }
+  });
