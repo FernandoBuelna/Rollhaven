@@ -3,6 +3,11 @@ const productoService = {
     return await productoRepository.obtenerTodos();
   },
 
+  obtenerProductosActivos: async () => {
+    const productos = await productoRepository.obtenerTodos();
+    return productos.filter((producto) => producto.disponibilidad !== "INACTIVO");
+  },
+
   obtenerProducto: async (id) => {
     const producto = await productoRepository.obtenerPorId(id);
 

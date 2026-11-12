@@ -1,3 +1,21 @@
+
+# Sistema operativo
 .DS_Store
 Thumbs.db
+
+# Editor
 .vscode/
+
+# Variables de entorno
+.env
+.env.*
+
+# Dependencias
+node_modules/
+
+# Bases de datos SQLite
+database/*.db
+database/*.db-shm
+database/*.db-wal
+database/*.sqlite
+database/*.sqlite3

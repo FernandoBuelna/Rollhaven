@@ -1,0 +1,24 @@
+{
+  "name": "rollhaven",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tienda de juegos de rol Rollhaven",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=26.13.0"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "type": "module",
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "jose": "^6.2.17"
+  }
+}

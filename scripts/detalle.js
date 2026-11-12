@@ -5,7 +5,7 @@ let productos = [];
 
 async function cargarProductos() {
   try {
-    productos = await productoService.obtenerProductos();
+    productos = await productoService.obtenerProductosActivos();
 
     cargarCatalogo(productos);
     cargarDetalleProducto();

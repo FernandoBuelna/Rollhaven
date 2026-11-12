@@ -9,7 +9,7 @@ const productosIniciales = [
     jugadoresMin: 1,
     jugadoresMax: 1,
     duracionMinutos: null,
-    disponibilidad: "DISPONIBLE",
+    disponibilidad: "ACTIVO",
     imagen:
       "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=900&q=80",
     descripcion:
@@ -26,7 +26,7 @@ const productosIniciales = [
     jugadoresMin: 2,
     jugadoresMax: 8,
     duracionMinutos: null,
-    disponibilidad: "DISPONIBLE",
+    disponibilidad: "ACTIVO",
     imagen:"/assets/kit-director-juego.webp",
     descripcion:
       "Kit esencial para dirigir partidas de rol, con accesorios pensados para organizar encuentros y mantener la aventura bajo control.",
@@ -42,7 +42,7 @@ const productosIniciales = [
     jugadoresMin: 2,
     jugadoresMax: 6,
     duracionMinutos: null,
-    disponibilidad: "DISPONIBLE",
+    disponibilidad: "ACTIVO",
     imagen:
       "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=900&q=80",
     descripcion:
@@ -59,7 +59,7 @@ const productosIniciales = [
     jugadoresMin: 1,
     jugadoresMax: 1,
     duracionMinutos: null,
-    disponibilidad: "DISPONIBLE",
+    disponibilidad: "ACTIVO",
     imagen:
       "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=900&q=80",
     descripcion:
@@ -76,7 +76,7 @@ const productosIniciales = [
     jugadoresMin: null,
     jugadoresMax: null,
     duracionMinutos: null,
-    disponibilidad: "DISPONIBLE",
+    disponibilidad: "ACTIVO",
     imagen:"/assets/miniaturas-aventureros.jpg",
     descripcion:
       "Colección de miniaturas para representar a los aventureros de tu grupo durante las partidas.",
@@ -92,7 +92,7 @@ const productosIniciales = [
     jugadoresMin: 2,
     jugadoresMax: 8,
     duracionMinutos: null,
-    disponibilidad: "DISPONIBLE",
+    disponibilidad: "ACTIVO",
     imagen:
       "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=80",
     descripcion:
@@ -109,7 +109,7 @@ const productosIniciales = [
     jugadoresMin: 2,
     jugadoresMax: 8,
     duracionMinutos: null,
-    disponibilidad: "DISPONIBLE",
+    disponibilidad: "ACTIVO",
     imagen:
       "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=900&q=80",
     descripcion:
@@ -126,7 +126,7 @@ const productosIniciales = [
     jugadoresMin: 3,
     jugadoresMax: 7,
     duracionMinutos: 180,
-    disponibilidad: "DISPONIBLE",
+    disponibilidad: "ACTIVO",
     imagen:
       "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
     descripcion:
@@ -143,7 +143,7 @@ const productosIniciales = [
     jugadoresMin: 3,
     jugadoresMax: 6,
     duracionMinutos: 150,
-    disponibilidad: "DISPONIBLE",
+    disponibilidad: "ACTIVO",
     imagen:
       "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80",
     descripcion:
@@ -160,7 +160,7 @@ const productosIniciales = [
     jugadoresMin: 1,
     jugadoresMax: 1,
     duracionMinutos: null,
-    disponibilidad: "PREVENTA",
+    disponibilidad: "ACTIVO",
     imagen:
       "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?auto=format&fit=crop&w=900&q=80",
     descripcion:

@@ -12,11 +12,7 @@ async function cargarProductos() {
         <td>${producto.categoria}</td>
         <td>$${Number(producto.precio).toFixed(2)}</td>
         <td>${producto.stock}</td>
-        <td>
-          <span class="admin-status ${producto.stock > 0 ? "status-success" : "status-danger"
-          }">            ${producto.stock > 0 ? "Activo" : "Agotado"}
-          </span>
-        </td>
+        <td>${producto.disponibilidad}</td>
         <td class="admin-actions">
           <button
             type="button"
@@ -163,9 +159,9 @@ document.addEventListener("DOMContentLoaded", () => {
       formulario.jugadoresMin.value = producto.jugadoresMin ?? "";
       formulario.jugadoresMax.value = producto.jugadoresMax ?? "";
       formulario.duracionMinutos.value = producto.duracionMinutos ?? "";
+      formulario.estado.value = producto.disponibilidad ?? "";
       formulario.imagen.value = producto.imagen ?? "";
       formulario.descripcion.value = producto.descripcion ?? "";
-
       modal.classList.add("active");
     } catch (error) {
       mostrarAlerta(error.message, "error");
@@ -214,8 +210,7 @@ document.addEventListener("DOMContentLoaded", () => {
       duracionMinutos: Number(formulario.duracionMinutos.value) || 0,
       imagen: formulario.imagen.value.trim(),
       descripcion: formulario.descripcion.value.trim(),
-      disponibilidad:
-        Number(formulario.stock.value) > 0 ? "Disponible" : "Agotado",
+      disponibilidad: formulario.estado.value,
     };
 
     try {
