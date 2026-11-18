@@ -1,17 +1,14 @@
+
 const usuarioService = {
-    obtenerUsuarios: async () => {
-        return await usuarioRepository.obtenerTodos();
-    },
-
-    obtenerUsuario: async (id) => {
-        const usuario = await usuarioRepository.obtenerPorId(id);
-
-        if (!usuario) {
-            throw new Error("Usuario no encontrado");
-        }
-
-        return usuario;
-    },
+    normalizarUsuario: (usuario) => ({
+        id: usuario.id_usuario,
+        nombre: usuario.nombre,
+        apellido: usuario.apellido,
+        correo: usuario.correo,
+        telefono: usuario.telefono,
+        rol: usuario.rol,
+        activo: usuario.activo === 1 || usuario.activo === true
+    }),
 
     registrarUsuario: async (usuario) => {
         if (!usuario.nombre || !usuario.correo || !usuario.contrasena) {
@@ -20,93 +17,64 @@ const usuarioService = {
 
         const correo = usuario.correo.trim().toLowerCase();
 
-        const existente = await usuarioRepository.obtenerPorCorreo(correo);
+        const respuesta = await usuarioRepository.registrar({
+            ...usuario,
+            correo
+        });
 
-        if (existente) {
-            throw new Error("El correo ya está registrado");
-        }
-
-        usuario.correo = correo;
-        usuario.rol = "CLIENTE";
-        usuario.activo = true;
-
-        return await usuarioRepository.agregar(usuario);
+        return respuesta;
     },
 
     iniciarSesion: async (correo, contrasena) => {
-        const usuario = await usuarioRepository.obtenerPorCorreo(
-            correo.trim().toLowerCase()
+        const respuesta = await usuarioRepository.iniciarSesion(
+            correo.trim().toLowerCase(),
+            contrasena
         );
 
-        if (!usuario || usuario.contrasena !== contrasena) {
-            throw new Error("Correo o contraseña incorrectos");
+        if (!respuesta.token || !respuesta.usuario) {
+            throw new Error("El servidor no devolvió una sesión válida");
         }
 
-        if (!usuario.activo) {
-            throw new Error("Esta cuenta se encuentra desactivada");
-        }
+        const usuario = usuarioService.normalizarUsuario(
+            respuesta.usuario
+        );
 
-        const sesion = {
-            id: usuario.id,
-            nombre: usuario.nombre,
-            correo: usuario.correo,
-            rol: usuario.rol
-        };
+        localStorage.setItem("rollhaven_token", respuesta.token);
+        localStorage.setItem("rollhaven_sesion", JSON.stringify(usuario));
 
-        localStorage.setItem("rollhaven_sesion", JSON.stringify(sesion));
-
-        return sesion;
+        return usuario;
     },
 
     cerrarSesion: async () => {
+        localStorage.removeItem("rollhaven_token");
         localStorage.removeItem("rollhaven_sesion");
     },
 
     obtenerSesion: async () => {
-        return JSON.parse(localStorage.getItem("rollhaven_sesion")) || null;
+        return JSON.parse(
+            localStorage.getItem("rollhaven_sesion")
+        ) || null;
+    },
+
+    obtenerUsuario: async () => {
+        const respuesta = await usuarioRepository.obtenerPerfil();
+        const usuario = usuarioService.normalizarUsuario(respuesta.usuario || respuesta);
+
+        localStorage.setItem("rollhaven_sesion", JSON.stringify(usuario));
+
+        return usuario;
     },
 
     actualizarUsuario: async (usuario) => {
-        if (!usuario.nombre || !usuario.correo) {
-            throw new Error("El nombre y correo son obligatorios");
-        }
-
-        const existente = await usuarioRepository.obtenerPorCorreo(
-            usuario.correo.trim().toLowerCase()
+        const respuesta = await usuarioRepository.actualizarPerfil(usuario);
+        const actualizado = usuarioService.normalizarUsuario(
+            respuesta.usuario || respuesta
         );
 
-        if (existente && existente.id !== Number(usuario.id)) {
-            throw new Error("El correo ya pertenece a otro usuario");
-        }
-
-        usuario.correo = usuario.correo.trim().toLowerCase();
-
-        const actualizado = await usuarioRepository.actualizar(usuario);
-
-        if (!actualizado) {
-            throw new Error("No se pudo actualizar el usuario");
-        }
-
-        const sesion = await usuarioService.obtenerSesion();
-
-        if (sesion && sesion.id === Number(usuario.id)) {
-            localStorage.setItem("rollhaven_sesion", JSON.stringify({
-                id: usuario.id,
-                nombre: usuario.nombre,
-                correo: usuario.correo,
-                rol: usuario.rol
-            }));
-        }
-
-        return true;
-    },
-
-    eliminarUsuario: async (id) => {
-        const eliminado = await usuarioRepository.eliminar(id);
-
-        if (!eliminado) {
-            throw new Error("No se encontró el usuario");
-        }
+        localStorage.setItem(
+            "rollhaven_sesion",
+            JSON.stringify(actualizado)
+        );
 
         return true;
     }

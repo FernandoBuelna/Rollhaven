@@ -1,65 +1,227 @@
-const direccionRepository = {
-    obtenerTodas: async () => {
-        return JSON.parse(localStorage.getItem("rollhaven_direcciones")) || [];
-    },
 
-    obtenerPorId: async (id) => {
-        const direcciones = await direccionRepository.obtenerTodas();
+import db from "../config/database.js";
 
-        return direcciones.find(direccion => direccion.id === Number(id));
-    },
+export function obtenerTodos(idUsuario) {
+    return db.prepare(`
+        SELECT
+            p.id_pedido,
+            p.fecha_pedido,
+            p.estado,
+            p.subtotal,
+            p.costo_envio,
+            p.total,
+            COUNT(dp.id_producto) AS tipos_productos,
+            COALESCE(SUM(dp.cantidad), 0) AS cantidad_productos
+        FROM pedido p
+        LEFT JOIN detalle_pedido dp
+            ON dp.id_pedido = p.id_pedido
+        WHERE p.id_usuario = ?
+        GROUP BY p.id_pedido
+        ORDER BY p.fecha_pedido DESC, p.id_pedido DESC
+    `).all(idUsuario);
+}
 
-    obtenerPorUsuario: async (idUsuario) => {
-        const direcciones = await direccionRepository.obtenerTodas();
+export function obtenerPorId(idPedido, idUsuario) {
+    const pedido = db.prepare(`
+        SELECT *
+        FROM pedido
+        WHERE id_pedido = ?
+          AND id_usuario = ?
+    `).get(idPedido, idUsuario);
 
-        return direcciones.filter(
-            direccion => direccion.id_usuario === Number(idUsuario)
+    if (!pedido) return null;
+
+    const direccion = db.prepare(`
+        SELECT
+            nombre_receptor,
+            telefono,
+            calle,
+            numero,
+            colonia,
+            ciudad,
+            estado,
+            codigo_postal,
+            referencias
+        FROM direccion_pedido
+        WHERE id_pedido = ?
+    `).get(idPedido);
+
+    const productos = db.prepare(`
+        SELECT
+            dp.id_producto,
+            p.nombre,
+            dp.cantidad,
+            dp.precio_unitario,
+            dp.cantidad * dp.precio_unitario AS subtotal
+        FROM detalle_pedido dp
+        INNER JOIN producto p
+            ON p.id_producto = dp.id_producto
+        WHERE dp.id_pedido = ?
+        ORDER BY p.nombre ASC
+    `).all(idPedido);
+
+    return {
+        ...pedido,
+        direccion,
+        productos
+    };
+}
+
+export function crearDesdeCarrito(idUsuario, idDireccion, costoEnvio = 0) {
+    const transaccion = db.transaction(() => {
+
+        // 1. Obtener el carrito del usuario.
+        const carrito = db.prepare(`
+            SELECT id_carrito
+            FROM carrito
+            WHERE id_usuario = ?
+        `).get(idUsuario);
+
+        if (!carrito) {
+            const error = new Error(
+                "No tienes un carrito registrado."
+            );
+            error.status = 404;
+            throw error;
+        }
+
+        // 2. Obtener los productos y sus precios actuales.
+        const productos = db.prepare(`
+            SELECT
+                p.id_producto,
+                p.nombre,
+                p.precio,
+                p.stock,
+                p.disponibilidad,
+                dc.cantidad
+            FROM detalle_carrito dc
+            INNER JOIN producto p
+                ON p.id_producto = dc.id_producto
+            WHERE dc.id_carrito = ?
+        `).all(carrito.id_carrito);
+
+        if (productos.length === 0) {
+            const error = new Error(
+                "No puedes generar un pedido con el carrito vacío."
+            );
+            error.status = 400;
+            throw error;
+        }
+
+        // 3. Comprobar que la dirección pertenece al usuario.
+        const direccion = db.prepare(`
+            SELECT *
+            FROM direccion
+            WHERE id_direccion = ?
+              AND id_usuario = ?
+        `).get(idDireccion, idUsuario);
+
+        if (!direccion) {
+            const error = new Error(
+                "La dirección no existe o no te pertenece."
+            );
+            error.status = 404;
+            throw error;
+        }
+
+        // 4. Validar disponibilidad y stock.
+        for (const producto of productos) {
+            if (producto.disponibilidad !== "ACTIVO") {
+                const error = new Error(
+                    `El producto "${producto.nombre}" ya no está disponible.`
+                );
+                error.status = 409;
+                throw error;
+            }
+
+            if (producto.cantidad > producto.stock) {
+                const error = new Error(
+                    `Stock insuficiente para "${producto.nombre}". Disponible: ${producto.stock}.`
+                );
+                error.status = 409;
+                throw error;
+            }
+        }
+
+        // 5. Calcular importes.
+        const subtotal = productos.reduce(
+            (total, producto) =>
+                total + producto.precio * producto.cantidad,
+            0
         );
-    },
 
-    guardarTodas: async (direcciones) => {
-        localStorage.setItem("rollhaven_direcciones", JSON.stringify(direcciones));
-    },
+        const total = subtotal + costoEnvio;
 
-    agregar: async (direccion) => {
-        const direcciones = await direccionRepository.obtenerTodas();
-
-        direccion.id = direcciones.length > 0
-            ? Math.max(...direcciones.map(d => d.id)) + 1
-            : 1;
-
-        direcciones.push(direccion);
-
-        await direccionRepository.guardarTodas(direcciones);
-
-        return direccion;
-    },
-
-    actualizar: async (direccionActualizada) => {
-        const direcciones = await direccionRepository.obtenerTodas();
-
-        const indice = direcciones.findIndex(
-            direccion => direccion.id === Number(direccionActualizada.id)
+        // 6. Crear el pedido como pendiente.
+        const resultadoPedido = db.prepare(`
+            INSERT INTO pedido (
+                id_usuario,
+                subtotal,
+                costo_envio,
+                total
+            )
+            VALUES (?, ?, ?, ?)
+        `).run(
+            idUsuario,
+            subtotal,
+            costoEnvio,
+            total
         );
 
-        if (indice === -1) return false;
+        const idPedido = Number(resultadoPedido.lastInsertRowid);
 
-        direcciones[indice] = direccionActualizada;
+        // 7. Guardar los detalles del pedido.
+        const insertarDetalle = db.prepare(`
+            INSERT INTO detalle_pedido (
+                id_pedido,
+                id_producto,
+                cantidad,
+                precio_unitario
+            )
+            VALUES (?, ?, ?, ?)
+        `);
 
-        await direccionRepository.guardarTodas(direcciones);
+        for (const producto of productos) {
+            insertarDetalle.run(
+                idPedido,
+                producto.id_producto,
+                producto.cantidad,
+                producto.precio
+            );
+        }
 
-        return true;
-    },
-
-    eliminar: async (id) => {
-        const direcciones = await direccionRepository.obtenerTodas();
-
-        const actualizadas = direcciones.filter(
-            direccion => direccion.id !== Number(id)
+        // 8. Guardar copia de la dirección de envío.
+        db.prepare(`
+            INSERT INTO direccion_pedido (
+                id_pedido,
+                nombre_receptor,
+                telefono,
+                calle,
+                numero,
+                colonia,
+                ciudad,
+                estado,
+                codigo_postal,
+                referencias
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `).run(
+            idPedido,
+            direccion.nombre_receptor,
+            direccion.telefono,
+            direccion.calle,
+            direccion.numero,
+            direccion.colonia,
+            direccion.ciudad,
+            direccion.estado,
+            direccion.codigo_postal,
+            direccion.referencias
         );
 
-        await direccionRepository.guardarTodas(actualizadas);
+        // 9. Devolver el pedido completo.
+        // El inventario y el carrito todavía no se modifican.
+        return obtenerPorId(idPedido, idUsuario);
+    });
 
-        return direcciones.length !== actualizadas.length;
-    }
-};
+    return transaccion();
+}

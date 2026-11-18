@@ -19,3 +19,17 @@ database/*.db-shm
 database/*.db-wal
 database/*.sqlite
 database/*.sqlite3
+
+# Bases de datos SQLite en cualquier subcarpeta
+database/**/*.db
+database/**/*.db-shm
+database/**/*.db-wal
+database/**/*.sqlite
+database/**/*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Respaldos de pruebas ETL
+database/respaldos_etl/

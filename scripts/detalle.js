@@ -1,3 +1,4 @@
+
 const listaProductos = document.getElementById("lista-productos");
 const totalProductos = document.getElementById("total-productos");
 
@@ -222,15 +223,18 @@ function cargarDetalleProducto() {
     galeria.style.display = "none";
   }
 
+  // Identificar el producto para el listener global de carrito.js
   const botonCarrito = document.querySelector("[data-agregar-carrito]");
 
   if (botonCarrito) {
     const contenedorProducto = botonCarrito.closest(".panel");
 
-    contenedorProducto.dataset.productoId = producto.id;
-    contenedorProducto.dataset.nombre = producto.nombre;
-    contenedorProducto.dataset.precio = producto.precio;
-    contenedorProducto.dataset.imagen = producto.imagen;
+    if (contenedorProducto) {
+      contenedorProducto.dataset.productoId = producto.id;
+      contenedorProducto.dataset.nombre = producto.nombre;
+      contenedorProducto.dataset.precio = producto.precio;
+      contenedorProducto.dataset.imagen = producto.imagen;
+    }
   }
 
   const espacioVacio = document.querySelector('[data-template="empty"]');
@@ -262,9 +266,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const controlesFiltro = document.querySelectorAll(
     'input[name="edadrecomendada"], ' +
-      'input[name="nmerodejugadores"], ' +
-      'input[name="duracin"], ' +
-      'input[name="categora"]',
+    'input[name="nmerodejugadores"], ' +
+    'input[name="duracin"], ' +
+    'input[name="categora"]',
   );
 
   controlesFiltro.forEach((control) => {

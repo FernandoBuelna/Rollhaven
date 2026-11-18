@@ -67,7 +67,7 @@ export function obtenerPorId(idPedido, idUsuario) {
     };
 }
 
-export function crearDesdeCarrito(idUsuario, idDireccion) {
+export function crearDesdeCarrito(idUsuario, idDireccion, costoEnvio = 0) {
     const transaccion = db.transaction(() => {
 
         // 1. Obtener el carrito del usuario.
@@ -150,10 +150,9 @@ export function crearDesdeCarrito(idUsuario, idDireccion) {
             0
         );
 
-        const costoEnvio = 0;
         const total = subtotal + costoEnvio;
 
-        // 6. Crear el pedido.
+        // 6. Crear el pedido como pendiente.
         const resultadoPedido = db.prepare(`
             INSERT INTO pedido (
                 id_usuario,
@@ -171,7 +170,7 @@ export function crearDesdeCarrito(idUsuario, idDireccion) {
 
         const idPedido = Number(resultadoPedido.lastInsertRowid);
 
-        // 7. Preparar inserción de detalles.
+        // 7. Guardar los detalles del pedido.
         const insertarDetalle = db.prepare(`
             INSERT INTO detalle_pedido (
                 id_pedido,
@@ -182,15 +181,6 @@ export function crearDesdeCarrito(idUsuario, idDireccion) {
             VALUES (?, ?, ?, ?)
         `);
 
-        // 8. Preparar descuento de inventario.
-        const descontarStock = db.prepare(`
-            UPDATE producto
-            SET stock = stock - ?
-            WHERE id_producto = ?
-              AND stock >= ?
-              AND disponibilidad = 'ACTIVO'
-        `);
-
         for (const producto of productos) {
             insertarDetalle.run(
                 idPedido,
@@ -198,23 +188,9 @@ export function crearDesdeCarrito(idUsuario, idDireccion) {
                 producto.cantidad,
                 producto.precio
             );
-
-            const resultadoStock = descontarStock.run(
-                producto.cantidad,
-                producto.id_producto,
-                producto.cantidad
-            );
-
-            if (resultadoStock.changes === 0) {
-                const error = new Error(
-                    `No fue posible reservar el stock de "${producto.nombre}".`
-                );
-                error.status = 409;
-                throw error;
-            }
         }
 
-        // 9. Guardar copia de la dirección de envío.
+        // 8. Guardar copia de la dirección de envío.
         db.prepare(`
             INSERT INTO direccion_pedido (
                 id_pedido,
@@ -242,15 +218,10 @@ export function crearDesdeCarrito(idUsuario, idDireccion) {
             direccion.referencias
         );
 
-        // 10. Vaciar los productos del carrito.
-        db.prepare(`
-            DELETE FROM detalle_carrito
-            WHERE id_carrito = ?
-        `).run(carrito.id_carrito);
-
-        // 11. Devolver el pedido completo.
+        // 9. Devolver el pedido completo.
+        // El inventario y el carrito todavía no se modifican.
         return obtenerPorId(idPedido, idUsuario);
     });
 
-    return transaccion();
+return transaccion();
 }

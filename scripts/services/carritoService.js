@@ -1,74 +1,48 @@
+
 const carritoService = {
-  obtenerCarrito: async () => {
-    const carrito = await carritoRepository.obtenerCarrito();
-    const productos = await productoRepository.obtenerTodos();
+    obtenerCarrito: async () => {
+        const carrito = await carritoRepository.obtenerCarrito();
 
-    return carrito
-      .map((item) => {
-        const producto = productos.find((p) => p.id === item.id);
+        return carrito.productos.map(item => ({
+            ...item,
+            id: item.id_producto,
+            cantidad: item.cantidad,
+            subtotal: Number(item.subtotal)
+        }));
+    },
 
-        if (!producto) return null;
+    agregarProducto: async (idProducto, cantidad = 1) => {
+        if (!Number.isInteger(cantidad) || cantidad <= 0) {
+            throw new Error("La cantidad no es válida");
+        }
 
-        return {
-          ...producto,
-          cantidad: item.cantidad,
-          subtotal: producto.precio * item.cantidad,
-        };
-      })
-      .filter((item) => item !== null);
-  },
+        return await carritoRepository.agregarProducto(
+            idProducto,
+            cantidad
+        );
+    },
 
-  agregarProducto: async (idProducto, cantidad = 1) => {
-    const producto = await productoRepository.obtenerPorId(idProducto);
+    actualizarCantidad: async (idProducto, cantidad) => {
+        if (!Number.isInteger(cantidad) || cantidad < 0) {
+            throw new Error("La cantidad no es válida");
+        }
 
-    if (!producto || producto.activo === false) {
-      throw new Error("El producto no está disponible");
+        return await carritoRepository.actualizarCantidad(
+            idProducto,
+            cantidad
+        );
+    },
+
+    eliminarProducto: async (idProducto) => {
+        return await carritoRepository.eliminarProducto(idProducto);
+    },
+
+    vaciarCarrito: async () => {
+        return await carritoRepository.vaciarCarrito();
+    },
+
+    calcularTotal: async () => {
+        const carrito = await carritoRepository.obtenerCarrito();
+        return Number(carrito.total);
     }
-
-    if (cantidad <= 0 || !Number.isInteger(cantidad)) {
-      throw new Error("La cantidad no es válida");
-    }
-
-    const carrito = await carritoRepository.obtenerCarrito();
-    const existente = carrito.find((item) => item.id === Number(idProducto));
-    const cantidadTotal = (existente ? existente.cantidad : 0) + cantidad;
-
-    if (cantidadTotal > producto.stock) {
-      throw new Error("No hay suficientes existencias");
-    }
-
-    return await carritoRepository.agregarProducto(idProducto, cantidad);
-  },
-
-  actualizarCantidad: async (idProducto, cantidad) => {
-    const producto = await productoRepository.obtenerPorId(idProducto);
-
-    if (!producto) {
-      throw new Error("Producto no encontrado");
-    }
-
-    if (!Number.isInteger(cantidad) || cantidad < 0) {
-      throw new Error("La cantidad no es válida");
-    }
-
-    if (cantidad > producto.stock) {
-      throw new Error("No hay suficientes existencias");
-    }
-
-    return await carritoRepository.actualizarCantidad(idProducto, cantidad);
-  },
-
-  eliminarProducto: async (idProducto) => {
-    return await carritoRepository.eliminarProducto(idProducto);
-  },
-
-  vaciarCarrito: async () => {
-    return await carritoRepository.vaciarCarrito();
-  },
-
-  calcularTotal: async () => {
-    const carrito = await carritoService.obtenerCarrito();
-
-    return carrito.reduce((total, producto) => total + producto.subtotal, 0);
-  },
 };

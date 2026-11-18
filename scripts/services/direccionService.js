@@ -1,6 +1,17 @@
+
 const direccionService = {
-    obtenerDirecciones: async (idUsuario) => {
-        return await direccionRepository.obtenerPorUsuario(idUsuario);
+    normalizarDireccion: (direccion) => ({
+        ...direccion,
+        id: Number(direccion.id ?? direccion.id_direccion),
+        id_usuario: Number(direccion.id_usuario)
+    }),
+
+    obtenerDirecciones: async () => {
+        const direcciones = await direccionRepository.obtenerPorUsuario();
+
+        return direcciones.map(direccion =>
+            direccionService.normalizarDireccion(direccion)
+        );
     },
 
     obtenerDireccion: async (id) => {
@@ -10,7 +21,7 @@ const direccionService = {
             throw new Error("Dirección no encontrada");
         }
 
-        return direccion;
+        return direccionService.normalizarDireccion(direccion);
     },
 
     agregarDireccion: async (direccion) => {
@@ -39,48 +50,20 @@ const direccionService = {
             throw new Error("Debes iniciar sesión");
         }
 
-        direccion.id_usuario = sesion.id;
+        const respuesta = await direccionRepository.agregar(direccion);
 
-        return await direccionRepository.agregar(direccion);
+        return direccionService.normalizarDireccion(
+            respuesta.direccion || respuesta
+        );
     },
 
     actualizarDireccion: async (direccion) => {
-        const sesion = await usuarioService.obtenerSesion();
+        const respuesta = await direccionRepository.actualizar(direccion);
 
-        if (!sesion) {
-            throw new Error("Debes iniciar sesión");
-        }
-
-        const existente = await direccionRepository.obtenerPorId(direccion.id);
-
-        if (!existente || existente.id_usuario !== sesion.id) {
-            throw new Error("No puedes modificar esta dirección");
-        }
-
-        direccion.id_usuario = sesion.id;
-
-        const actualizado = await direccionRepository.actualizar(direccion);
-
-        if (!actualizado) {
-            throw new Error("No se pudo actualizar la dirección");
-        }
-
-        return true;
+        return respuesta;
     },
 
     eliminarDireccion: async (id) => {
-        const sesion = await usuarioService.obtenerSesion();
-
-        if (!sesion) {
-            throw new Error("Debes iniciar sesión");
-        }
-
-        const existente = await direccionRepository.obtenerPorId(id);
-
-        if (!existente || existente.id_usuario !== sesion.id) {
-            throw new Error("No puedes eliminar esta dirección");
-        }
-
         return await direccionRepository.eliminar(id);
     }
 };

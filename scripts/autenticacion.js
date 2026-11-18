@@ -4,13 +4,22 @@ if (formRegistro) {
     formRegistro.addEventListener("submit", async (evento) => {
         evento.preventDefault();
 
-        const nombre = document.getElementById("nombre").value.trim();
+        const nombreCompleto = document.getElementById("nombre").value.trim();
+        const partesNombre = nombreCompleto.split(/\s+/).filter(Boolean);
+
+        if (partesNombre.length < 2) {
+            mensaje.textContent = "Ingresa tu nombre y al menos un apellido.";
+            return;
+        }
+
+        const nombre = partesNombre.shift();
+        const apellido = partesNombre.join(" ");
+
         const correo = document.getElementById("correo").value.trim().toLowerCase();
         const telefono = document.getElementById("telefono").value.trim();
         const contrasena = document.getElementById("contrasena").value;
         const confirmarContrasena = document.getElementById("confirmar-contrasena").value;
         const mensaje = document.getElementById("mensaje-registro");
-
         if (contrasena !== confirmarContrasena) {
             mensaje.textContent = "Las contraseñas no coinciden.";
             return;
@@ -19,6 +28,7 @@ if (formRegistro) {
         try {
             await usuarioService.registrarUsuario({
                 nombre,
+                apellido,
                 correo,
                 telefono,
                 contrasena

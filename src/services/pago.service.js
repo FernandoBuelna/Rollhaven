@@ -41,11 +41,12 @@ export function simular(idUsuario, datos) {
         throw errorApi("Debes proporcionar los datos del pago.");
     }
 
+    const idUsuarioValidado = validarId(idUsuario);
     const idPedido = validarId(datos.id_pedido);
 
     const pedido = pagoRepository.obtenerPedido(
         idPedido,
-        idUsuario
+        idUsuarioValidado
     );
 
     if (!pedido) {
@@ -62,10 +63,12 @@ export function simular(idUsuario, datos) {
     const monto = Number(datos.monto);
 
     if (!Number.isFinite(monto) || monto <= 0) {
-        throw errorApi("El monto del pago debe ser mayor que cero.");
+        throw errorApi(
+            "El monto del pago debe ser mayor que cero."
+        );
     }
 
-    if (monto !== pedido.total) {
+    if (monto !== Number(pedido.total)) {
         throw errorApi(
             `El monto debe coincidir con el total del pedido: ${pedido.total}.`,
             400
@@ -76,12 +79,13 @@ export function simular(idUsuario, datos) {
 
     const idPago = pagoRepository.crearSimulado(
         idPedido,
+        idUsuarioValidado,
         monto,
         referencia
     );
 
     return pagoRepository.obtenerPorId(
         idPago,
-        idUsuario
+        idUsuarioValidado
     );
 }

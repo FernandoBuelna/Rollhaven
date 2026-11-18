@@ -1,66 +1,27 @@
+
 const carritoRepository = {
     obtenerCarrito: async () => {
-        return JSON.parse(localStorage.getItem("rollhaven_carrito")) || [];
-    },
-
-    guardarCarrito: async (carrito) => {
-        localStorage.setItem("rollhaven_carrito", JSON.stringify(carrito));
+        return await api.get("/carrito");
     },
 
     agregarProducto: async (idProducto, cantidad = 1) => {
-        const carrito = await carritoRepository.obtenerCarrito();
-
-        const existente = carrito.find(
-            item => item.id === Number(idProducto)
-        );
-
-        if (existente) {
-            existente.cantidad += cantidad;
-        } else {
-            carrito.push({
-                id: Number(idProducto),
-                cantidad: cantidad
-            });
-        }
-
-        await carritoRepository.guardarCarrito(carrito);
-
-        return carrito;
+        return await api.post("/carrito/items", {
+            id_producto: Number(idProducto),
+            cantidad: Number(cantidad)
+        });
     },
 
     actualizarCantidad: async (idProducto, cantidad) => {
-        const carrito = await carritoRepository.obtenerCarrito();
-
-        const producto = carrito.find(
-            item => item.id === Number(idProducto)
-        );
-
-        if (!producto) return false;
-
-        if (cantidad <= 0) {
-            return await carritoRepository.eliminarProducto(idProducto);
-        }
-
-        producto.cantidad = cantidad;
-
-        await carritoRepository.guardarCarrito(carrito);
-
-        return true;
+        return await api.put(`/carrito/items/${Number(idProducto)}`, {
+            cantidad: Number(cantidad)
+        });
     },
 
     eliminarProducto: async (idProducto) => {
-        const carrito = await carritoRepository.obtenerCarrito();
-
-        const actualizado = carrito.filter(
-            item => item.id !== Number(idProducto)
-        );
-
-        await carritoRepository.guardarCarrito(actualizado);
-
-        return carrito.length !== actualizado.length;
+        return await api.delete(`/carrito/items/${Number(idProducto)}`);
     },
 
     vaciarCarrito: async () => {
-        await carritoRepository.guardarCarrito([]);
+        return await api.delete("/carrito");
     }
 };

@@ -18,7 +18,7 @@ export async function generarToken(usuario) {
         .setProtectedHeader({ alg: "HS256" })
         .setSubject(String(usuario.id_usuario))
         .setIssuedAt()
-        .setExpirationTime(process.env.JWT_EXPIRES_IN || "2h")
+        .setExpirationTime(process.env.JWT_EXPIRES_IN || "24h")
         .sign(clave);
 }
 

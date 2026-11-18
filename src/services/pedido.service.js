@@ -42,9 +42,15 @@ export function crear(idUsuario, datos) {
     }
 
     const idDireccion = validarId(datos.id_direccion);
+    const costoEnvio = Number(datos.costo_envio ?? 0);
+
+    if (!Number.isFinite(costoEnvio) || costoEnvio < 0) {
+        throw errorApi("El costo de envío no es válido.");
+    }
 
     return pedidoRepository.crearDesdeCarrito(
         idUsuario,
-        idDireccion
+        idDireccion,
+        costoEnvio
     );
 }
