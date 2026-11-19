@@ -1,27 +1,128 @@
-const sesion = JSON.parse(localStorage.getItem("rollhaven_sesion"));
 
 const enlaceCuenta = document.getElementById("enlace-cuenta");
 
-if (enlaceCuenta) {
+async function iniciarPagina() {
   const estamosEnPages = window.location.pathname.includes("/pages/");
   const rutaBase = estamosEnPages ? "" : "pages/";
 
-  if (sesion) {
-    enlaceCuenta.href = `${rutaBase}cuenta.html`;
-    enlaceCuenta.querySelector("span").textContent = "Mi cuenta";
+  const token = localStorage.getItem("rollhaven_token");
+  let sesionValida = false;
+  let sesion = null;
+
+  if (token) {
+    try {
+      const perfil = await api.get("/usuarios/perfil");
+
+      sesionValida = true;
+
+      sesion = JSON.parse(
+        localStorage.getItem("rollhaven_sesion")
+      );
+
+      // Si la API devuelve el usuario, aprovechamos sus datos.
+      const usuario = perfil.usuario || perfil;
+
+      if (usuario.nombre) {
+        sesion = {
+          ...(sesion || {}),
+          ...usuario
+        };
+
+        localStorage.setItem(
+          "rollhaven_sesion",
+          JSON.stringify(sesion)
+        );
+      }
+
+    } catch (error) {
+      console.error("No se pudo validar la sesión:", error);
+
+      // Si fue un error 401, api.js ya limpió la sesión.
+      // Si fue un error de conexión, no borramos los datos.
+    }
   } else {
-    enlaceCuenta.href = `${rutaBase}login.html`;
-    enlaceCuenta.querySelector("span").textContent = "Login / Registro";
+    localStorage.removeItem("rollhaven_sesion");
+  }
+
+  if (enlaceCuenta) {
+    if (sesionValida) {
+      enlaceCuenta.href = `${rutaBase}cuenta.html`;
+      enlaceCuenta.querySelector("span").textContent = "Mi cuenta";
+    } else {
+      enlaceCuenta.href = `${rutaBase}login.html`;
+      enlaceCuenta.querySelector("span").textContent = "Login / Registro";
+    }
+  }
+
+  await cargarProductosDestacados();
+
+  // Mostrar bienvenida solamente una vez por pestaña.
+  if (sessionStorage.getItem("rollhaven_bienvenida") === null) {
+    if (sesionValida) {
+      mostrarAlerta(
+        `Bienvenido, ${sesion?.nombre || "aventurero"}.`,
+        "exito"
+      );
+    } else {
+      mostrarAlerta("Bienvenido a Rollhaven.", "info");
+    }
+
+    sessionStorage.setItem("rollhaven_bienvenida", "1");
   }
 }
 
-// Mostrar bienvenida solamente una vez por pestaña.
-if (sessionStorage.getItem("rollhaven_bienvenida") === null) {
-  if (sesion) {
-    mostrarAlerta(`Bienvenido, ${sesion.nombre}.`, "exito");
-  } else {
-    mostrarAlerta("Bienvenido a Rollhaven.", "info");
-  }
 
-  sessionStorage.setItem("rollhaven_bienvenida", "1");
+async function cargarProductosDestacados() {
+  const contenedor = document.getElementById("productos-destacados");
+
+  if (!contenedor) return;
+
+  try {
+    const productos = await productoService.obtenerProductosActivos();
+
+    contenedor.innerHTML = "";
+
+    productos.slice(0, 4).forEach(producto => {
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "product-card";
+
+      const imagen = document.createElement("img");
+      imagen.src = producto.imagen || "assets/rollhaven-logo.png"; imagen.alt = producto.nombre;
+      imagen.loading = "lazy";
+
+      const cuerpo = document.createElement("div");
+      cuerpo.className = "product-card-body";
+
+      const categoria = document.createElement("span");
+      categoria.className = "eyebrow";
+      categoria.textContent = producto.categoria;
+
+      const nombre = document.createElement("h3");
+      nombre.textContent = producto.nombre;
+
+      const precio = document.createElement("strong");
+      precio.textContent =
+        `$${Number(producto.precio).toFixed(2)} MXN`;
+
+      const enlace = document.createElement("a");
+      enlace.className = "btn btn-outline";
+      enlace.href = `pages/detalle.html?id=${producto.id}`;
+      enlace.textContent = "Ver producto";
+
+      cuerpo.append(categoria, nombre, precio, enlace);
+      tarjeta.append(imagen, cuerpo);
+      contenedor.appendChild(tarjeta);
+    });
+
+    if (productos.length === 0) {
+      contenedor.textContent = "No hay productos disponibles.";
+    }
+
+  } catch (error) {
+    console.error("Error al cargar destacados:", error);
+    contenedor.textContent = "No se pudieron cargar los productos.";
+  }
 }
+
+
+iniciarPagina();

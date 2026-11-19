@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
   <head>
@@ -16,20 +17,26 @@
             alt="Rollhaven"
           />
         </a>
+
         <form class="search" role="search">
-          <span>⌕</span
-          ><input
+          <span>⌕</span>
+          <input
             type="search"
             name="q"
             placeholder="¿Qué juego estás buscando?"
             aria-label="Buscar juegos"
-          /><button type="submit">Buscar</button>
+          />
+          <button type="submit">Buscar</button>
         </form>
+
         <div class="header-actions">
-          <a href="cuenta.html" id="enlace-cuenta"> ♙<span>Mi cuenta</span> </a>
+          <a href="cuenta.html" id="enlace-cuenta">
+            ♙<span>Mi cuenta</span>
+          </a>
           <a href="carrito.html">🛒<span>Carrito</span></a>
         </div>
       </div>
+
       <nav>
         <a href="../index.html">Inicio</a>
         <a href="catalogo.html">Catálogo</a>
@@ -41,59 +48,90 @@
         <a href="catalogo.html?categoria=Rol%20futurista">Rol futurista</a>
       </nav>
     </header>
+
     <main class="page-shell">
       <div class="container">
         <span class="eyebrow">ROLLHAVEN</span>
         <h1 class="page-title">Mi cuenta</h1>
+
         <div class="account-layout-static section-pad">
           <aside class="panel account-menu">
-            <a class="active" href="#pedidos">Mis pedidos</a
-            ><a href="#perfil">Información personal</a
-            ><a href="#direcciones">Direcciones guardadas</a
-            ><a href="#" id="cerrar-sesion">Cerrar sesión</a>
+            <a class="active" href="#pedidos">Mis pedidos</a>
+            <a href="#perfil">Información personal</a>
+            <a href="#direcciones">Direcciones guardadas</a>
+            <a href="#" id="cerrar-sesion">Cerrar sesión</a>
           </aside>
+
           <section>
             <div class="panel" id="pedidos">
               <h2>Mis pedidos</h2>
+
               <div id="lista-pedidos">
-                <div class="empty-space" data-template="empty">
+                <div class="empty-space">
                   <div>
-                    <strong>Sin contenido todavía</strong>
-                    <p>Sin pedidos cargados.</p>
+                    <strong>Cargando pedidos...</strong>
+                    <p>Estamos consultando tu historial.</p>
                   </div>
                 </div>
               </div>
             </div>
+
             <div class="panel section-pad" id="perfil">
               <h2>Información personal</h2>
-              <form class="form-grid-static">
-                <label
-                  >Nombre completo<input
+
+              <form id="form-perfil" class="form-grid-static">
+                <label>
+                  Nombre
+                  <input
                     type="text"
-                    name="nombrecompleto"
-                    placeholder="" /></label
-                ><label
-                  >Correo electrónico<input
+                    name="nombre"
+                    required
+                    maxlength="100"
+                  />
+                </label>
+
+                <label>
+                  Apellido
+                  <input
+                    type="text"
+                    name="apellido"
+                    required
+                    maxlength="100"
+                  />
+                </label>
+
+                <label>
+                  Correo electrónico
+                  <input
                     type="email"
-                    name="correoelectrnico"
-                    placeholder="" /></label
-                ><label
-                  >Teléfono<input
+                    name="correo"
+                    readonly
+                  />
+                </label>
+
+                <label>
+                  Teléfono
+                  <input
                     type="tel"
-                    name="telfono"
-                    placeholder="" /></label
-                ><button type="submit" class="btn btn-primary">
+                    name="telefono"
+                    maxlength="20"
+                  />
+                </label>
+
+                <button type="submit" class="btn btn-primary">
                   Guardar cambios
                 </button>
               </form>
             </div>
+
             <div class="panel section-pad" id="direcciones">
               <h2>Direcciones guardadas</h2>
+
               <div id="lista-direcciones">
                 <div class="empty-space">
                   <div>
-                    <strong>Sin direcciones todavía</strong>
-                    <p>Cuando registres una dirección aparecerá aquí.</p>
+                    <strong>Cargando direcciones...</strong>
+                    <p>Estamos consultando tus direcciones.</p>
                   </div>
                 </div>
               </div>
@@ -105,6 +143,7 @@
               >
                 Agregar dirección
               </button>
+
               <div id="formulario-direccion" hidden>
                 <h3>Nueva dirección</h3>
 
@@ -146,12 +185,27 @@
 
                   <label>
                     Código postal
-                    <input type="text" name="codigo_postal" required />
+                    <input
+                      type="text"
+                      name="codigo_postal"
+                      maxlength="5"
+                      pattern="[0-9]{5}"
+                      required
+                    />
                   </label>
 
                   <label>
                     Referencias
                     <input type="text" name="referencias" />
+                  </label>
+
+                  <label class="full">
+                    <input
+                      type="checkbox"
+                      name="es_principal"
+                      value="1"
+                    />
+                    Marcar como dirección principal
                   </label>
 
                   <button type="submit" class="btn btn-primary">
@@ -164,21 +218,21 @@
         </div>
       </div>
     </main>
+
     <footer class="footer-static">
       <div class="container footer-inner">
         <div>
           <strong>ROLLHAVEN</strong>
           <p>La diversión comienza aquí.</p>
         </div>
+
         <div>
           <p>© 2026 Rollhaven. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>
+
     <script src="../scripts/api.js"></script>
-    
-    <script src="../scripts/data/datos.js"></script>
-    <script src="../scripts/data/inicializar.js"></script>
 
     <script src="../scripts/repositories/usuarioRepository.js"></script>
     <script src="../scripts/repositories/pedidoRepository.js"></script>

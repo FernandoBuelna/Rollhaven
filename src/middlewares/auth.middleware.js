@@ -1,4 +1,3 @@
-
 import { verificarToken } from "../config/token.js";
 import * as usuarioRepository from "../repositories/usuario.repository.js";
 
@@ -20,6 +19,7 @@ export async function autenticar(req, res, next) {
             });
         }
 
+        // Verifico que el token sea valido y obtengo el ID del usuario.
         const payload = await verificarToken(token);
 
         const id = Number(payload.sub);
@@ -30,6 +30,7 @@ export async function autenticar(req, res, next) {
             });
         }
 
+        // Compruebo que el usuario exista y que su cuenta siga activa.
         const usuario = usuarioRepository.obtenerPorId(id);
 
         if (!usuario || usuario.activo !== 1) {

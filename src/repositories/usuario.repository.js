@@ -1,4 +1,3 @@
-
 import db from "../config/database.js";
 
 export function obtenerTodos() {
@@ -65,6 +64,7 @@ export function crear(datos) {
 }
 
 export function actualizarPerfil(id, datos) {
+    // Actualizo solo los datos personales de una cuenta activa.
     const resultado = db.prepare(`
         UPDATE usuario
         SET

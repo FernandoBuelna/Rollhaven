@@ -3,11 +3,15 @@ const direccionService = {
     normalizarDireccion: (direccion) => ({
         ...direccion,
         id: Number(direccion.id ?? direccion.id_direccion),
-        id_usuario: Number(direccion.id_usuario)
+        id_usuario: Number(direccion.id_usuario),
+        es_principal:
+            direccion.es_principal === 1 ||
+            direccion.es_principal === true
     }),
 
     obtenerDirecciones: async () => {
-        const direcciones = await direccionRepository.obtenerPorUsuario();
+        const direcciones =
+            await direccionRepository.obtenerPorUsuario();
 
         return direcciones.map(direccion =>
             direccionService.normalizarDireccion(direccion)
@@ -15,10 +19,13 @@ const direccionService = {
     },
 
     obtenerDireccion: async (id) => {
-        const direccion = await direccionRepository.obtenerPorId(id);
+        const respuesta =
+            await direccionRepository.obtenerPorId(id);
+
+        const direccion = respuesta.direccion || respuesta;
 
         if (!direccion) {
-            throw new Error("Dirección no encontrada");
+            throw new Error("Dirección no encontrada.");
         }
 
         return direccionService.normalizarDireccion(direccion);
@@ -37,20 +44,16 @@ const direccionService = {
         ];
 
         const incompleto = campos.some(campo =>
-            !direccion[campo] || direccion[campo].trim() === ""
+            typeof direccion[campo] !== "string" ||
+            direccion[campo].trim() === ""
         );
 
         if (incompleto) {
-            throw new Error("Completa todos los campos obligatorios");
+            throw new Error("Completa todos los campos obligatorios.");
         }
 
-        const sesion = await usuarioService.obtenerSesion();
-
-        if (!sesion) {
-            throw new Error("Debes iniciar sesión");
-        }
-
-        const respuesta = await direccionRepository.agregar(direccion);
+        const respuesta =
+            await direccionRepository.agregar(direccion);
 
         return direccionService.normalizarDireccion(
             respuesta.direccion || respuesta
@@ -58,9 +61,27 @@ const direccionService = {
     },
 
     actualizarDireccion: async (direccion) => {
-        const respuesta = await direccionRepository.actualizar(direccion);
+        if (!direccion.id) {
+            throw new Error("No se identificó la dirección.");
+        }
 
-        return respuesta;
+        const { id, ...datos } = direccion;
+
+        const respuesta =
+            await direccionRepository.actualizar(id, datos);
+
+        return direccionService.normalizarDireccion(
+            respuesta.direccion || respuesta
+        );
+    },
+
+    marcarPrincipal: async (id) => {
+        const respuesta =
+            await direccionRepository.marcarPrincipal(id);
+
+        return direccionService.normalizarDireccion(
+            respuesta.direccion || respuesta
+        );
     },
 
     eliminarDireccion: async (id) => {

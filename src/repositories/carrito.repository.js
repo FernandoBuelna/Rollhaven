@@ -1,4 +1,3 @@
-
 import db from "../config/database.js";
 
 function errorApi(mensaje, status = 400) {
@@ -8,6 +7,7 @@ function errorApi(mensaje, status = 400) {
 }
 
 export function obtenerOCrear(idUsuario) {
+    // Si el usuario no tiene carrito, se crea uno automaticamente.
     db.prepare(`
         INSERT OR IGNORE INTO carrito (id_usuario)
         VALUES (?)
@@ -50,6 +50,7 @@ export function obtenerContenido(idUsuario) {
         ORDER BY p.nombre ASC
     `).all(carrito.id_carrito);
 
+    // Se calculan las unidades y el importe total del carrito.
     const cantidadProductos = productos.reduce(
         (total, producto) => total + producto.cantidad,
         0
@@ -71,6 +72,7 @@ export function obtenerContenido(idUsuario) {
 }
 
 export function agregarProducto(idUsuario, idProducto, cantidad) {
+    // La transaccion evita guardar cambios incompletos si ocurre un error.
     const transaccion = db.transaction(() => {
         const carrito = obtenerOCrear(idUsuario);
 
@@ -101,6 +103,7 @@ export function agregarProducto(idUsuario, idProducto, cantidad) {
 
         const nuevaCantidad = (existente?.cantidad || 0) + cantidad;
 
+        // Se valida el stock considerando las unidades que ya estaban agregadas.
         if (nuevaCantidad > producto.stock) {
             errorApi(
                 `Stock insuficiente. Existencias disponibles: ${producto.stock}.`,

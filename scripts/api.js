@@ -24,6 +24,7 @@ const api = {
         if (!response.ok) {
             if (response.status === 401) {
                 localStorage.removeItem("rollhaven_token");
+                localStorage.removeItem("rollhaven_sesion");
             }
 
             throw new Error(

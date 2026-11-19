@@ -1,56 +1,55 @@
+
 const categoriaRepository = {
+    normalizar(categoria) {
+        return {
+            ...categoria,
+            id: Number(categoria.id_categoria),
+            activo: Boolean(categoria.activo)
+        };
+    },
+
     obtenerTodas: async () => {
-        return JSON.parse(localStorage.getItem("rollhaven_categorias")) || [];
+        const categorias = await api.get("/categorias");
+
+        return categorias.map(categoria =>
+            categoriaRepository.normalizar(categoria)
+        );
     },
 
     obtenerPorId: async (id) => {
-        const categorias = JSON.parse(localStorage.getItem("rollhaven_categorias")) || [];
-        return categorias.find(categoria => categoria.id === Number(id));
+        const categoria = await api.get(`/categorias/${Number(id)}`);
+
+        return categoriaRepository.normalizar(categoria);
     },
 
     guardarTodas: async (categorias) => {
-        localStorage.setItem("rollhaven_categorias", JSON.stringify(categorias));
+        for (const categoria of categorias) {
+            await categoriaRepository.actualizar(categoria);
+        }
     },
 
     agregar: async (categoria) => {
-        const categorias = JSON.parse(localStorage.getItem("rollhaven_categorias")) || [];
+        const respuesta = await api.post("/categorias", categoria);
 
-        categoria.id = categorias.length > 0
-            ? Math.max(...categorias.map(c => c.id)) + 1
-            : 1;
-
-        categorias.push(categoria);
-
-        localStorage.setItem("rollhaven_categorias", JSON.stringify(categorias));
-
-        return categoria;
+        return categoriaRepository.normalizar(respuesta.categoria);
     },
 
-    actualizar: async (categoriaActualizada) => {
-        const categorias = JSON.parse(localStorage.getItem("rollhaven_categorias")) || [];
+    actualizar: async (categoria) => {
+        const id = Number(categoria.id ?? categoria.id_categoria);
 
-        const indice = categorias.findIndex(
-            categoria => categoria.id === Number(categoriaActualizada.id)
-        );
+        const respuesta = await api.put(`/categorias/${id}`, {
+            nombre: categoria.nombre,
+            descripcion: categoria.descripcion || "",
+            activo: categoria.activo
+        });
 
-        if (indice === -1) return false;
-
-        categorias[indice] = categoriaActualizada;
-
-        localStorage.setItem("rollhaven_categorias", JSON.stringify(categorias));
-
-        return true;
+        return respuesta.categoria
+            ? categoriaRepository.normalizar(respuesta.categoria)
+            : true;
     },
 
     eliminar: async (id) => {
-        const categorias = JSON.parse(localStorage.getItem("rollhaven_categorias")) || [];
-
-        const actualizadas = categorias.filter(
-            categoria => categoria.id !== Number(id)
-        );
-
-        localStorage.setItem("rollhaven_categorias", JSON.stringify(actualizadas));
-
-        return categorias.length !== actualizadas.length;
+        await api.delete(`/categorias/${Number(id)}`);
+        return true;
     }
 };

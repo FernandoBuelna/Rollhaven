@@ -1,4 +1,3 @@
-
 import db from "../config/database.js";
 
 function obtenerImagenes(idProducto) {
@@ -21,6 +20,7 @@ export function obtenerTodos() {
         ORDER BY p.nombre ASC
     `).all();
 
+    // Se agregan las imagenes correspondientes a cada producto.
     return productos.map(producto => ({
         ...producto,
         imagenes: obtenerImagenes(producto.id_producto)
@@ -47,6 +47,7 @@ export function obtenerPorId(id) {
 }
 
 export function crear(datos) {
+    // El producto y sus imagenes se registran en una sola transaccion.
     const transaccion = db.transaction(() => {
         const resultado = db.prepare(`
             INSERT INTO producto (

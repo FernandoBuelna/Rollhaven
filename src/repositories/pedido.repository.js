@@ -1,4 +1,3 @@
-
 import db from "../config/database.js";
 
 export function obtenerTodos(idUsuario) {
@@ -22,6 +21,7 @@ export function obtenerTodos(idUsuario) {
 }
 
 export function obtenerPorId(idPedido, idUsuario) {
+    // Primero se comprueba que el pedido pertenezca al usuario.
     const pedido = db.prepare(`
         SELECT *
         FROM pedido
@@ -31,6 +31,7 @@ export function obtenerPorId(idPedido, idUsuario) {
 
     if (!pedido) return null;
 
+    // Se recuperan por separado la direccion y los productos del pedido.
     const direccion = db.prepare(`
         SELECT
             nombre_receptor,
@@ -68,6 +69,7 @@ export function obtenerPorId(idPedido, idUsuario) {
 }
 
 export function crearDesdeCarrito(idUsuario, idDireccion, costoEnvio = 0) {
+    // Todo el proceso se ejecuta como una sola transaccion.
     const transaccion = db.transaction(() => {
 
         // 1. Obtener el carrito del usuario.
@@ -223,5 +225,5 @@ export function crearDesdeCarrito(idUsuario, idDireccion, costoEnvio = 0) {
         return obtenerPorId(idPedido, idUsuario);
     });
 
-return transaccion();
+    return transaccion();
 }

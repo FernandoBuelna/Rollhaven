@@ -1,4 +1,3 @@
-
 import db from "../config/database.js";
 
 export function obtenerTodos(idUsuario) {
@@ -50,6 +49,7 @@ export function obtenerPedido(idPedido, idUsuario) {
 }
 
 export function crearSimulado(idPedido, idUsuario, monto, referencia) {
+    // El pago, el inventario, el pedido y el carrito se actualizan juntos.
     const transaccion = db.transaction(() => {
 
         // Comprobar que el pedido pertenece al usuario y sigue pendiente.

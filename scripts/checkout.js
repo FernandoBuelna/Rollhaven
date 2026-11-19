@@ -1,4 +1,3 @@
-
 let carritoCheckout = [];
 let pedidoPendiente = null;
 let clavePedidoPendiente = null;
@@ -21,7 +20,7 @@ async function cargarCheckout() {
         const sesion = await usuarioService.obtenerSesion();
 
         if (!sesion) {
-            mostrarAlerta("Debes iniciar sesión para comprar.", "error");
+            mostrarAlerta("Debes iniciar sesion para comprar.", "error");
             return;
         }
 
@@ -37,7 +36,7 @@ async function cargarCheckout() {
             localStorage.removeItem(clavePedidoPendiente);
         }
 
-        // Comprobar el pedido pendiente directamente en el backend.
+        // Si quedo un pedido sin pagar, verifico su estado antes de crear otro.
         if (pedidoPendiente?.id) {
             const recuperado = await recuperarPedidoPendiente();
 
@@ -126,7 +125,7 @@ async function recuperarPedidoPendiente() {
         boton.textContent = `Reintentar pago del pedido #${pedido.id_pedido}`;
 
         mostrarAlerta(
-            `Se recuperó tu pedido #${pedido.id_pedido}. Puedes reintentar el pago.`,
+            `Se recupero tu pedido #${pedido.id_pedido}. Puedes reintentar el pago.`,
             "info"
         );
 
@@ -148,7 +147,7 @@ function mostrarCarritoVacio() {
     document.getElementById("checkout-productos").innerHTML = `
         <div class="empty-space">
             <div>
-                <strong>Tu carrito está vacío</strong>
+                <strong>Tu carrito esta vacio</strong>
                 <p>Agrega productos antes de continuar.</p>
             </div>
         </div>
@@ -314,7 +313,7 @@ function actualizarConfirmacion() {
         envio.textContent = envioSeleccionado
             ? envioSeleccionado.value === "express"
                 ? "Express"
-                : "Estándar"
+                : "Estandar"
             : "—";
     }
 
@@ -438,6 +437,7 @@ async function cargarDireccionesGuardadas() {
 }
 
 async function confirmarPedido() {
+    // Evito que se envie la compra mas de una vez al mismo tiempo.
     if (procesandoCompra) return;
 
     const formulario = document.getElementById("form-checkout");
@@ -471,7 +471,7 @@ async function confirmarPedido() {
 
                 if (!pago) {
                     throw new Error(
-                        "El pedido está procesado, pero no encontramos su pago."
+                        "El pedido esta procesado, pero no encontramos su pago."
                     );
                 }
 
@@ -481,7 +481,7 @@ async function confirmarPedido() {
 
             if (pedido.estado !== "PENDIENTE") {
                 throw new Error(
-                    "Este pedido ya no está disponible para pago."
+                    "Este pedido ya no esta disponible para pago."
                 );
             }
 
@@ -502,15 +502,15 @@ async function confirmarPedido() {
             );
 
             if (!envioSeleccionado) {
-                throw new Error("Selecciona un método de envío.");
+                throw new Error("Selecciona un metodo de envio.");
             }
 
             if (!pagoSeleccionado) {
-                throw new Error("Selecciona un método de pago.");
+                throw new Error("Selecciona un metodo de pago.");
             }
 
             if (carritoCheckout.length === 0) {
-                throw new Error("Tu carrito está vacío.");
+                throw new Error("Tu carrito esta vacio.");
             }
 
             const direccion = {
@@ -559,6 +559,7 @@ async function confirmarPedido() {
 
             boton.textContent = "Registrando pedido...";
 
+            // Utilizo la direccion guardada o registro los datos del formulario.
             if (direccionSeleccionada) {
                 direccionPedido =
                     await direccionService.obtenerDireccion(
@@ -584,6 +585,7 @@ async function confirmarPedido() {
                 );
             }
 
+            // Guardo el pedido para poder recuperarlo si el pago no termina.
             pedidoPendiente = {
                 id: Number(pedido.id)
             };
@@ -594,7 +596,7 @@ async function confirmarPedido() {
             );
         }
 
-        // Intentar completar el pago.
+        // El pedido ya esta registrado; ahora se procesa el pago.
         boton.textContent = "Simulando pago...";
 
         const pago = await pagoService.simularPago(
@@ -604,7 +606,7 @@ async function confirmarPedido() {
 
         if (!pago || !pago.id_pago) {
             throw new Error(
-                "No se recibió la confirmación del pago."
+                "No se recibio la confirmacion del pago."
             );
         }
 

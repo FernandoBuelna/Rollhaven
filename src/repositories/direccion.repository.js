@@ -1,4 +1,3 @@
-
 import db from "../config/database.js";
 
 export function obtenerTodos(idUsuario) {
@@ -20,6 +19,7 @@ export function obtenerPorId(id, idUsuario) {
 }
 
 export function crear(idUsuario, datos) {
+    // La direccion principal se asigna dentro de la misma transaccion.
     const transaccion = db.transaction(() => {
         const cantidad = db.prepare(`
             SELECT COUNT(*) AS total
@@ -27,6 +27,7 @@ export function crear(idUsuario, datos) {
             WHERE id_usuario = ?
         `).get(idUsuario).total;
 
+        // La primera direccion del usuario se establece como principal.
         const esPrincipal = datos.es_principal || cantidad === 0 ? 1 : 0;
 
         if (esPrincipal) {
@@ -81,11 +82,13 @@ export function actualizar(id, idUsuario, datos) {
 
         if (!actual) return null;
 
+        // Si no se indica un nuevo estado, se conserva el actual.
         const esPrincipal = datos.es_principal === undefined
             ? actual.es_principal
             : datos.es_principal ? 1 : 0;
 
         if (esPrincipal) {
+            // Solo puede existir una direccion principal por usuario.
             db.prepare(`
                 UPDATE direccion
                 SET es_principal = 0
@@ -135,6 +138,7 @@ export function marcarPrincipal(id, idUsuario) {
 
         if (!direccion) return null;
 
+        // Se desmarca la direccion anterior antes de asignar la nueva.
         db.prepare(`
             UPDATE direccion
             SET es_principal = 0

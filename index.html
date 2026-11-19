@@ -82,76 +82,8 @@
         <span class="eyebrow">CATÁLOGO</span>
         <h2>Productos destacados</h2>
 
-        <div class="product-grid">
-          <article class="product-card">
-            <img
-              src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=900&q=80"
-              alt="Set de Dados del Aventurero"
-              loading="lazy"
-            />
-            <div class="product-card-body">
-              <span class="eyebrow">DADOS</span>
-              <h3>Set de Dados del Aventurero</h3>
-              <strong>$349.00 MXN</strong>
-              <a class="btn btn-outline" href="pages/detalle.html?id=1">
-                Ver producto
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              src="https://images.unsplash.com/photo-1606503153255-59d8b8b4c9b2?auto=format&fit=crop&w=900&q=80"
-              alt="Kit del Director de Juego"
-              loading="lazy"
-            />
-            <div class="product-card-body">
-              <span class="eyebrow">ACCESORIOS</span>
-              <h3>Kit del Director de Juego</h3>
-              <strong>$799.00 MXN</strong>
-              <a class="btn btn-outline" href="pages/detalle.html?id=2">
-                Ver producto
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=900&q=80"
-              alt="Manual del Aventurero"
-              loading="lazy"
-            />
-            <div class="product-card-body">
-              <span class="eyebrow">MANUALES</span>
-              <h3>Manual del Aventurero</h3>
-              <strong>$899.00 MXN</strong>
-              <a class="btn btn-outline" href="pages/detalle.html?id=3">
-                Ver producto
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=900&q=80"
-              alt="Set de Dados Dragón"
-              loading="lazy"
-            />
-            <div class="product-card-body">
-              <span class="eyebrow">DADOS</span>
-              <h3>Set de Dados Dragón</h3>
-              <strong>$499.00 MXN</strong>
-              <a class="btn btn-outline" href="pages/detalle.html?id=4">
-                Ver producto
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="detail-actions" style="margin-top: 24px">
-          <a class="btn btn-primary" href="pages/catalogo.html">
-            Ver catálogo completo →
-          </a>
+        <div id="productos-destacados" class="product-grid">
+          <p>Cargando productos...</p>
         </div>
       </section>
     </main>
@@ -167,7 +99,10 @@
       </div>
     </footer>
     <script src="scripts/api.js"></script>
-    
+
+    <script src="scripts/repositories/productoRepository.js"></script>
+    <script src="scripts/services/productoService.js"></script>
+
     <script src="scripts/alerta.js"></script>
     <script src="scripts/inicio.js"></script>
     <script src="scripts/busqueda.js"></script>
