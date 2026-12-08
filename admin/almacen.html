@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Almacén de Datos | Rollhaven Admin</title>
+    <link rel="stylesheet" href="../styles/admin.css" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <a class="admin-brand" href="../index.html">
+          <img src="../assets/rollhaven-logo.png" alt="Rollhaven" />
+          <span><strong>Rollhaven</strong><small>PANEL DE CONTROL</small></span>
+        </a>
+        <div>
+          <p class="admin-nav-label">Administración</p>
+          <nav class="admin-nav">
+            <a href="index.html"><span class="nav-icon">⌂</span>Dashboard</a>
+            <a href="productos.html"
+              ><span class="nav-icon">⚒</span>Productos</a
+            >
+            <a href="categorias.html"
+              ><span class="nav-icon">▦</span>Categorías</a
+            >
+            <a href="pedidos.html"><span class="nav-icon">▤</span>Pedidos</a>
+            <a href="usuarios.html"><span class="nav-icon">♙</span>Usuarios</a>
+            <a class="active" href="almacen.html"
+              ><span class="nav-icon">◈</span>Almacén de Datos</a
+            >
+          </nav>
+        </div>
+        <div class="admin-sidebar-bottom">
+          <a href="../index.html">← Volver a la tienda</a>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div class="admin-breadcrumb">
+            Rollhaven / Administración / Almacén de Datos
+          </div>
+          <div class="admin-user">
+            <span class="admin-avatar">R</span>
+            <span>Administrador</span>
+            <button
+              type="button"
+              class="admin-button-secondary"
+              id="cerrar-sesion"
+            >
+              Cerrar sesión
+            </button>
+          </div>
+        </header>
+
+        <section class="admin-heading">
+          <h1>Almacén de Datos</h1>
+          <p>Proceso ETL y análisis OLAP de las ventas de Rollhaven</p>
+        </section>
+
+        <div class="admin-toolbar">
+          <button type="button" class="admin-button" id="tab-etl">
+            ETL / Ejecución
+          </button>
+          <button type="button" class="admin-button-secondary" id="tab-olap">
+            OLAP / Power BI
+          </button>
+          <button
+            type="button"
+            class="admin-button-secondary"
+            id="tab-graficas"
+          >
+            Gráficas OLAP
+          </button>
+        </div>
+
+        <div id="seccion-etl">
+          <section class="admin-panel">
+            <div class="admin-panel-header">
+              <div>
+                <h2>Proceso ETL</h2>
+                <p class="admin-panel-subtitle">
+                  Extrae las ventas de la tienda, las transforma y las carga en
+                  el Data Warehouse.
+                </p>
+              </div>
+              <button type="button" class="admin-button" id="ejecutar-etl">
+                Ejecutar ETL
+              </button>
+            </div>
+            <p id="etl-estado">Cargando...</p>
+            <p class="status-danger" id="etl-error" hidden></p>
+          </section>
+
+          <div class="admin-grid">
+            <article class="admin-card">
+              <div class="admin-card-label">Extracción</div>
+              <div class="admin-card-note" id="etl-extraccion">—</div>
+            </article>
+            <article class="admin-card">
+              <div class="admin-card-label">Transformación</div>
+              <div class="admin-card-note" id="etl-transformacion">—</div>
+            </article>
+            <article class="admin-card">
+              <div class="admin-card-label">Carga</div>
+              <div class="admin-card-note" id="etl-carga">—</div>
+            </article>
+          </div>
+
+          <section class="admin-panel">
+            <h2>Historial de ejecuciones</h2>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Ventas cargadas</th>
+                    <th>Duración (s)</th>
+                    <th>Ejecutado por</th>
+                    <th>Error</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-historial"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div id="seccion-olap" hidden>
+          <section class="admin-panel">
+            <div class="admin-panel-header">
+              <div>
+                <h2>Análisis OLAP (Power BI)</h2>
+                <p class="admin-panel-subtitle">
+                  Reporte de Power BI basado en los Data Marts del almacén.
+                </p>
+              </div>
+              <div class="admin-toolbar">
+                <button
+                  type="button"
+                  class="admin-button"
+                  id="importar-reporte"
+                >
+                  Importar último reporte de Power BI
+                </button>
+                <a
+                  class="admin-button-secondary"
+                  id="abrir-reporte"
+                  target="_blank"
+                  rel="noopener"
+                  style="display: none"
+                >
+                  Abrir en pestaña nueva
+                </a>
+              </div>
+            </div>
+
+            <p class="admin-muted">
+              Para actualizarlo: ejecuta el ETL, en Power BI Desktop pulsa
+              Actualizar y luego Archivo &gt; Exportar &gt; Exportar a PDF.
+              Después pulsa "Importar último reporte de Power BI".
+            </p>
+            <p id="reporte-fecha"></p>
+
+            <p id="reporte-vacio" hidden>
+              Todavía no se ha importado ningún reporte de Power BI.
+            </p>
+
+            <iframe
+              id="reporte-visor"
+              title="Reporte de Power BI de Rollhaven"
+              style="
+                width: 100%;
+                height: 80vh;
+                border: 0;
+                border-radius: 8px;
+                margin-top: 16px;
+              "
+              hidden
+            ></iframe>
+          </section>
+        </div>
+
+        <div id="seccion-graficas" hidden>
+          <section class="admin-panel">
+            <div class="admin-panel-header">
+              <div>
+                <h2>Gráficas OLAP</h2>
+                <p class="admin-panel-subtitle">
+                  Consultas en vivo sobre el Data Warehouse: slice, dice,
+                  drill-down, roll-up y pivote.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="admin-form-grid"
+              style="grid-template-columns: repeat(4, minmax(0, 1fr))"
+            >
+              <div class="admin-field">
+                <label for="olap-desde">Desde</label>
+                <input class="admin-input" type="date" id="olap-desde" />
+              </div>
+              <div class="admin-field">
+                <label for="olap-hasta">Hasta</label>
+                <input class="admin-input" type="date" id="olap-hasta" />
+              </div>
+              <div class="admin-field">
+                <label for="olap-categoria">Categoría</label>
+                <select class="admin-select" id="olap-categoria"></select>
+              </div>
+              <div class="admin-field">
+                <label for="olap-producto">Producto</label>
+                <select class="admin-select" id="olap-producto"></select>
+              </div>
+              <div class="admin-field">
+                <label for="olap-medida">Medida</label>
+                <select class="admin-select" id="olap-medida"></select>
+              </div>
+              <div class="admin-field">
+                <label for="olap-filas">Filas (eje X)</label>
+                <select class="admin-select" id="olap-filas"></select>
+              </div>
+              <div class="admin-field">
+                <label for="olap-columnas">Columnas (series)</label>
+                <select class="admin-select" id="olap-columnas"></select>
+              </div>
+              <div class="admin-field">
+                <label for="olap-tipo">Tipo de gráfica</label>
+                <select class="admin-select" id="olap-tipo">
+                  <option value="bar">Barras</option>
+                  <option value="line">Líneas</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="admin-toolbar" style="margin-top: 16px">
+              <button type="button" class="admin-button" id="olap-consultar">
+                Consultar
+              </button>
+              <button
+                type="button"
+                class="admin-button-secondary"
+                id="olap-rollup"
+              >
+                ⬆ Roll-up
+              </button>
+              <button
+                type="button"
+                class="admin-button-secondary"
+                id="olap-drilldown"
+              >
+                ⬇ Drill-down
+              </button>
+              <button
+                type="button"
+                class="admin-button-secondary"
+                id="olap-limpiar"
+              >
+                Limpiar filtros
+              </button>
+            </div>
+
+            <p class="admin-muted" id="olap-descripcion"></p>
+          </section>
+
+          <div class="admin-grid">
+            <article class="admin-card">
+              <div class="admin-card-label">Ingresos</div>
+              <div class="admin-card-value" id="olap-ingresos">—</div>
+            </article>
+            <article class="admin-card">
+              <div class="admin-card-label">Unidades vendidas</div>
+              <div class="admin-card-value" id="olap-unidades">—</div>
+            </article>
+            <article class="admin-card">
+              <div class="admin-card-label">Pedidos</div>
+              <div class="admin-card-value" id="olap-pedidos">—</div>
+            </article>
+          </div>
+
+          <section class="admin-panel">
+            <canvas id="olap-grafica" height="110"></canvas>
+            <p class="admin-muted">
+              Con Filas = Tiempo, haz clic en una barra para hacer drill-down a
+              ese periodo.
+            </p>
+          </section>
+
+          <section class="admin-panel">
+            <h2>Tabla pivote</h2>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead id="olap-thead"></thead>
+                <tbody id="olap-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <footer class="admin-footer">Rollhaven · Panel administrativo</footer>
+      </main>
+    </div>
+
+    <script src="../scripts/api.js"></script>
+    <script src="../scripts/admin/proteccion.js"></script>
+    <script src="../scripts/alerta.js"></script>
+    <script src="/vendor/chart.umd.js"></script>
+    <script src="../scripts/admin/olap.js"></script>
+    <script src="../scripts/admin/almacen.js"></script>
+  </body>
+</html>

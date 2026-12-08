@@ -1,6 +1,5 @@
-
 const pedidoService = {
-    crearPedido: async (idDireccion, costoEnvio = 0, metodoPago = "SIMULADO") => {
+    crearPedido: async (idDireccion, metodoEnvio, metodoPago = "SIMULADO") => {
         const sesion = await usuarioService.obtenerSesion();
 
         if (!sesion) {
@@ -11,13 +10,13 @@ const pedidoService = {
             throw new Error("Selecciona una dirección válida.");
         }
 
-        if (!Number.isFinite(Number(costoEnvio)) || Number(costoEnvio) < 0) {
-            throw new Error("El costo de envío no es válido.");
+        if (!["estandar", "express"].includes(metodoEnvio)) {
+            throw new Error("Selecciona un método de envío válido.");
         }
 
         const respuesta = await pedidoRepository.agregar({
             id_direccion: Number(idDireccion),
-            costo_envio: Number(costoEnvio)
+            metodo_envio: metodoEnvio
         });
 
         return {

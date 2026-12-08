@@ -1,14 +1,27 @@
 
 const carritoService = {
-    obtenerCarrito: async () => {
+    // Obtiene el carrito completo y adapta sus productos al frontend.
+    obtenerCarritoCompleto: async () => {
         const carrito = await carritoRepository.obtenerCarrito();
 
-        return carrito.productos.map(item => ({
+        const productos = carrito.productos.map(item => ({
             ...item,
             id: item.id_producto,
             cantidad: item.cantidad,
             subtotal: Number(item.subtotal)
         }));
+
+        return {
+            ...carrito,
+            productos,
+            total: Number(carrito.total)
+        };
+    },
+
+    // Conserva el formato de arreglo utilizado por el checkout.
+    obtenerCarrito: async () => {
+        const carrito = await carritoService.obtenerCarritoCompleto();
+        return carrito.productos;
     },
 
     agregarProducto: async (idProducto, cantidad = 1) => {
@@ -23,7 +36,7 @@ const carritoService = {
     },
 
     actualizarCantidad: async (idProducto, cantidad) => {
-        if (!Number.isInteger(cantidad) || cantidad < 0) {
+        if (!Number.isInteger(cantidad) || cantidad <= 0) {
             throw new Error("La cantidad no es válida");
         }
 
@@ -42,7 +55,7 @@ const carritoService = {
     },
 
     calcularTotal: async () => {
-        const carrito = await carritoRepository.obtenerCarrito();
-        return Number(carrito.total);
+        const carrito = await carritoService.obtenerCarritoCompleto();
+        return carrito.total;
     }
 };

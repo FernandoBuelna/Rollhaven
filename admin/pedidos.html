@@ -27,6 +27,9 @@
               ><span class="nav-icon">▤</span>Pedidos</a
             >
             <a href="usuarios.html"><span class="nav-icon">♙</span>Usuarios</a>
+            <a href="almacen.html"
+              ><span class="nav-icon">◈</span>Almacén de Datos</a
+            >
           </nav>
         </div>
         <div class="admin-sidebar-bottom">
@@ -101,22 +104,28 @@
           </div>
         </section>
 
+        <div class="admin-modal-overlay" id="modal-pedido">
+          <div class="admin-modal">
+            <div class="admin-panel-header">
+              <h2 id="titulo-modal-pedido">Pedido</h2>
+              <button
+                type="button"
+                class="admin-button-secondary"
+                id="cerrar-modal-pedido"
+              >
+                Cerrar
+              </button>
+            </div>
+            <div id="detalle-pedido"></div>
+          </div>
+        </div>
+
         <footer class="admin-footer">Rollhaven · Panel administrativo</footer>
       </main>
     </div>
-    <script src="../scripts/api.js"></script>
 
-    <script src="../scripts/data/datos.js"></script>
-    <script src="../scripts/data/inicializar.js"></script>
+    <script src="../scripts/api.js"></script>
     <script src="../scripts/admin/proteccion.js"></script>
-    <script src="../scripts/repositories/pedidoRepository.js"></script>
-    <script src="../scripts/repositories/usuarioRepository.js"></script>
-    <script src="../scripts/repositories/productoRepository.js"></script>
-    <script src="../scripts/repositories/carritoRepository.js"></script>
-    <script src="../scripts/services/usuarioService.js"></script>
-    <script src="../scripts/services/carritoService.js"></script>
-    <script src="../scripts/services/inventarioService.js"></script>
-    <script src="../scripts/services/pedidoService.js"></script>
     <script src="../scripts/alerta.js"></script>
     <script src="../scripts/admin/pedidos.js"></script>
   </body>

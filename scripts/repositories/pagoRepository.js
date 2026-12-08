@@ -1,4 +1,3 @@
-
 const pagoRepository = {
     obtenerTodos: async () => {
         return await api.get("/pagos");
@@ -8,10 +7,26 @@ const pagoRepository = {
         return await api.get(`/pagos/${Number(id)}`);
     },
 
-    simular: async (idPedido, monto) => {
-        return await api.post("/pagos/simular", {
+    obtenerConfigPaypal: async () => {
+        return await api.get("/pagos/paypal/config");
+    },
+
+    pagarEfectivo: async (idPedido) => {
+        return await api.post("/pagos/efectivo", {
+            id_pedido: Number(idPedido)
+        });
+    },
+
+    crearOrdenPaypal: async (idPedido) => {
+        return await api.post("/pagos/paypal/orden", {
+            id_pedido: Number(idPedido)
+        });
+    },
+
+    capturarPaypal: async (idPedido, idOrden) => {
+        return await api.post("/pagos/paypal/capturar", {
             id_pedido: Number(idPedido),
-            monto: Number(monto)
+            order_id: idOrden
         });
     }
 };

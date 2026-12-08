@@ -1,4 +1,3 @@
-
 import * as productoRepository from "../repositories/producto.repository.js";
 import db from "../config/database.js";
 
@@ -12,12 +11,35 @@ function validarId(id) {
     }
 }
 
-function validarDatos(datos, incluirImagenes = true) {
+function validarObjeto(datos) {
     if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
         throw errorApi("Debes enviar los datos del producto.");
     }
+}
 
-    const nombre = datos.nombre?.trim();
+// Convierte números o textos numéricos; cualquier otra cosa da NaN.
+function aNumero(valor) {
+    if (typeof valor === "number") return valor;
+
+    if (typeof valor === "string" && valor.trim() !== "") {
+        return Number(valor);
+    }
+
+    return NaN;
+}
+
+function numeroOpcional(valor) {
+    if (valor == null || valor === "") return null;
+
+    return aNumero(valor);
+}
+
+function validarDatos(datos, incluirImagenes = true) {
+    validarObjeto(datos);
+
+    const nombre = typeof datos.nombre === "string"
+        ? datos.nombre.trim()
+        : "";
 
     if (!nombre) {
         throw errorApi("El nombre del producto es obligatorio.");
@@ -27,10 +49,24 @@ function validarDatos(datos, incluirImagenes = true) {
         throw errorApi("El nombre no puede superar 150 caracteres.");
     }
 
-    const precio = Number(datos.precio);
-    const stock = Number(datos.stock ?? 0);
-    const edadMinima = Number(datos.edad_minima ?? 0);
-    const idCategoria = Number(datos.id_categoria);
+    let descripcion = null;
+
+    if (datos.descripcion != null && datos.descripcion !== "") {
+        if (typeof datos.descripcion !== "string") {
+            throw errorApi("La descripción debe ser texto.");
+        }
+
+        descripcion = datos.descripcion.trim() || null;
+
+        if (descripcion && descripcion.length > 1000) {
+            throw errorApi("La descripción no puede superar 1000 caracteres.");
+        }
+    }
+
+    const precio = aNumero(datos.precio);
+    const stock = datos.stock === undefined ? 0 : aNumero(datos.stock);
+    const edadMinima = datos.edad_minima === undefined ? 0 : aNumero(datos.edad_minima);
+    const idCategoria = aNumero(datos.id_categoria);
 
     if (!Number.isFinite(precio) || precio < 0) {
         throw errorApi("El precio debe ser un número mayor o igual a cero.");
@@ -55,20 +91,12 @@ function validarDatos(datos, incluirImagenes = true) {
     `).get(idCategoria);
 
     if (!categoria) {
-        throw errorApi("La categoría no existe o está inactiva.", 400);
+        throw errorApi("La categoría no existe o está inactiva.");
     }
 
-    const jugadoresMin = datos.jugadores_min == null || datos.jugadores_min === ""
-        ? null
-        : Number(datos.jugadores_min);
-
-    const jugadoresMax = datos.jugadores_max == null || datos.jugadores_max === ""
-        ? null
-        : Number(datos.jugadores_max);
-
-    const duracion = datos.duracion_minutos == null || datos.duracion_minutos === ""
-        ? null
-        : Number(datos.duracion_minutos);
+    const jugadoresMin = numeroOpcional(datos.jugadores_min);
+    const jugadoresMax = numeroOpcional(datos.jugadores_max);
+    const duracion = numeroOpcional(datos.duracion_minutos);
 
     if (
         jugadoresMin !== null &&
@@ -105,10 +133,21 @@ function validarDatos(datos, incluirImagenes = true) {
         throw errorApi("La disponibilidad debe ser ACTIVO o INACTIVO.");
     }
 
-    let imagenes = [];
+    const producto = {
+        nombre,
+        descripcion,
+        precio,
+        stock,
+        edad_minima: edadMinima,
+        jugadores_min: jugadoresMin,
+        jugadores_max: jugadoresMax,
+        duracion_minutos: duracion,
+        id_categoria: idCategoria,
+        disponibilidad
+    };
 
     if (incluirImagenes || datos.imagenes !== undefined) {
-        imagenes = datos.imagenes ?? [];
+        const imagenes = datos.imagenes ?? [];
 
         if (!Array.isArray(imagenes)) {
             throw errorApi("Las imágenes deben enviarse como un arreglo.");
@@ -116,8 +155,10 @@ function validarDatos(datos, incluirImagenes = true) {
 
         let principales = 0;
 
-        imagenes = imagenes.map((imagen, index) => {
-            const url = imagen?.url_imagen?.trim();
+        producto.imagenes = imagenes.map((imagen, index) => {
+            const url = typeof imagen?.url_imagen === "string"
+                ? imagen.url_imagen.trim()
+                : "";
 
             if (!url) {
                 throw errorApi("Cada imagen debe tener una URL válida.");
@@ -131,37 +172,20 @@ function validarDatos(datos, incluirImagenes = true) {
                 throw errorApi("Solo puede existir una imagen principal.");
             }
 
+            const orden = imagen.orden === undefined
+                ? index
+                : aNumero(imagen.orden);
+
+            if (!Number.isInteger(orden) || orden < 0) {
+                throw errorApi("El orden de las imágenes debe ser un entero no negativo.");
+            }
+
             return {
                 url_imagen: url,
                 es_principal: esPrincipal,
-                orden: imagen.orden === undefined
-                    ? index
-                    : Number(imagen.orden)
+                orden
             };
         });
-
-        for (const imagen of imagenes) {
-            if (!Number.isInteger(imagen.orden) || imagen.orden < 0) {
-                throw errorApi("El orden de las imágenes debe ser un entero no negativo.");
-            }
-        }
-    }
-
-    const producto = {
-        nombre,
-        descripcion: datos.descripcion?.trim() || null,
-        precio,
-        stock,
-        edad_minima: edadMinima,
-        jugadores_min: jugadoresMin,
-        jugadores_max: jugadoresMax,
-        duracion_minutos: duracion,
-        id_categoria: idCategoria,
-        disponibilidad
-    };
-
-    if (incluirImagenes || datos.imagenes !== undefined) {
-        producto.imagenes = imagenes;
     }
 
     return producto;
@@ -191,6 +215,7 @@ export function crearProducto(datos) {
 
 export function actualizarProducto(id, datos) {
     validarId(id);
+    validarObjeto(datos);
 
     const actual = productoRepository.obtenerPorId(id);
 

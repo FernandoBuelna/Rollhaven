@@ -135,18 +135,13 @@
 
               <div class="choice-grid">
                 <label class="choice">
-                  <input type="radio" name="pago" value="tarjeta" />
-                  Tarjeta
-                </label>
-
-                <label class="choice">
-                  <input type="radio" name="pago" value="transferencia" />
-                  Transferencia
+                  <input type="radio" name="pago" value="paypal" />
+                  PayPal
                 </label>
 
                 <label class="choice">
                   <input type="radio" name="pago" value="efectivo" />
-                  Efectivo
+                  Efectivo contra entrega
                 </label>
               </div>
             </div>
@@ -184,6 +179,11 @@
               >
                 Confirmar pedido
               </button>
+
+              <div id="paypal-area" hidden style="margin-top: 20px">
+                <p id="paypal-estado"></p>
+                <paypal-button id="paypal-button" type="pay" hidden></paypal-button>
+              </div>
             </div>
           </section>
 

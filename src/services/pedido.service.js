@@ -1,5 +1,9 @@
-
 import * as pedidoRepository from "../repositories/pedido.repository.js";
+
+const COSTOS_ENVIO = {
+    estandar: 80,
+    express: 150
+};
 
 function errorApi(mensaje, status = 400) {
     const error = new Error(mensaje);
@@ -15,6 +19,14 @@ function validarId(id) {
     }
 
     return numero;
+}
+
+function obtenerCostoEnvio(metodoEnvio) {
+    if (typeof metodoEnvio !== "string" || !Object.hasOwn(COSTOS_ENVIO, metodoEnvio)) {
+        throw errorApi("Selecciona un método de envío válido.");
+    }
+
+    return COSTOS_ENVIO[metodoEnvio];
 }
 
 export function obtenerTodos(idUsuario) {
@@ -42,11 +54,7 @@ export function crear(idUsuario, datos) {
     }
 
     const idDireccion = validarId(datos.id_direccion);
-    const costoEnvio = Number(datos.costo_envio ?? 0);
-
-    if (!Number.isFinite(costoEnvio) || costoEnvio < 0) {
-        throw errorApi("El costo de envío no es válido.");
-    }
+    const costoEnvio = obtenerCostoEnvio(datos.metodo_envio);
 
     return pedidoRepository.crearDesdeCarrito(
         idUsuario,

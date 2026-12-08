@@ -1,35 +1,11 @@
-
-# Sistema operativo
-.DS_Store
-Thumbs.db
-
-# Editor
-.vscode/
-
-# Variables de entorno
-.env
-.env.*
-
-# Dependencias
 node_modules/
+.env
 
-# Bases de datos SQLite
-database/*.db
-database/*.db-shm
-database/*.db-wal
-database/*.sqlite
-database/*.sqlite3
-
-# Bases de datos SQLite en cualquier subcarpeta
-database/**/*.db
-database/**/*.db-shm
-database/**/*.db-wal
-database/**/*.sqlite
-database/**/*.sqlite3
-
-# Python
+database/almacen/*.db
+**/historial_etl.json
+**/exportacion/
 __pycache__/
-*.py[cod]
+*.pyc
 
-# Respaldos de pruebas ETL
-database/respaldos_etl/
+*.db-shm
+*.db-wal

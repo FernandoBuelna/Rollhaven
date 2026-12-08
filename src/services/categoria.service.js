@@ -1,93 +1,152 @@
-
 import * as categoriaRepository from "../repositories/categoria.repository.js";
+
+function errorApi(mensaje, status = 400) {
+    return Object.assign(new Error(mensaje), { status });
+}
+
+function validarId(id) {
+    if (!Number.isInteger(id) || id <= 0) {
+        throw errorApi("El ID de la categoría no es válido.");
+    }
+}
+
+function validarObjeto(datos) {
+    if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
+        throw errorApi("Debes enviar los datos de la categoría.");
+    }
+}
+
+function validarNombre(valor) {
+    if (typeof valor !== "string" || !valor.trim()) {
+        throw errorApi("El nombre es obligatorio.");
+    }
+
+    const nombre = valor.trim();
+
+    if (nombre.length > 100) {
+        throw errorApi("El nombre no puede superar 100 caracteres.");
+    }
+
+    return nombre;
+}
+
+function validarDescripcion(valor) {
+    if (valor == null || valor === "") {
+        return null;
+    }
+
+    if (typeof valor !== "string") {
+        throw errorApi("La descripción debe ser texto.");
+    }
+
+    const descripcion = valor.trim();
+
+    if (descripcion.length > 500) {
+        throw errorApi("La descripción no puede superar 500 caracteres.");
+    }
+
+    return descripcion || null;
+}
+
+function validarActivo(valor) {
+    if (valor === true || valor === 1) return 1;
+    if (valor === false || valor === 0) return 0;
+
+    throw errorApi("El campo activo debe ser verdadero o falso.");
+}
+
+function traducirErrorUnico(error) {
+    if (error.code === "SQLITE_CONSTRAINT_UNIQUE") {
+        return errorApi("Ya existe una categoría con ese nombre.", 409);
+    }
+
+    return error;
+}
 
 export function obtenerCategorias() {
     return categoriaRepository.obtenerTodas();
 }
 
 export function obtenerCategoria(id) {
+    validarId(id);
+
     const categoria = categoriaRepository.obtenerPorId(id);
 
     if (!categoria) {
-        throw Object.assign(new Error("Categoría no encontrada."), {
-            status: 404
-        });
+        throw errorApi("Categoría no encontrada.", 404);
     }
 
     return categoria;
 }
 
 export function crearCategoria(datos) {
-    const nombre = datos.nombre?.trim();
-    const descripcion = datos.descripcion?.trim() || null;
+    validarObjeto(datos);
 
-    if (!nombre) {
-        throw Object.assign(new Error("El nombre es obligatorio."), {
-            status: 400
-        });
+    const nombre = validarNombre(datos.nombre);
+    const descripcion = validarDescripcion(datos.descripcion);
+
+    try {
+        return categoriaRepository.crear({ nombre, descripcion });
+    } catch (error) {
+        throw traducirErrorUnico(error);
     }
-
-    if (nombre.length > 100) {
-        throw Object.assign(new Error("El nombre no puede superar 100 caracteres."), {
-            status: 400
-        });
-    }
-
-    return categoriaRepository.crear({ nombre, descripcion });
 }
 
 export function actualizarCategoria(id, datos) {
-    const nombre = datos.nombre?.trim();
-    const descripcion = datos.descripcion?.trim() || null;
+    validarId(id);
+    validarObjeto(datos);
 
-    if (!nombre) {
-        throw Object.assign(new Error("El nombre es obligatorio."), {
-            status: 400
-        });
+    const actual = categoriaRepository.obtenerPorId(id);
+
+    if (!actual) {
+        throw errorApi("Categoría no encontrada.", 404);
     }
 
-    if (nombre.length > 100) {
-        throw Object.assign(new Error("El nombre no puede superar 100 caracteres."), {
-            status: 400
-        });
-    }
+    const nombre = datos.nombre === undefined
+        ? actual.nombre
+        : validarNombre(datos.nombre);
+
+    const descripcion = datos.descripcion === undefined
+        ? actual.descripcion
+        : validarDescripcion(datos.descripcion);
 
     const activo = datos.activo === undefined
-        ? 1
-        : datos.activo ? 1 : 0;
+        ? actual.activo
+        : validarActivo(datos.activo);
 
-    const categoria = categoriaRepository.actualizar(id, {
-        nombre,
-        descripcion,
-        activo
-    });
-
-    if (!categoria) {
-        throw Object.assign(new Error("Categoría no encontrada."), {
-            status: 404
+    try {
+        const categoria = categoriaRepository.actualizar(id, {
+            nombre,
+            descripcion,
+            activo
         });
-    }
 
-    return categoria;
+        if (!categoria) {
+            throw errorApi("Categoría no encontrada.", 404);
+        }
+
+        return categoria;
+    } catch (error) {
+        throw traducirErrorUnico(error);
+    }
 }
 
 export function eliminarCategoria(id) {
+    validarId(id);
+
     try {
         const eliminada = categoriaRepository.eliminar(id);
 
         if (!eliminada) {
-            throw Object.assign(new Error("Categoría no encontrada."), {
-                status: 404
-            });
+            throw errorApi("Categoría no encontrada.", 404);
         }
 
         return { mensaje: "Categoría eliminada correctamente." };
-
     } catch (error) {
         if (error.code === "SQLITE_CONSTRAINT_FOREIGNKEY") {
-            throw Object.assign(
-                new Error("No puedes eliminar una categoría que tiene productos asociados."),
-                { status: 409 }
+            throw errorApi(
+                "No puedes eliminar una categoría que tiene productos asociados.",
+                409
             );
         }
 

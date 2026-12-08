@@ -17,16 +17,11 @@
           <p class="admin-nav-label">Administración</p>
           <nav class="admin-nav">
             <a href="index.html"><span class="nav-icon">⌂</span>Dashboard</a>
-            <a href="productos.html"
-              ><span class="nav-icon">⚒</span>Productos</a
-            >
-            <a href="categorias.html"
-              ><span class="nav-icon">▦</span>Categorías</a
-            >
+            <a href="productos.html"><span class="nav-icon">⚒</span>Productos</a>
+            <a href="categorias.html"><span class="nav-icon">▦</span>Categorías</a>
             <a href="pedidos.html"><span class="nav-icon">▤</span>Pedidos</a>
-            <a class="active" href="usuarios.html"
-              ><span class="nav-icon">♙</span>Usuarios</a
-            >
+            <a class="active" href="usuarios.html"><span class="nav-icon">♙</span>Usuarios</a>
+            <a href="almacen.html"><span class="nav-icon">◈</span>Almacén de Datos</a>
           </nav>
         </div>
         <div class="admin-sidebar-bottom">
@@ -42,11 +37,7 @@
           <div class="admin-user">
             <span class="admin-avatar">R</span>
             <span>Administrador</span>
-            <button
-              type="button"
-              class="admin-button-secondary"
-              id="cerrar-sesion"
-            >
+            <button type="button" class="admin-button-secondary" id="cerrar-sesion">
               Cerrar sesión
             </button>
           </div>
@@ -61,18 +52,12 @@
           <div class="admin-panel-header">
             <div>
               <h2>Usuarios registrados</h2>
-              <p class="admin-panel-subtitle">
-                Cuentas existentes en la tienda.
-              </p>
+              <p class="admin-panel-subtitle">Cuentas existentes en la tienda.</p>
             </div>
           </div>
 
           <div class="admin-toolbar">
-            <input
-              id="buscar-usuario"
-              class="admin-search"
-              placeholder="Buscar por nombre o correo..."
-            />
+            <input id="buscar-usuario" class="admin-search" placeholder="Buscar por nombre o correo..." />
             <select id="filtrar-rol" class="admin-select">
               <option value="">Todos los roles</option>
               <option value="CLIENTE">Cliente</option>
@@ -87,6 +72,7 @@
                   <th>Usuario</th>
                   <th>Correo</th>
                   <th>Pedidos</th>
+                  <th>Total comprado</th>
                   <th>Rol</th>
                   <th>Estado</th>
                   <th>Acciones</th>
@@ -97,19 +83,22 @@
           </div>
         </section>
 
+        <div class="admin-modal-overlay" id="modal-usuario">
+          <div class="admin-modal">
+            <div class="admin-panel-header">
+              <h2 id="titulo-modal-usuario">Usuario</h2>
+              <button type="button" class="admin-button-secondary" id="cerrar-modal-usuario">Cerrar</button>
+            </div>
+            <div id="detalle-usuario"></div>
+          </div>
+        </div>
+
         <footer class="admin-footer">Rollhaven · Panel administrativo</footer>
       </main>
     </div>
-    <script src="../scripts/api.js"></script>
-    
-    <script src="../scripts/data/datos.js"></script>
-    <script src="../scripts/data/inicializar.js"></script>
-    <script src="../scripts/admin/proteccion.js"></script>
 
-    <script src="../scripts/repositories/usuarioRepository.js"></script>
-    <script src="../scripts/repositories/pedidoRepository.js"></script>
-    <script src="../scripts/services/usuarioService.js"></script>
-    <script src="../scripts/services/pedidoService.js"></script>
+    <script src="../scripts/api.js"></script>
+    <script src="../scripts/admin/proteccion.js"></script>
     <script src="../scripts/alerta.js"></script>
     <script src="../scripts/admin/usuarios.js"></script>
   </body>

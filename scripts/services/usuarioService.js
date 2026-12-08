@@ -39,20 +39,20 @@ const usuarioService = {
             respuesta.usuario
         );
 
-        localStorage.setItem("rollhaven_token", respuesta.token);
-        localStorage.setItem("rollhaven_sesion", JSON.stringify(usuario));
+        localStorage.setItem(CLAVE_TOKEN, respuesta.token);
+        localStorage.setItem(CLAVE_SESION, JSON.stringify(usuario));
 
         return usuario;
     },
 
     cerrarSesion: async () => {
-        localStorage.removeItem("rollhaven_token");
-        localStorage.removeItem("rollhaven_sesion");
+        localStorage.removeItem(CLAVE_TOKEN);
+        localStorage.removeItem(CLAVE_SESION);
     },
 
     obtenerSesion: async () => {
         return JSON.parse(
-            localStorage.getItem("rollhaven_sesion")
+            localStorage.getItem(CLAVE_SESION)
         ) || null;
     },
 
@@ -60,7 +60,7 @@ const usuarioService = {
         const respuesta = await usuarioRepository.obtenerPerfil();
         const usuario = usuarioService.normalizarUsuario(respuesta.usuario || respuesta);
 
-        localStorage.setItem("rollhaven_sesion", JSON.stringify(usuario));
+        localStorage.setItem(CLAVE_SESION, JSON.stringify(usuario));
 
         return usuario;
     },
@@ -72,7 +72,7 @@ const usuarioService = {
         );
 
         localStorage.setItem(
-            "rollhaven_sesion",
+            CLAVE_SESION,
             JSON.stringify(actualizado)
         );
 

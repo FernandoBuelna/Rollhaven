@@ -1,51 +1,39 @@
-
 const categoriaRepository = {
+    // Adaptar el formato de SQLite al que utiliza el frontend.
     normalizar(categoria) {
         return {
             ...categoria,
-            id: Number(categoria.id_categoria),
-            activo: Boolean(categoria.activo)
+            id: categoria.id_categoria,
+            activo: categoria.activo === 1
         };
     },
 
     obtenerTodas: async () => {
         const categorias = await api.get("/categorias");
-
-        return categorias.map(categoria =>
-            categoriaRepository.normalizar(categoria)
-        );
+        return categorias.map(categoria => categoriaRepository.normalizar(categoria));
     },
 
     obtenerPorId: async (id) => {
         const categoria = await api.get(`/categorias/${Number(id)}`);
-
         return categoriaRepository.normalizar(categoria);
     },
 
-    guardarTodas: async (categorias) => {
-        for (const categoria of categorias) {
-            await categoriaRepository.actualizar(categoria);
-        }
-    },
-
     agregar: async (categoria) => {
-        const respuesta = await api.post("/categorias", categoria);
+        const respuesta = await api.post("/categorias", {
+            nombre: categoria.nombre,
+            descripcion: categoria.descripcion || ""
+        });
 
-        return categoriaRepository.normalizar(respuesta.categoria);
+        return categoriaRepository.normalizar(respuesta.categoria || respuesta);
     },
 
     actualizar: async (categoria) => {
-        const id = Number(categoria.id ?? categoria.id_categoria);
-
-        const respuesta = await api.put(`/categorias/${id}`, {
+        await api.put(`/categorias/${Number(categoria.id)}`, {
             nombre: categoria.nombre,
-            descripcion: categoria.descripcion || "",
-            activo: categoria.activo
+            descripcion: categoria.descripcion || ""
         });
 
-        return respuesta.categoria
-            ? categoriaRepository.normalizar(respuesta.categoria)
-            : true;
+        return true;
     },
 
     eliminar: async (id) => {

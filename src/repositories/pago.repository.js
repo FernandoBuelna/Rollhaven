@@ -48,8 +48,9 @@ export function obtenerPedido(idPedido, idUsuario) {
     `).get(idPedido, idUsuario);
 }
 
-export function crearSimulado(idPedido, idUsuario, monto, referencia) {
-    // El pago, el inventario, el pedido y el carrito se actualizan juntos.
+// Registra un pago y confirma el pedido: descuenta inventario, cambia el estado
+// a PROCESANDO y retira los productos del carrito, todo en una transacción.
+export function registrarPago(idPedido, idUsuario, { metodo, monto, estado, referencia }) {
     const transaccion = db.transaction(() => {
 
         // Comprobar que el pedido pertenece al usuario y sigue pendiente.
@@ -139,7 +140,7 @@ export function crearSimulado(idPedido, idUsuario, monto, referencia) {
             }
         }
 
-        // Registrar el pago.
+        // Registrar el pago. La fecha (UTC) solo se pone si el pago ya se cobró.
         const resultado = db.prepare(`
             INSERT INTO pago (
                 id_pedido,
@@ -151,13 +152,13 @@ export function crearSimulado(idPedido, idUsuario, monto, referencia) {
             )
             VALUES (
                 ?,
-                'SIMULADO',
                 ?,
-                'APROBADO',
-                datetime('now', 'localtime'),
+                ?,
+                ?,
+                CASE WHEN ? = 'APROBADO' THEN CURRENT_TIMESTAMP END,
                 ?
             )
-        `).run(idPedido, monto, referencia);
+        `).run(idPedido, metodo, monto, estado, estado, referencia);
 
         const idPago = Number(resultado.lastInsertRowid);
 

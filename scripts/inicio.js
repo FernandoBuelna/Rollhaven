@@ -2,6 +2,9 @@
 const enlaceCuenta = document.getElementById("enlace-cuenta");
 
 async function iniciarPagina() {
+  // Iniciar la carga de destacados sin esperar la validacion de sesion.
+  const cargaDestacados = cargarProductosDestacados();
+
   const estamosEnPages = window.location.pathname.includes("/pages/");
   const rutaBase = estamosEnPages ? "" : "pages/";
 
@@ -19,7 +22,6 @@ async function iniciarPagina() {
         localStorage.getItem("rollhaven_sesion")
       );
 
-      // Si la API devuelve el usuario, aprovechamos sus datos.
       const usuario = perfil.usuario || perfil;
 
       if (usuario.nombre) {
@@ -37,8 +39,6 @@ async function iniciarPagina() {
     } catch (error) {
       console.error("No se pudo validar la sesión:", error);
 
-      // Si fue un error 401, api.js ya limpió la sesión.
-      // Si fue un error de conexión, no borramos los datos.
     }
   } else {
     localStorage.removeItem("rollhaven_sesion");
@@ -54,7 +54,8 @@ async function iniciarPagina() {
     }
   }
 
-  await cargarProductosDestacados();
+  // Esperar la carga de destacados antes de terminar la inicializacion.
+  await cargaDestacados;
 
   // Mostrar bienvenida solamente una vez por pestaña.
   if (sessionStorage.getItem("rollhaven_bienvenida") === null) {
@@ -71,7 +72,6 @@ async function iniciarPagina() {
   }
 }
 
-
 async function cargarProductosDestacados() {
   const contenedor = document.getElementById("productos-destacados");
 
@@ -87,7 +87,8 @@ async function cargarProductosDestacados() {
       tarjeta.className = "product-card";
 
       const imagen = document.createElement("img");
-      imagen.src = producto.imagen || "assets/rollhaven-logo.png"; imagen.alt = producto.nombre;
+      imagen.src = producto.imagen || "/assets/rollhaven-logo.png";
+      imagen.alt = producto.nombre;
       imagen.loading = "lazy";
 
       const cuerpo = document.createElement("div");
@@ -106,7 +107,7 @@ async function cargarProductosDestacados() {
 
       const enlace = document.createElement("a");
       enlace.className = "btn btn-outline";
-      enlace.href = `pages/detalle.html?id=${producto.id}`;
+      enlace.href = `/pages/detalle.html?id=${producto.id}`;
       enlace.textContent = "Ver producto";
 
       cuerpo.append(categoria, nombre, precio, enlace);
@@ -123,6 +124,5 @@ async function cargarProductosDestacados() {
     contenedor.textContent = "No se pudieron cargar los productos.";
   }
 }
-
 
 iniciarPagina();

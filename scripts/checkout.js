@@ -3,6 +3,13 @@ let pedidoPendiente = null;
 let clavePedidoPendiente = null;
 let procesandoCompra = false;
 
+// Estado de la integración con PayPal (JavaScript SDK v6).
+const PAYPAL_SDK_URL = "https://www.sandbox.paypal.com/web-sdk/v6/core";
+let paypalSdk = null;
+let sesionPaypal = null;
+let pedidoPaypal = null;
+
+// Solo se usa para mostrar el resumen; el servidor calcula el costo real.
 const COSTOS_ENVIO = {
     estandar: 80,
     express: 150
@@ -231,26 +238,40 @@ function actualizarResumen() {
 }
 
 function actualizarResumenPendiente(pedido) {
-    document.getElementById("checkout-subtotal").textContent =
-        formatoMoneda(pedido.subtotal);
+    const d = pedido.direccion || {};
 
-    document.getElementById("checkout-envio").textContent =
-        formatoMoneda(pedido.costo_envio);
+    const campos = {
+        nombrecompleto: d.nombre_receptor,
+        telfono: d.telefono,
+        direccin: d.calle,
+        numero: d.numero,
+        colonia: d.colonia,
+        ciudad: d.ciudad,
+        estado: d.estado,
+        cdigopostal: d.codigo_postal,
+        referencias: d.referencias
+    };
 
-    document.getElementById("checkout-total").textContent =
-        formatoMoneda(pedido.total);
+    // El pedido ya existe: muestro sus datos y bloqueo el formulario.
+    Object.entries(campos).forEach(([nombre, valor]) => {
+        const campo = document.querySelector(`[name="${nombre}"]`);
 
-    document.getElementById("resumen-total").textContent =
-        formatoMoneda(pedido.total);
+        if (campo) {
+            campo.value = valor || "";
+            campo.disabled = true;
+        }
+    });
 
-    const direccion = document.getElementById("resumen-direccion");
+    const envio = Number(pedido.costo_envio) === COSTOS_ENVIO.express
+        ? "express"
+        : "estandar";
 
-    if (direccion && pedido.direccion) {
-        const d = pedido.direccion;
+    document.querySelectorAll('input[name="envio"]').forEach(radio => {
+        radio.checked = radio.value === envio;
+        radio.disabled = true;
+    });
 
-        direccion.textContent =
-            `${d.nombre_receptor} — ${d.calle} ${d.numero}, ${d.colonia}, ${d.ciudad}, ${d.estado}`;
-    }
+    actualizarResumen();
 }
 
 function actualizarConfirmacion() {
@@ -319,9 +340,8 @@ function actualizarConfirmacion() {
 
     if (pago) {
         const nombresPago = {
-            tarjeta: "Tarjeta",
-            transferencia: "Transferencia",
-            efectivo: "Efectivo"
+            efectivo: "Efectivo contra entrega",
+            paypal: "PayPal"
         };
 
         pago.textContent = pagoSeleccionado
@@ -449,6 +469,14 @@ async function confirmarPedido() {
     try {
         let pedido;
 
+        const pagoSeleccionado = document.querySelector(
+            'input[name="pago"]:checked'
+        );
+
+        if (!pagoSeleccionado) {
+            throw new Error("Selecciona un metodo de pago.");
+        }
+
         if (pedidoPendiente?.id) {
             // Volver a consultar el estado antes de cobrar.
             boton.textContent = "Verificando pedido...";
@@ -485,8 +513,6 @@ async function confirmarPedido() {
                 );
             }
 
-            totalPedidoActual = Number(pedido.total);
-
         } else {
             if (!formulario.checkValidity()) {
                 formulario.reportValidity();
@@ -497,16 +523,8 @@ async function confirmarPedido() {
                 'input[name="envio"]:checked'
             );
 
-            const pagoSeleccionado = document.querySelector(
-                'input[name="pago"]:checked'
-            );
-
             if (!envioSeleccionado) {
                 throw new Error("Selecciona un metodo de envio.");
-            }
-
-            if (!pagoSeleccionado) {
-                throw new Error("Selecciona un metodo de pago.");
             }
 
             if (carritoCheckout.length === 0) {
@@ -570,12 +588,9 @@ async function confirmarPedido() {
                     await direccionService.agregarDireccion(direccion);
             }
 
-            totalPedidoActual =
-                obtenerSubtotal() + obtenerCostoEnvio();
-
             pedido = await pedidoService.crearPedido(
                 direccionPedido.id,
-                obtenerCostoEnvio(),
+                envioSeleccionado.value,
                 pagoSeleccionado.value
             );
 
@@ -597,12 +612,17 @@ async function confirmarPedido() {
         }
 
         // El pedido ya esta registrado; ahora se procesa el pago.
-        boton.textContent = "Simulando pago...";
+        const idPedido = Number(pedido.id_pedido || pedido.id);
 
-        const pago = await pagoService.simularPago(
-            pedido.id_pedido || pedido.id,
-            totalPedidoActual
-        );
+        if (pagoSeleccionado.value === "paypal") {
+            boton.textContent = `Reintentar pago del pedido #${idPedido}`;
+            await mostrarPagoPaypal(idPedido);
+            return;
+        }
+
+        boton.textContent = "Confirmando pedido...";
+
+        const pago = await pagoService.pagarEfectivo(idPedido);
 
         if (!pago || !pago.id_pago) {
             throw new Error(
@@ -619,6 +639,9 @@ async function confirmarPedido() {
             error.message || "No se pudo completar la compra.",
             "error"
         );
+        
+        const estadoPaypal = document.getElementById("paypal-estado");
+        if (estadoPaypal) estadoPaypal.textContent = "";
 
         boton.textContent = pedidoPendiente?.id
             ? `Reintentar pago del pedido #${pedidoPendiente.id}`
@@ -633,39 +656,119 @@ async function confirmarPedido() {
     }
 }
 
+
+// Carga el SDK de PayPal solo cuando se necesita.
+async function cargarSdkPaypal() {
+    if (paypalSdk) return;
+
+    const { clientId } = await pagoService.obtenerConfigPaypal();
+
+    await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = PAYPAL_SDK_URL;
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("No se pudo cargar PayPal. Revisa tu conexión."));
+        document.head.appendChild(script);
+    });
+
+    paypalSdk = await window.paypal.createInstance({
+        clientId,
+        components: ["paypal-payments"],
+        pageType: "checkout"
+    });
+}
+
+// El comprador aprobó el pago en PayPal; el servidor lo captura y lo verifica.
+async function aprobarPagoPaypal(datos) {
+    const estado = document.getElementById("paypal-estado");
+
+    try {
+        estado.textContent = "Confirmando el pago con PayPal...";
+
+        const pago = await pagoService.capturarPaypal(pedidoPaypal, datos.orderId);
+
+        finalizarCompra({ id_pedido: pedidoPaypal }, pago);
+    } catch (error) {
+        console.error("Error al capturar el pago de PayPal:", error);
+        estado.textContent = "";
+        mostrarAlerta(error.message || "No se pudo confirmar el pago con PayPal.", "error");
+    }
+}
+
+async function mostrarPagoPaypal(idPedido) {
+    const area = document.getElementById("paypal-area");
+    const botonPaypal = document.getElementById("paypal-button");
+    const estado = document.getElementById("paypal-estado");
+
+    pedidoPaypal = idPedido;
+    area.hidden = false;
+    estado.textContent = "Cargando PayPal...";
+
+    await cargarSdkPaypal();
+
+    const elegibles = await paypalSdk.findEligibleMethods({ currencyCode: "MXN" });
+
+    if (!elegibles.isEligible("paypal")) {
+        throw new Error("PayPal no está disponible en este momento.");
+    }
+
+    if (!sesionPaypal) {
+        sesionPaypal = paypalSdk.createPayPalOneTimePaymentSession({
+            onApprove: aprobarPagoPaypal,
+            onCancel: () => {
+                estado.textContent = "Cancelaste el pago. Puedes intentarlo de nuevo.";
+            },
+            onError: error => {
+                console.error("Error de PayPal:", error);
+                estado.textContent = "";
+                mostrarAlerta("Ocurrió un error con PayPal. Intenta de nuevo.", "error");
+            }
+        });
+
+        // La orden se crea en el servidor; la promesa se pasa sin await
+        // para que el navegador permita abrir la ventana de PayPal.
+        botonPaypal.addEventListener("click", () => {
+            const ordenPromesa = pagoService.crearOrdenPaypal(pedidoPaypal);
+
+            sesionPaypal
+                .start({ presentationMode: "auto" }, ordenPromesa)
+                .catch(error => {
+                    console.error("No se pudo iniciar PayPal:", error);
+                    mostrarAlerta(error.message || "No se pudo abrir PayPal.", "error");
+                });
+        });
+    }
+
+    botonPaypal.hidden = false;
+    estado.textContent = `Pedido #${idPedido} registrado. Pulsa el botón de PayPal para pagar.`;
+    area.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
 function finalizarCompra(pedido, pago) {
     localStorage.removeItem(clavePedidoPendiente);
     pedidoPendiente = null;
 
+    carritoCheckout = [];
+
+    const area = document.getElementById("paypal-area");
+    if (area) area.hidden = true;
+
+    const idPedido = pedido.id_pedido || pedido.id;
+
     mostrarAlerta(
-        `¡Compra realizada! Pedido #${pedido.id_pedido || pedido.id}. Pago #${pago.id_pago} aprobado.`,
+        pago.metodo === "EFECTIVO"
+            ? `¡Pedido #${idPedido} confirmado! Pagarás en efectivo al recibirlo.`
+            : `¡Compra realizada! Pedido #${idPedido} pagado con PayPal.`,
         "exito"
     );
 
-    carritoCheckout = [];
-
-    const formulario = document.getElementById("form-checkout");
-    formulario?.reset();
-
-    mostrarProductosCheckout();
-
-    document.getElementById("checkout-productos").innerHTML = `
-        <div class="empty-space">
-            <div>
-                <strong>¡Pedido realizado!</strong>
-                <p>Gracias por comprar en Rollhaven.</p>
-                <p>Pedido #${pedido.id_pedido || pedido.id}</p>
-                <p>Pago aprobado.</p>
-            </div>
-        </div>
-    `;
-
-    actualizarResumen();
-
-    const boton = document.getElementById("confirmar-pedido");
-    boton.disabled = true;
-    boton.textContent = "Compra completada";
+    // Redirigir al historial de pedidos despues de confirmar el pago.
+    setTimeout(() => {
+        window.location.href = "/pages/cuenta.html#pedidos";
+    }, 2000);
 }
+
 
 document.addEventListener("DOMContentLoaded", async () => {
     await cargarCheckout();
