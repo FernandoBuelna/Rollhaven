@@ -19,7 +19,8 @@ import pagoRoutes from "./src/routes/pago.routes.js";
 import etlRoutes from "./src/routes/etl.routes.js";
 import adminRoutes from "./src/routes/admin.routes.js";
 import olapRoutes from "./src/routes/olap.routes.js";
-import pruebaRoutes from "./src/routes/prueba.routes.js";
+import linternaRoutes from "./src/routes/linterna.routes.js";
+import bienvenidaRoutes from "./src/routes/bienvenida.routes.js";
 
 dotenv.config();
 
@@ -77,7 +78,8 @@ app.use("/api/pagos", pagoRoutes);
 app.use("/api/etl", etlRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/olap", olapRoutes);
-app.use("/api/prueba", pruebaRoutes);
+app.use("/api/retos", linternaRoutes);
+app.use("/api/retos", bienvenidaRoutes);
 
 // Servir los archivos del frontend.
 app.use("/assets", express.static(path.join(__dirname, "assets")));

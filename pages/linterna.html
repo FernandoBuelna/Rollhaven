@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Linterna</title>
+    <link rel="stylesheet" href="../styles/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <div class="container">
+        <h1 class="page-title">Linterna</h1>
+        <p>Hecho por: José Fernando Buelna Espinoza</p>
+
+        <form id="form-linterna">
+          <input type="text" name="alumno" placeholder="Nombre del Alumno" required />
+          <input type="number" name="capacidad" placeholder="Capacidad" required />
+          <input type="number" name="consumo" placeholder="Consumo" required />
+          <button type="submit" class="btn btn-primary">Calcular</button>
+        </form>
+
+        <pre id="resultado"></pre>
+      </div>
+    </main>
+
+    <script src="../scripts/api.js"></script>
+    <script src="../scripts/linterna.js"></script>
+  </body>
+</html>
